@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **Prepare** | One motor set per two pods, multimeters, CP2 registration, the three reference sketches flashed |
+| **Prepare** | One motor set per two pods, multimeters, the three reference sketches flashed |
 | **Practice** | Measure the stall current of one DC motor yourself before the day — know the number |
-| **Students leave with** | A servo at three angles, a DC motor at two speeds each way, a stepper that steps a known count, one honest current reading, CP2 feedback, and a project team with a story draft |
-| **Must run** | CP2, servo, DC motor with the H-bridge, one current measurement, team formation |
-| **Cut first** | The stepper (Task 3), then the `◇` stretcher — never the current measurement, never CP2 |
+| **Students leave with** | A servo at three angles, a DC motor at two speeds each way, a stepper that steps a known count, one honest current reading, and a project team with a story sketch |
+| **Must run** | Servo, DC motor with the H-bridge, one current measurement, team formation |
+| **Cut first** | The stepper (Task 3), then the `◇` stretcher — never the current measurement |
 
 ## Why this day is open
 
@@ -23,20 +23,19 @@ This is also the largest single-module allocation in the course: 8 school hours,
 - **Pack per two pods:** one SG90-class servo, one small DC motor with a TB6612 or L298N driver, one 28BYJ-48 with its ULN2003 board, a separate 5 V supply, and jumpers. The Module 6 packing list already carries motors and joysticks; this day needs the driver boards with them.
 - **Say the power rule out loud:** motors never run from the 3.3 V pin or the board's regulator. Separate 5 V, common ground, driver in between.
 - **Flash the references.** Servo sweep, DC ramp in both directions, stepper N steps. If the agents are slow, the Module 5 backup sketches are the model for a non-AI fallback.
-- **CP2 logistics.** Six pods × 10–12 minutes is 60–72 minutes — too long for one lane if three motors are also to run. Use two lanes where a second person is available, and register pods at the door so the first one starts at minute zero.
+- **CP2 is not today.** The checkpoint covers Modules 4–7 and runs on Day 8 as a lane while the Module 8 clinic is underway. That is deliberate: Day 7 is the longest content day in the course and this is the only module with three sessions, so the motors get the time and the feedback moves to the day before the build. Say it at the start, so nobody arrives expecting a checkpoint.
 
-## Session 1 — 08:30–11:30 (180 minutes): CP2, servo, DC motor
+## Session 1 — 08:30–11:30 (180 minutes): servo, DC motor, stall current
 
 | Time | Segment | What happens |
 |---:|---|---|
-| 0–30 | Checkpoint 2 | Modules 4–6, two lanes if possible; the rest of the room sets up its bench |
-| 30–40 | Safety and the current rule | Separate 5 V, common ground, driver between logic and motor, multimeter in series |
-| 40–95 | Task 1 — servo by position | Wire, sweep three angles, then drive the angle from a serial command |
-| 95–105 | Break | — |
-| 105–160 | Task 2 — DC motor with the H-bridge | Two speeds each direction, then a PWM ramp; the enable pin is the interesting one |
-| 160–180 | Stall and current | Block the shaft briefly, read the current, write the number down; compare it with the running current |
+| 0–10 | Safety and the current rule | Separate 5 V, common ground, driver between logic and motor, multimeter in series |
+| 10–70 | Task 1 — servo by position | Wire, sweep three angles, then drive the angle from a serial command |
+| 70–80 | Break | — |
+| 80–140 | Task 2 — DC motor with the H-bridge | Two speeds each direction, then a PWM ramp; the enable pin is the interesting one |
+| 140–180 | Stall and current | Block the shaft briefly, read the current, write the number down; compare it with the running current |
 
-If CP2 overruns, turn the stall measurement into a demonstration at the front — but do not drop it. The current number is the learning goal.
+If the room is slow, cut the stepper in Session 2 — but not the stall measurement. The current number is the learning goal.
 
 ## Session 2 — 12:30–14:00 (90 minutes): stepper and the sensor in the loop
 

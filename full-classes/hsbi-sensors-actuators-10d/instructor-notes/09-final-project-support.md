@@ -6,18 +6,20 @@
 
 | | |
 |---|---|
-| **Prepare** | Spare servos, motors, drivers, jumpers, USB cables, 5 V supplies, a knife and cardboard; CP3 lanes; the syllabus rubric at hand |
+| **Prepare** | Spare servos, motors, drivers, jumpers, USB cables, 5 V supplies, a knife and cardboard; checkpoint lanes; the syllabus rubric at hand |
 | **Practice** | One timed 15-minute walkthrough from the projector before the first team presents |
 | **Students leave with** | Day 8: a system that works end to end and is measured. Day 9: a stable demo, one rehearsal, and feedback |
-| **Must run** | Day 8: CP3, boundary document, one end-to-end path. Day 9: one rehearsal, three walkthroughs |
+| **Must run** | Day 8: checkpoint lane, boundary document, one end-to-end path. Day 9: two rehearsals, three walkthroughs |
 | **Cut first** | Beautifying, slides, stretch goals — never the measurement, never the rehearsal |
 
 ## Day 8 — 2026-12-09 · 6 school hours (2 sessions)
 
 | Session | What happens |
 |---|---|
-| 08:30–11:30 (Praktikum) | CP3 first (Module 7, ~30 min, two lanes if possible), then the Module 8 clinic: draw the boundary, close the loop with one filter and a safe state, run the sensor-disconnect and actuator-stall tests. Track B teams add MQTT in parallel — never as a prerequisite. |
+| 08:30–11:30 (Praktikum) | Checkpoint 2 (Modules 4–7) runs as a **lane** while the clinic is underway. Between the lanes the clinic runs: draw the boundary, close the loop with one filter and a safe state, run the sensor-disconnect and actuator-stall tests. Track B teams add MQTT in parallel — never as a prerequisite. |
 | 12:30–14:00 (supervised self-study) | Build. Goal: **one end-to-end path** — sensor → filter → rule → actuator → visible output. Log it, commit it. |
+
+**Running the checkpoint lane.** 08:30–08:40 is the clinic intro for everyone. Then two lanes of three pods, 10–12 minutes each — one before the break, one after — while the rest work on the boundary. Six pods is 60–72 minutes in total, which fits inside the 180-minute block without eating the clinic. The instructor records; nobody sits waiting.
 
 **The freeze rule, said at the start of the day:** by the end of Day 8 the system works end to end and at least one sensor is measured. Everything after that is polish. Teams that arrive on Day 8 without a story from Day 7 get five minutes to pick one, then build.
 
