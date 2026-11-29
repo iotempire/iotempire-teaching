@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Prepare** | One motor set per two pods, multimeters, the three reference sketches flashed |
+| **Prepare** | One motor set per two pods, multimeters, the three reference sketches flashed; **12 V drawer locks, flyback diodes, and one 12 V supply** for Task 5 |
 | **Practice** | Measure the stall current of one DC motor yourself before the day — know the number |
 | **Students leave with** | A servo at three angles, a DC motor at two speeds each way, a stepper that steps a known count, one honest current reading, one value off the bench, and a project story with a first prototype |
 | **Must run** | Servo, DC motor with the H-bridge, one current measurement, one connectivity route, the project block |
@@ -29,6 +29,7 @@ This is also the largest single-module allocation in the course: 8 school hours,
 
 - **Pack per two pods:** one SG90-class servo, one small DC motor, one 28BYJ-48 with its ULN2003 board, a separate 5 V supply, and jumpers. **Students receive the DC motor driver boards** (TB6612 or L298N) — hand them out with the motors, and check each one's pinout before the room starts wiring.
 - **Say the power rule out loud:** motors never run from the 3.3 V pin or the board's regulator. Separate 5 V, common ground, driver in between.
+- **Test one drawer lock yourself.** Task 5 uses the 12 V solenoid locks: check that a 12 V supply exists, put a flyback diode across the coil, and know the pull and holding current and the time to "too hot to touch". A lock that is fine at 30 s and uncomfortable at two minutes is exactly the lesson. If the locks are gone, a relay plus a lamp and the DS18B20 is the fallback.
 - **Flash the references.** Servo sweep, DC ramp in both directions, stepper N steps. If the agents are slow, the Module 5 backup sketches are the model for a non-AI fallback.
 - **CP2 is not today.** The checkpoint covers Modules 4–7 and runs on Day 8 as a lane while the project kickoff and clinic are underway. Say it at the start, so nobody arrives expecting a checkpoint.
 - **Connectivity prep.** Confirm that the room can reach a public broker on port 1883 (`broker.hivemq.com` or `test.mosquitto.org`) and that a phone hotspot works. **Do not plan on eduroam**: it is WPA2-Enterprise with a server certificate and the campus WLAN isolates clients, so a board cannot reach a laptop or another board. Have two boards flashed for ESP-NOW and one for the web-server demo as fallbacks. The OpenWrt routers stay in the cupboard until the final project.
@@ -65,6 +66,9 @@ No minute plans. Each block is 90 minutes and the tasks in it *are* the block. I
 - **Stepper buzzes without turning:** coil order swapped at the ULN2003, or a step rate past what the motor can follow.
 - **Current reads zero:** the meter is in parallel, not in series; or the range is wrong.
 - **Task 4 twitches at the threshold:** that is the missing hysteresis, and it is the exercise.
+- **The lock does not throw:** it is a 12 V part on a 5 V supply. Check the supply, not the code.
+- **The lock stays on and gets hot:** that is the task, but a rule without a cooldown is a fire risk. Bound the on-time in firmware before you test anything else.
+- **A switching transistor or relay dies when the lock releases:** missing flyback diode across the coil.
 - **Public broker unreachable:** the room's uplink is filtered. Fall back to a phone hotspot or ESP-NOW; do not spend a block on it.
 
 ## After the run

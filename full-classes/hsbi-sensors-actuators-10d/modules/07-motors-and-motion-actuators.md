@@ -89,16 +89,20 @@ Join a sensor to a motor with real control logic:
 
 **Log it.** The control rule, the hysteresis width, the interlock condition, and one observed failure.
 
-## ◇ Task 5 — Thermal actuator and context (stretcher)
+## ◇ Task 5 — The drawer lock: on/off actuation and its thermal limit (stretcher)
 
-**The hardware is unlikely to be there.** A Peltier element is rarely in the kit, so this task is *do it if something turns up, otherwise use a stand-in*.
+The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are a different kind of actuator from the three you drove — **binary, not proportional** — and they carry a constraint you can measure: they get hot fast and are not meant to stay energized.
 
-1. **If a Peltier or a heater appears:** power it through a suitable driver or relay and measure the current, the temperature rise, and how hot the hot side gets.
-2. **The realistic version:** a relay switching a lamp or a power resistor, with the DS18B20 from Module 3 as the sensor. That is a genuine resistive heater. Measure the heating curve, estimate the time constant, and close an on/off loop with hysteresis.
-3. **If you have neither:** switch an LED with the relay and say in your write-up that the load is a stand-in. The control logic and the safety reasoning are still the exercise; you are skipping the physics, not the thinking.
-4. **Shopping around is allowed and encouraged.** If another pod, the lab, or the workshop has a Peltier, a fan, a small pump, or a valve, that is a better answer than the stand-in — borrow it and say where it came from.
+1. **Wire it safely.** A 12 V supply, a relay or a low-side MOSFET, and a **flyback diode across the coil** — a solenoid is an inductor, exactly like a motor. Never drive it from a GPIO pin, and never leave it energized while you rewire.
+2. **Measure the pull.** The current while the bolt throws, and the holding current while it stays energized. Compare them with what the label says.
+3. **Measure the heat.** Tape the DS18B20 from Module 3 to the body, energize the lock, and record the temperature at 30 s, 1 min, and 2 min. Estimate how long it can stay on before it is too hot to touch.
+4. **Close the loop.** Write a rule that energizes the lock for a bounded time with a cooldown, and refuses a second open while the cooldown runs. That is a safe state and an actuator limit — the same test the final project asks for.
 
-**Log it.** One paragraph relating what you switched to the thermal family in [Appendix A](#appendix-a): what it is for, what it costs, and one failure mode.
+**Why this works.** A solenoid turns current into force directly: the coil's magnetic field pulls a plunger and the bolt moves. There is **no position control** — fully out or fully in — which is why a lock is a binary actuator and a servo is not. The heat is `I²R`: every ampere through the winding's resistance becomes heat, and a small coil has very little surface to shed it, so the temperature climbs with a time constant you just measured. That is why the label says *intermittent duty*, and why a lock left energized cooks its own insulation. It is the same thermal argument as the Peltier in [Appendix A](#appendix-a), applied to a device you can hold.
+
+**Log it.** The pull and holding currents, the temperature at 30 s / 1 min / 2 min, your maximum on-time, and the rule you wrote.
+
+**Fallbacks.** If the locks are all taken: a relay switching a lamp or a power resistor with the DS18B20 is a genuine resistive heater; a relay and an LED is a stand-in for the control logic. Say which one you used.
 
 ## ★ Task 6 — Connectivity: one number off the bench
 
@@ -179,7 +183,7 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 
 **Fluid power.** Hydraulics pushes incompressible oil; pneumatics pushes compressed air. Both buy force density: a small cylinder moves a heavy load slowly, and a hydraulic load can hold position with the pump off. The price is infrastructure — pump or compressor, reservoir, filtration, hoses, and valves (directional for on/off, proportional for throttling). Pneumatics is fast and cheap but springy, so intermediate positions are hard to hold; hydraulics is stiff and precise but leaks and stores energy. The bilge pump and the fuel valve from Module 4 are fluid-power components you would rather monitor than guess at. Never deadhead a pump — give it a relief path — and remember that stored pressure is dangerous after the power is off.
 
-**Thermal.** A resistive heater turns electrical energy into heat at a coefficient of performance of 1 by definition: every watt becomes heat. A Peltier element is a heat pump — it moves heat from the cold side to the hot side, so it can cool below ambient — but its COP is typically well below 1, and the hot side needs a heatsink or it stops working. Thermal systems are slow: a thermal resistance and heat capacity give a time constant `τ = R_th · C_th`, and on/off control overshoots without hysteresis. Cooling is harder than heating because you must move heat, not create cold.
+**Thermal.** A resistive heater turns electrical energy into heat at a coefficient of performance of 1 by definition: every watt becomes heat. A Peltier element is a heat pump — it moves heat from the cold side to the hot side, so it can cool below ambient — but its COP is typically well below 1, and the hot side needs a heatsink or it stops working. Thermal systems are slow: a thermal resistance and heat capacity give a time constant `τ = R_th · C_th`, and on/off control overshoots without hysteresis. Cooling is harder than heating because you must move heat, not create cold. The same argument explains actuator **duty cycles**: a solenoid or a holding coil is a resistive heater with poor cooling, which is why locks and servos are rated for intermittent use (Task 5).
 
 **Unconventional.** These trade stroke for force or bandwidth. A piezo element moves only micrometres, but at high force and high frequency, driven by tens to hundreds of volts; it shows hysteresis, so position control needs feedback or charge control. The same effect in reverse is your buzzer and the ultrasonic transducer from Module 4. Magnetostrictive materials strain in a magnetic field, and shape-memory alloys change shape with temperature — strong, slow, and subject to fatigue. In all of them the drive electronics, not the actuator, dominate the design.
 
