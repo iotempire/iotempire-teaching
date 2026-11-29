@@ -18,8 +18,6 @@ By the end of this module, you can:
 5. Defend the two-controller architecture and the protocol between the boards; name what one controller would cost.
 6. Write a one-sentence story hook and turn it into a small interactive toy, instrument, or game.
 
-**⬇︎ ===== DRAFT BOUNDARY — content below is a provisional draft ===== ⬇︎**
-
 ## 📖 Story — The Exhibition That Had to Breathe
 
 **Lumenwerk Gütersloh GmbH** has one week before the Stadtmuseum opening. Curator **Aylin Demir** wants the light wall to *breathe*: a slow pulse when the room is empty, a faster wave when visitors approach, and a bright ripple when the room gets loud. Creative director **Mara Voss** has replaced the prototype strip with a 32×32 RGB panel; technician **Jonas Feld** has the panel, a 5 V 4 A supply, and an M5StickC-S3 with a microphone.
@@ -187,6 +185,8 @@ In `src/main.cpp`, use `M5Unified`: initialize the display, microphone, IMU, and
 > You may prove the same goals another way. The evidence is the point, not the task list.
 
 <a id="appendix-a"></a>
+**⬇︎ ===== DRAFT BOUNDARY — content below is a provisional draft ===== ⬇︎**
+
 ## 📎 Appendix A — Panel facts, wiring, power, and the link
 
 **Panel facts.** The 32×32 panel is a HUB75 display: 1024 RGB LEDs, 5 V logic, thirteen signals (six data: R1/G1/B1/R2/G2/B2; seven control: A/B/C/D, CLK, LAT, OE — some panels also expose E). It is scanned, so the whole image is not lit at once; the library refreshes rows fast enough that the eye sees one image. Adafruit rates the panel at up to 4 A with all LEDs on; typical animations draw less. Product: [Adafruit 2026](https://www.adafruit.com/product/2026); background: [RGB LED matrix basics](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix).

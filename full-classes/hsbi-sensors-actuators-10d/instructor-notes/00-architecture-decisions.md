@@ -57,6 +57,7 @@ The status vocabulary is deliberately small:
 | [D22](#d22) | Commits are instructor-only; agents never commit | accepted | every file; this log |
 | [D23](#d23) | Nine-day timetable, two project tracks, and a video artifact | accepted | syllabus; Modules 8–10; index |
 | [D24](#d24) | Module 6: two controllers, UART default, play mandatory | provisional | Module 6; Module 6 studio; reference project |
+| [D25](#d25) | ESP-NOW is this class's link; MQTT stays optional | provisional | Modules 6–8; syllabus; TODO |
 
 ## 1. Provenance — how this class came to be
 
@@ -542,6 +543,26 @@ Dates are design events, not every commit; Git history is the authority.
 
 **Evidence (first run, 2026-11-25).** Bootstrapping from the library's online matrix example was the fastest first-light route, and the pre-tested reference rig worked; every pod reached a stable pattern. Both links were used — one pod over UART, one over ESP-NOW — and the instructor's impression was that ESP-NOW caused less friction because there is no wiring to get wrong. One pod per route is not enough to move the default: UART stays the default and ESP-NOW the `◇`, and the next run times both with a whole cohort.
 
+<a id="d25"></a>
+### D25 — ESP-NOW is this class's link; MQTT stays optional
+
+**Status:** provisional (decided 2026-11-25 from the Module 6 run; first full run pending).
+
+**Context.** Module 6 ran with both links and both worked; the instructor's impression was that ESP-NOW caused less friction because there is no wiring to get wrong (D24 evidence). The timetable no longer has room for a networking module (D23), and the Networking & IoT class owns IP, MQTT, and brokers. Students also asked for a link that survives a busy bench.
+
+**Decision.**
+
+- **Within this class, ESP-NOW is the preferred way for two nodes to talk.** It is a peer link below IP: no router, no broker, no address configuration, and no TX/RX pair to swap. It removes the single most common wiring fault in the labs.
+- **MQTT remains optional** (Track B of the final project). It is the only option that gives a broker, a dashboard, and multi-client state, and it is the right choice when a team wants those; it is not a prerequisite for any module.
+- **UART stays the Module 6 default for now.** The module, the reference lab, and the run sheet are built around it, and one pod per route does not justify moving a default. ESP-NOW is the `◇` there and the first choice everywhere else.
+- **Introduce ESP-NOW earlier next run:** in Module 2 as the first link that just works, or before the Module 4 liquid challenge, where one node at the tank and one at the bench simplifies the setup.
+
+**Consequences.** Students meet networking as something small and physical before they meet it as a stack. The class does not teach IP addressing or broker setup to reach its outcomes; the System Boundary Document carries what a network interface would expose. A project that needs a dashboard still takes Track B.
+
+**Alternatives rejected.** MQTT as the class default (duplicates the Networking class, needs a broker on the network, and cost project time); IP/Wi-Fi in the core labs (same reason); UART everywhere (a wire per pair and the most common wiring fault); a phone hotspot per pod (worked in Module 5, but it is infrastructure the students then have to keep alive).
+
+**Revisit if.** A cohort's projects need broker semantics; the Networking class stops covering MQTT; or ESP-NOW's payload and peer-pairing limits block a project.
+
 **Evidence.** [Module 6](../modules/06-led-animation-sound-and-installations.md); [Module 6 studio](./06-module-6-studio.md); [reference project](./module6-panel-lab/README.md).
 
 **Revisit if.** A supported S3 board with enough exposed pins appears; ESP-NOW proves easier than UART in the room; or the play task stops producing evidence.
@@ -591,7 +612,6 @@ Dates are design events, not every commit; Git history is the authority.
 | Q9 | **Is the old Module 4 archive still useful?** Does anyone teach it, and do its links/story canon stay valid? | It is instructor-facing maintenance. | D15 |
 | Q11 | **How many M5StickC-S3 units are available, and is the BMI270 library stable?** | The IMU/display path depends on it. | D10 |
 | Q12 | **Is environment sensing covered enough?** The new Module 4 no longer has BME280/DHT22 as a core lab; Module 3 covers T/RH, and the final project can use environment sensors. | The handbook outcome 3 includes environment sensing. | D8, Appendix A |
-| Q13 | **Which semester is the module in?** The handbook says *5. Semester*. The syllabus no longer names one — the unconfirmed “6th semester” was removed on 2026-11-25, because advertising an unconfirmed number is worse than saying nothing. | Students read both; it affects prerequisites and cohort expectations. Confirm, then add it back in one place. | D1; syllabus |
 | Q14 | **Language of record.** The handbook says *Sprache: deutsch*; the class is taught and written in English and German. | If the Prüfungsausschuss treats the handbook line as binding, the material language needs a documented exception. | D16 |
 
 **Resolved.**
@@ -599,6 +619,8 @@ Dates are design events, not every commit; Git history is the authority.
 - **Q1 — Module 4 handbook coverage (2026-11-15).** The module handbook 3350 lists sensor principles as examples (*"z.B. Positions- und Abstandssensoren, Time-of-Flight, Gyroskop, Triangulation"*), not as a fixed catalogue, and permits the *Kombinationsprüfung*. The liquid challenge covers position, distance, and force directly; triangulation, gyroscope, and hydrostatic pressure are now reading homework in Module 8 (D18). D8 moves to **accepted**.
 
 - **Q10 — the collaboration wrapper (2026-11-16).** Resolved by D21: the study log is a standing `Log it` line inside every task, and each module closes with an exchange/evidence task; the letter tasks A/B retire. Modules 1–4 migrate at their next revision; this run only gains bracketed task numbers on their main dividers.
+
+- **Q13 — the semester line (2026-11-25).** Removed rather than answered. Other instructors may teach the class in a different semester, and this cohort is mixed: mostly 5th-semester students plus exchange students on a different schedule. No semester appears in student-facing text; the handbook and the LMS carry the binding information.
 
 ## 5. Recreation checklist
 
@@ -650,9 +672,10 @@ The authoritative wording is in the [syllabus](../syllabus.md). This table is a 
 - **2026-11-15** — Planning unit. D20 added: a teaching day is two 90-minute blocks (180 minutes); Module 5's run sheet and the constraints table now use that unit.
 - **2026-11-16** — Review gate. D22 added: no agent or collaborator commits, amends, rebases, tags, or pushes without an explicit instruction; changes stay in the working tree for the instructor's review. The same rule is recorded in Databases (D20) and Networking (D18).
 - **2026-11-16** — Timetable and project. D23 added: 9 teaching days, 48 school hours (≈36 clock hours) in 90/180-minute slots, CP2/CP3 moved, two project tracks with optional MQTT, Module 8 as a clinic, Day 9 feedback rehearsal plus a 5–10 minute assessed video, grade table B. D20 amended for the longer Days 7–9.
-- **2026-11-25** — Day 7–9 timing re-checked against the WS 2026/27 calendar (48 school hours, 26 delivered by Day 6, 22 left). Checkpoints consolidated: CP2 on Day 8 over Modules 4–7, run as a lane during the clinic, and no CP3 — Module 8's boundary document is reviewed at the Day 9 rehearsal instead. Module 9 stays Days 8–9; teams form and sketch the story in Day 7's self-study slot. Run sheets added for Module 7 and for the folded Modules 8–10 project support.
-- **2026-11-25** — Module 6 first run. D24 evidence recorded: the library's online matrix example and the pre-tested rig carried first light; UART and ESP-NOW both worked, with ESP-NOW feeling easier for lack of wiring. D24 stays provisional until the link default is decided on more than one pod per route.
 - **2026-11-16** — Vocabulary. D21 added: every module uses Task → Subtask → Evidence; Module 5 refactored as the reference (Tasks 1–5, `Proves:`/`Produces:`, standing `Log it`, closing exchange task); Modules 1–4 carry bracketed task numbers until their refactor; the sibling workbooks get the same TODO. Q10 resolved.
 - **2026-11-22** — Module 5 evidence and Module 6. D19 accepted after the evaluation: every pod controlled the strip, two pods built games with phone hotspots and a piezo; the guided format stays an observed-session pattern. D24 added: two controllers, UART default, ESP-NOW as the wireless extension, mandatory play task with a story hook, one 180-minute studio.
 - **2026-11-23** — Module 6 controller family. D24 extended: the ESP32/DMA choice is recorded against the ESP8266 + PxMatrix route that worked in earlier years, with the reason (no CPU left for audio and the link). The resource bank gained a [1/16-scan entry](../modules/Z-resources-bank.md#hub75-scan) so the module's Task 1 question has a reference, and the reference lab documents the GPIO-12 strapping hazard and a GPIO-18 remap.
 - **2026-11-23** — Module 6 panel bring-up. Corrected a factual claim in D24 and in the resource bank: the ESP8266 + PxMatrix harness is *not* identical to the ESP32 one — it chains the six colour registers with five jumpers and drives one data line, so it uses fewer GPIOs and three times the bits per frame. The 2026-11-21…23 bring-up also showed a dark panel with a running DMA driver (frames climbing, dark at brightness 255), so the sketch gained a brightness beacon, a config banner, a periodic diagnostic line and a serial console, and the lab gained a plan-B project, [`module6-panel-lab/pxmatrix-fallback/`](module6-panel-lab/pxmatrix-fallback/README.md), which separates a panel or ribbon fault from an ESP32 harness fault. The lab's wiring tables were renumbered to the panel's printed HUB75 order (R1 G1 / B1 GND / … / CLK LAT / OE GND): the earlier numbers were swapped within each pair, which silently swaps `CLK` and `LAT` — the classic cause of a black panel with a healthy driver. The whole wiring reference moved to the student side, [Module 6 Appendix A](../modules/06-led-animation-sound-and-installations.md#appendix-a), because students wire the panel themselves; the instructor lab keeps only build, test, failure table and known issues, and no longer duplicates pin data. The reference sketch gained a `c` console command that shows the corner/ramp frame alone, the only frame that proves the address lines.
+- **2026-11-25** — Day 7–9 timing re-checked against the WS 2026/27 calendar (48 school hours, 26 delivered by Day 6, 22 left). Checkpoints consolidated: CP2 on Day 8 over Modules 4–7, run as a lane during the clinic, and no CP3 — Module 8's boundary document is reviewed at the Day 9 rehearsal instead. Module 9 stays Days 8–9; teams form and sketch the story in Day 7's self-study slot. Run sheets added for Module 7 and for the folded Modules 8–10 project support.
+- **2026-11-25** — Module 6 first run. D24 evidence recorded: the library's online matrix example and the pre-tested rig carried first light; UART and ESP-NOW both worked, with ESP-NOW feeling easier for lack of wiring. D24 stays provisional until the link default is decided on more than one pod per route.
+- **2026-11-25** — Link and semester. D25 added: ESP-NOW is the class's preferred link, MQTT stays optional (Track B), UART remains the Module 6 default for now, and ESP-NOW moves earlier next run. Q13 resolved by removing the semester from student-facing text (mixed cohort, reusable material). Modules 5 and 6 moved their DRAFT BOUNDARY below the taught content, to the appendices.

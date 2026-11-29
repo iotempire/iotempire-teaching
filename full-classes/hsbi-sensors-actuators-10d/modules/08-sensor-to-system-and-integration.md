@@ -25,7 +25,7 @@ Agronomist **Dr. Elif Kaya** adds the constraint that matters: *“The plants do
 
 ## 🔀 Two tracks
 
-- **Track A — self-contained (default).** The node senses, filters, controls the actuator, and shows or logs the data. You write the System Boundary Document.
+- **Track A — self-contained (default).** The node senses, filters, controls the actuator, and shows or logs the data. If you need a second node, link it over **ESP-NOW** (preferred) or a UART — a peer link, not a broker. You write the System Boundary Document.
 - **Track B — networked (optional).** Add MQTT publish/subscribe and a dashboard or CLI, and test a broker restart.
 
 The final project uses the same split; choose the track you want to defend there.

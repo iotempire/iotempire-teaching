@@ -27,13 +27,15 @@ The last two days are a small project fair. Three stakeholders bring three real 
 - **Dr. Elif Kaya**, agronomist at Klimapark, wants a frost alarm and a vent/heater loop that keeps working when the network does not.
 - **Hendrik Brinkmann**, workshop lead at Brinkmann Maschinenbau, wants a part counter and a safe gate actuator for a test rig.
 
+**More seeds from the class.** A **people counter** for a doorway or corridor is a favourite: distance sensors from two angles, sensor fusion when they disagree, and the hard part is the two people who cross at exactly the wrong moment. An **advanced game or light-art installation** is the other one — you already have the panel and the microphone from Module 6, and the project lets you take them further than one session allowed. These are starting points, not assignments.
+
 Your **Project Team** — two Task Pods merged into 4–6 people — picks one story (or brings a stakeholder of your own), turns it into requirements, and builds a characterized sensor/actuator system. The story is the spine; the must-haves and the learning goals are the contract. By the end of the studio you have a working system, a measurement file, a short report, and a demo you can explain from the submitted artifacts.
 
 ## 🔀 Two project tracks
 
 Choose one track and write the choice into your kickoff:
 
-- **Track A — self-contained (default).** The node senses, filters, controls an actuator locally, and shows or logs the data. You write a **System Boundary Document** (1–2 pages): the interface it would expose — topics/payloads or serial/BLE/Wi-Fi, broker, security, failure behavior.
+- **Track A — self-contained (default).** The node senses, filters, controls an actuator locally, and shows or logs the data. A second node, if you need one, links over **ESP-NOW** (preferred) or a UART. You write a **System Boundary Document** (1–2 pages): the interface it would expose — topics/payloads or serial/BLE/Wi-Fi, broker, security, failure behavior.
 - **Track B — networked (optional).** Add MQTT publish/subscribe and a dashboard or CLI, and test a broker restart.
 
 Both tracks carry the same 5 points and the same sensing, characterization, actuation, and reliability must-haves.

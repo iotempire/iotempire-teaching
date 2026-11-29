@@ -18,8 +18,6 @@ By the end of this module, you can:
 5. Address individual pixels on a WS2812B strip, explain the single-wire data path, and choose a driver that survives Wi-Fi.
 6. Compute and measure a strip's power budget, and decide what a USB supply can and cannot power.
 
-**⬇︎ ===== DRAFT BOUNDARY — content below is a provisional draft ===== ⬇︎**
-
 ## 📖 Story — The Wall That Browned Out
 
 **Lumenwerk Gütersloh GmbH** is building a light wall for the Stadtmuseum's new exhibition. Curator **Aylin Demir** wants a warm, continuous glow that follows visitors along a 5-metre corridor. The prototype is beautiful for ten minutes — then the strip dims, the controller resets, and one section turns an unhealthy shade of pink.
@@ -223,6 +221,8 @@ The AI is the drafting tool; verification is the skill. If you want a standalone
 > You may prove the same goals another way. The evidence is the point, not the task list.
 
 <a id="appendix-a"></a>
+**⬇︎ ===== DRAFT BOUNDARY — content below is a provisional draft ===== ⬇︎**
+
 ## 📎 Appendix A — Background and failure modes
 
 **Forward voltage and voltage capping.** An LED is a diode: above its forward voltage `Vf` it conducts, and brightness follows current, not voltage. `Vf` depends on color (red ≈ 1.9 V, green ≈ 2.1 V, blue/white ≈ 3.0–3.4 V). The LED effectively caps the voltage across itself at `Vf`; the series resistor takes the difference `Vs − Vf`. On a 3.3 V pin, a blue LED with `Vf ≈ 3.2 V` leaves only 0.1 V across the resistor — tiny changes in `Vf` change the current enormously. That is why the same 220 Ω gives a bright red and a dim blue.

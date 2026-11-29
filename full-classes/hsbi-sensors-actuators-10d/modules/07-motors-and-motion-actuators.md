@@ -29,7 +29,7 @@ Hendrik asks the question that separates a prototype from a machine: *"What does
 
 ## 📖 Pod Study: Choosing and Driving a Motion Actuator
 
-This is **self/pod study, not a lecture.** Work through the concepts below with your Task Pod, look things up, ask an LLM, and keep notes — the goal is a shared mental model you can explain in the checkpoint.
+This is **mandatory reading, not a lecture.** Work through it with your Task Pod, look things up, ask an LLM, and keep notes. The three families you will not drive today — fluid power, thermal, unconventional — are required reading: the round-robin at the end of the day checks that you can compare them.
 
 ### The Actuator Landscape
 
@@ -145,21 +145,21 @@ Pair with a **neighbouring pod**:
 
 ### ★ Task 1: Servo by Position
 
-1. Connect the servo signal to a PWM-capable pin, and the servo's power to the separate 5 V supply (common ground).
+1. **First light, no AI.** Wire the servo signal to a PWM-capable pin and the servo's power to the separate 5 V supply (common ground), then flash the servo library's sweep example and confirm the arm moves. Module 6's lesson holds: the library example is the fastest path to a known-good rig.
 2. Sweep the servo across its range with a smooth, non-blocking update (no `delay()` blocking your loop — Module 6 habits).
 3. Measure the servo's current with the meter: idle/holding, sweeping, and blocked (gently hold the arm). Note the difference.
 4. Add a serial command (`0`–`180`) so you can set the angle by typing.
 
 ### ★ Task 2: DC Motor Speed and Direction
 
-1. Wire the motor to an H-bridge; connect the H-bridge logic to the MCU and the motor supply to the separate 5 V rail (common ground).
-2. Drive the motor forward and reverse, and vary speed with PWM on the enable pin.
+1. **First light, no AI.** Wire the motor to the H-bridge, with the H-bridge logic on the MCU and the motor supply on the separate 5 V rail (common ground). Drive forward and reverse with plain `HIGH`/`LOW` and confirm the motor spins before you add PWM.
+2. Vary the speed with PWM on the enable pin, in both directions.
 3. Measure the current at low speed, high speed, and with the shaft gently blocked (stall). Record the stall current — this is why driver ratings matter.
 4. Observe the motor's behavior at very low duty cycles (a motor may not even start) and explain why.
 
 ### ★ Task 3: Precise Steps with the Stepper
 
-1. Drive the 28BYJ-48 through the ULN2003 in full-step and then half-step mode.
+1. **First light, no AI.** Run the stepper example that ships with your library or driver board and confirm the shaft turns before you write the sequence, then drive the 28BYJ-48 through the ULN2003 in full-step and half-step mode.
 2. Command an exact number of steps (e.g. one revolution) and verify the angle against a protractor/mark.
 3. Compare positional precision with the servo and speed with the DC motor in one sentence each.
 4. Note how warm the motor becomes while holding position.
@@ -177,6 +177,10 @@ Join a sensor to a motor with real control logic:
 
 1. If available, power a Peltier element through a suitable driver and measure its current, the temperature change, and how hot the hot side gets. Relate this to "thermal actuators" from the taxonomy.
 2. Or research a pump/valve working point (flow, pressure, voltage, current) for the fountain/flow projects and write a short engineering note on how you would drive it safely.
+
+## Share: one working, one broken
+
+Before the day ends, each pod shows the room **one thing that works and one that does not** — a servo that tracks, a motor that stalls and recovers, a stepper that buzzes instead of turning. Thirty seconds each, no slides. The broken half is the interesting one: it is the same habit that made Module 6 work, and it is the raw material for your reflection.
 
 ## ✅ Suggested portfolio evidence (proofs of the learning goals)
 

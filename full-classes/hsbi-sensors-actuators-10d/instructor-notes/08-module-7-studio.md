@@ -18,9 +18,16 @@ Modules 5 and 6 set the pattern: a small first win, then the bench, then an open
 
 This is also the largest single-module allocation in the course: 8 school hours, twice Module 5 or Module 6. It is not a day to fill; it is a day to let the motors run.
 
+## What Module 6 taught us, applied here
+
+- **Library example first.** Module 6's fastest first light came from the library's own example, not a custom sketch. Each motor task now opens with "first light, no AI" — flash the example, confirm the movement, then write code.
+- **A pre-tested rig at the front.** Flash the three references the day before and keep them; when a pod is stuck, the question becomes "does ours behave like the front one?"
+- **No lecture.** Ten minutes of framing at the start of a session, then circulate. The reading happens in the third session.
+- **Finish with one working and one broken thing per pod.** It is the same close as Module 6, it takes five minutes, and it surfaces the failures that make good reflections.
+
 ## Before the session
 
-- **Pack per two pods:** one SG90-class servo, one small DC motor with a TB6612 or L298N driver, one 28BYJ-48 with its ULN2003 board, a separate 5 V supply, and jumpers. The Module 6 packing list already carries motors and joysticks; this day needs the driver boards with them.
+- **Pack per two pods:** one SG90-class servo, one small DC motor, one 28BYJ-48 with its ULN2003 board, a separate 5 V supply, and jumpers. **Students receive the DC motor driver boards** (TB6612 or L298N) — hand them out with the motors, and check each one's pinout before the room starts wiring.
 - **Say the power rule out loud:** motors never run from the 3.3 V pin or the board's regulator. Separate 5 V, common ground, driver in between.
 - **Flash the references.** Servo sweep, DC ramp in both directions, stepper N steps. If the agents are slow, the Module 5 backup sketches are the model for a non-AI fallback.
 - **CP2 is not today.** The checkpoint covers Modules 4–7 and runs on Day 8 as a lane while the Module 8 clinic is underway. That is deliberate: Day 7 is the longest content day in the course and this is the only module with three sessions, so the motors get the time and the feedback moves to the day before the build. Say it at the start, so nobody arrives expecting a checkpoint.
@@ -30,9 +37,9 @@ This is also the largest single-module allocation in the course: 8 school hours,
 | Time | Segment | What happens |
 |---:|---|---|
 | 0–10 | Safety and the current rule | Separate 5 V, common ground, driver between logic and motor, multimeter in series |
-| 10–70 | Task 1 — servo by position | Wire, sweep three angles, then drive the angle from a serial command |
+| 10–70 | Task 1 — servo by position | Flash the library sweep first, then wire, sweep three angles, and drive the angle from a serial command |
 | 70–80 | Break | — |
-| 80–140 | Task 2 — DC motor with the H-bridge | Two speeds each direction, then a PWM ramp; the enable pin is the interesting one |
+| 80–140 | Task 2 — DC motor with the H-bridge | Hand out the driver boards; `HIGH`/`LOW` first, then two speeds each direction and a PWM ramp |
 | 140–180 | Stall and current | Block the shaft briefly, read the current, write the number down; compare it with the running current |
 
 If the room is slow, cut the stepper in Session 2 — but not the stall measurement. The current number is the learning goal.
@@ -41,9 +48,10 @@ If the room is slow, cut the stepper in Session 2 — but not the stall measurem
 
 | Time | Segment | What happens |
 |---:|---|---|
-| 0–35 | Task 3 — stepper | N steps, direction, and a step rate the motor accepts; find the rate where it buzzes instead of turning |
-| 35–75 | Task 4 — sensor in the loop | Module 4's ToF or ultrasonic drives servo position or motor speed; add hysteresis so it stops twitching |
-| 75–90 | `◇` Task 5 or harden Task 4 | Thermal actuator as reading plus a mock, or make Task 4 robust |
+| 0–35 | Task 3 — stepper | Run the stepper example first, then N steps, direction, and a step rate the motor accepts; find the rate where it buzzes instead of turning |
+| 35–70 | Task 4 — sensor in the loop | Module 4's ToF or ultrasonic drives servo position or motor speed; add hysteresis so it stops twitching |
+| 70–85 | `◇` Task 5 or harden Task 4 | Thermal actuator as reading plus a mock, or make Task 4 robust |
+| 85–90 | Share | One working and one broken thing per pod, thirty seconds each |
 
 Task 4 is the bridge to the project: the smallest honest example of "sensor → filter → rule → actuator", which Module 8 then formalises.
 
@@ -51,7 +59,7 @@ Task 4 is the bridge to the project: the smallest honest example of "sensor → 
 
 | Time | Segment | What happens |
 |---:|---|---|
-| 0–25 | Handbook families | One family per pod — hydraulic/pneumatic, thermal, unconventional, motor sizing — one minute each at the front (D18) |
+| 0–25 | Handbook families | One family per pod — hydraulic/pneumatic, thermal, unconventional, motor sizing — one minute each at the front. This is where the mandatory reading is checked (D18) |
 | 25–35 | The comparison table | Fill the five-family table from the module together; the examinable breadth is now in the room |
 | 35–70 | Project teams form | Two pods merge into 4–6; pick the story; draft requirements against the syllabus must-haves |
 | 70–85 | Pitches | 90 seconds per team, one question from the room |
