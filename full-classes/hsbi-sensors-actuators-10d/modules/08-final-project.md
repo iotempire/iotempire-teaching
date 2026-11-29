@@ -53,6 +53,8 @@ Both tracks carry the same 5 points and the same sensing, characterization, actu
 
 ### ★ Task 1 — Kickoff: story, team, requirements
 
+*You sketched a story and a first prototype in Day 7's last block; this task makes it concrete and confirms it.*
+
 **Proves:** Goal 1 · **Produces:** a named stakeholder, a requirements list, and the must-have mapping.
 
 1. Craft a story around a real stakeholder — a person with a name and a problem. It must be playable and pitchable, not a topic.
