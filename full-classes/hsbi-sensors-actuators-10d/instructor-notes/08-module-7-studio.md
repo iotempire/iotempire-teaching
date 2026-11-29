@@ -1,4 +1,4 @@
-# Module 7 Studio — Motors & Motion Actuators
+# Module 7 Studio — Motors, Motion & Connectivity
 
 [Module 7](../modules/07-motors-and-motion-actuators.md) · [Architecture decisions](./00-architecture-decisions.md) · [All instructor notes](./README.md)
 
@@ -8,15 +8,15 @@
 |---|---|
 | **Prepare** | One motor set per two pods, multimeters, the three reference sketches flashed |
 | **Practice** | Measure the stall current of one DC motor yourself before the day — know the number |
-| **Students leave with** | A servo at three angles, a DC motor at two speeds each way, a stepper that steps a known count, one honest current reading, and a project team with a story sketch |
-| **Must run** | Servo, DC motor with the H-bridge, one current measurement, team formation |
+| **Students leave with** | A servo at three angles, a DC motor at two speeds each way, a stepper that steps a known count, one honest current reading, and one value that made it off the bench |
+| **Must run** | Servo, DC motor with the H-bridge, one current measurement, one connectivity route |
 | **Cut first** | The stepper (Task 3), then the `◇` stretcher — never the current measurement |
 
 ## Why this day is open
 
 Modules 5 and 6 set the pattern: a small first win, then the bench, then an open end (D19, D24). Module 7 carries more handbook breadth than any other module — hydraulics, pneumatics, thermal and unconventional actuators — and none of it is on the bench. That breadth is **reading, not teaching** (D18): each pod reads one family and reports back in a minute. The bench time goes to the three actuators the students can actually hold.
 
-This is also the largest single-module allocation in the course: 8 school hours, twice Module 5 or Module 6. It is not a day to fill; it is a day to let the motors run.
+This is also the largest single-module allocation in the course: 8 school hours, twice Module 5 or Module 6. It is not a day to fill; it is a day to let the motors run — and then to send one number off the bench, which is the module handbook's *Konnektivität und Netzwerkanbindung* (D26).
 
 ## What Module 6 taught us, applied here
 
@@ -30,7 +30,8 @@ This is also the largest single-module allocation in the course: 8 school hours,
 - **Pack per two pods:** one SG90-class servo, one small DC motor, one 28BYJ-48 with its ULN2003 board, a separate 5 V supply, and jumpers. **Students receive the DC motor driver boards** (TB6612 or L298N) — hand them out with the motors, and check each one's pinout before the room starts wiring.
 - **Say the power rule out loud:** motors never run from the 3.3 V pin or the board's regulator. Separate 5 V, common ground, driver in between.
 - **Flash the references.** Servo sweep, DC ramp in both directions, stepper N steps. If the agents are slow, the Module 5 backup sketches are the model for a non-AI fallback.
-- **CP2 is not today.** The checkpoint covers Modules 4–7 and runs on Day 8 as a lane while the Module 8 clinic is underway. That is deliberate: Day 7 is the longest content day in the course and this is the only module with three sessions, so the motors get the time and the feedback moves to the day before the build. Say it at the start, so nobody arrives expecting a checkpoint.
+- **CP2 is not today.** The checkpoint covers Modules 4–7 and runs on Day 8 as a lane while the project kickoff and clinic are underway. That is deliberate: Day 7 is the longest content day in the course and this is the only module with three sessions, so the motors and the link get the time and the feedback moves to the day before the build. Say it at the start, so nobody arrives expecting a checkpoint.
+- **Connectivity prep.** Confirm that the room can reach a public broker on port 1883 (`broker.hivemq.com` or `test.mosquitto.org`) and that a phone hotspot works. **Do not plan on eduroam**: it is WPA2-Enterprise with a server certificate and the campus WLAN isolates clients, so a board cannot reach a laptop or another board. Have two boards flashed for ESP-NOW and one for the web-server demo as fallbacks. The OpenWrt routers stay in the cupboard until the final project.
 
 ## Session 1 — 08:30–11:30 (180 minutes): servo, DC motor, stall current
 
@@ -50,27 +51,26 @@ If the room is slow, cut the stepper in Session 2 — but not the stall measurem
 |---:|---|---|
 | 0–35 | Task 3 — stepper | Run the stepper example first, then N steps, direction, and a step rate the motor accepts; find the rate where it buzzes instead of turning |
 | 35–70 | Task 4 — sensor in the loop | Module 4's ToF or ultrasonic drives servo position or motor speed; add hysteresis so it stops twitching |
-| 70–85 | `◇` Task 5 or harden Task 4 | Thermal actuator as reading plus a mock, or make Task 4 robust |
-| 85–90 | Share | One working and one broken thing per pod, thirty seconds each |
+| 70–90 | `◇` Task 5 or harden Task 4 | Thermal actuator as reading plus a mock, or make Task 4 robust |
 
 Task 4 is the bridge to the project: the smallest honest example of "sensor → filter → rule → actuator", which Module 8 then formalises.
 
-## Session 3 — 14:15–15:45 (90 minutes, supervised self-study): reading and team formation
+## Session 3 — 14:15–15:45 (90 minutes, supervised self-study): reading and connectivity
 
 | Time | Segment | What happens |
 |---:|---|---|
 | 0–25 | Handbook families | One family per pod — hydraulic/pneumatic, thermal, unconventional, motor sizing — one minute each at the front. This is where the mandatory reading is checked (D18) |
 | 25–35 | The comparison table | Fill the five-family table from the module together; the examinable breadth is now in the room |
-| 35–70 | Project teams form | Two pods merge into 4–6; pick the story; draft requirements against the syllabus must-haves |
-| 70–85 | Pitches | 90 seconds per team, one question from the room |
-| 85–90 | Commit and log | Story and draft requirements in the repository; preview Day 8 |
+| 35–45 | Pick a route | MQTT to a public broker (recommended), ESP-NOW between two boards, or a web server on the ESP; get one board onto that path |
+| 45–80 | Connectivity lab | One measured value off the bench, both directions if the route allows: publish/command, send/receive, or request/toggle. Log the topic or peer and one failure |
+| 80–90 | Share | One working and one broken thing per pod, plus the value that made it off the bench |
 
-Keep formation tight: **team and story by minute 70, or you pick for them.** Modules 9 and 10 assume a team arrives on Day 8 with a story in hand. If they arrive empty, Day 8 has no build slot left.
+Keep the lab small: one value, one direction each way, one failure. A pod that publishes its stall current and reads it on a phone has done the whole exercise.
 
 ## What to demo, what to hand over
 
-- **Demo:** one servo that goes where it is told, one motor that runs both ways, one current number with the shaft blocked.
-- **Hand over:** the reading table, the reference sketches, and each project team's story draft.
+- **Demo:** one servo that goes where it is told, one motor that runs both ways, one current number with the shaft blocked, and one value visible on a phone.
+- **Hand over:** the reading table and the reference sketches.
 - The joystick dev boards belong to the play task and the project; keep them on the table, not in the cupboard.
 
 ## Common failures
@@ -84,4 +84,4 @@ Keep formation tight: **team and story by minute 70, or you pick for them.** Mod
 
 ## After the run
 
-Record in the TODO and the ADR: which driver boards survived, what the stall current was, which family each pod read, and whether the teams formed cleanly in the self-study slot. If formation consumed the whole slot, Day 8's build block is at risk — note it and move story confirmation into the LMS.
+Record in the TODO and the ADR: which driver boards survived, what the stall current was, which family each pod read, which connectivity route pods chose, and what failed. If the public broker was unreachable, say so and note the fallback that worked.

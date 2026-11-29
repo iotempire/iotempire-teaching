@@ -1,10 +1,10 @@
-# Module 7 – Motors & Motion Actuators
+# Module 7 – Motors, Motion & Connectivity
 
-[← Back to Module 6](./06-led-animation-sound-and-installations.md) | [Quick module index](./00-index.md) | [Next: Module 8 →](./08-sensor-to-system-and-integration.md)
+[← Back to Module 6](./06-led-animation-sound-and-installations.md) | [Quick module index](./00-index.md) | [Next: Module 8 — Final Project →](./08-final-project.md)
 
-> Now the node moves things. Servos, DC motors, and steppers each solve a different motion problem — and each has its own driver, current draw, and safety rules.
+> Now the node moves things. Servos, DC motors, and steppers each solve a different motion problem — and then the node sends one measured number to the rest of the system.
 
-**Course placement:** Day 7 — the motion-actuator studio. Servos, DC motors, and steppers each solve a different motion problem.
+**Course placement:** Day 7 — motors first, then the connectivity block that covers the module handbook's network requirement. Checkpoint 2 (Modules 4–7) comes at the start of Day 8.
 
 ## 🎯 Learning Goals
 
@@ -17,6 +17,7 @@ By the end of this module, you can:
 4. Step a stepper motor precisely and explain the difference from the other two.
 5. Measure motor current, recognize stall, and follow the safety rules for motor supplies and grounds.
 6. Couple a sensor to a motor with a simple control logic.
+7. Get one measured value off the bench — ESP-NOW, MQTT to a broker, or a small web server — and explain why the campus network is not an option.
 
 
 **⬇︎ ===== DRAFT BOUNDARY — content below is a provisional draft ===== ⬇︎**
@@ -178,6 +179,23 @@ Join a sensor to a motor with real control logic:
 1. If available, power a Peltier element through a suitable driver and measure its current, the temperature change, and how hot the hot side gets. Relate this to "thermal actuators" from the taxonomy.
 2. Or research a pump/valve working point (flow, pressure, voltage, current) for the fountain/flow projects and write a short engineering note on how you would drive it safely.
 
+## 📡 Connectivity: one number off the bench
+
+Everything so far stayed on one board. The module handbook asks for *Konnektivität und Netzwerkanbindung*, so before the day ends you get **one measured value off the bench** — by whichever route you like. Nothing here changes which project track you take, and none of it is required for the final project's default track. **MQTT is the one worth the time**: it is what the networked track uses.
+
+Pick one, or try two if your pod is fast:
+
+1. **MQTT to a public broker (recommended).** Publish the stall current you just measured, or a temperature, to a public test broker — `broker.hivemq.com` or `test.mosquitto.org` — and subscribe from a phone or a second board. Twenty minutes buys you publish/subscribe, a topic hierarchy, and the realisation that the broker is a third party.
+2. **ESP-NOW (optional).** Two boards, one value, no infrastructure at all. This is the class's preferred peer link for the project, and the only route that works when there is no usable network.
+3. **A web server on the ESP (optional).** Serve a small page with the temperature, or let an HTTP request toggle an LED or step the motor. Optionally start an access point on the ESP and connect your phone directly — the demo that works anywhere, with no router and no internet.
+
+> [!WARNING]
+> **The campus network is not an option.** eduroam uses WPA2-Enterprise with a server certificate; the ESP32's TLS stack and certificate size make that impractical, and the campus WLAN isolates clients, so a board cannot reach your laptop or another board even when it has joined. Use a phone hotspot, one of the class's OpenWrt routers (final project only — ask the instructor), or a peer link that needs no network. If you want to build your own bridge, [martin-ger/esp32_nat_router](https://github.com/martin-ger/esp32_nat_router) turns a spare ESP32 into a NAT router and L2 repeater — a genuinely useful final-project component.
+
+Hendrik's gate makes the smallest honest demo: publish the gate state, then command it from a phone.
+
+**Log it.** The route you chose, the topic or peer, the value that arrived, and one failure you observed — broker unreachable, peer missing, phone on the wrong network.
+
 ## Share: one working, one broken
 
 Before the day ends, each pod shows the room **one thing that works and one that does not** — a servo that tracks, a motor that stalls and recovers, a stepper that buzzes instead of turning. Thirty seconds each, no slides. The broken half is the interesting one: it is the same habit that made Module 6 work, and it is the raw material for your reflection.
@@ -190,7 +208,8 @@ Before the day ends, each pod shows the room **one thing that works and one that
 4. Sensor→motor logic: the control rule, the hysteresis, and the safety interlock.
 5. Actuator choice table: for three tasks (pointer gauge, wheel, precise dial), pick servo/DC/stepper and justify by torque, precision, and control complexity.
 6. Five-family comparison: one row per family (electric, fluid, thermal, optical, unconventional) with principle, typical use, strength, limitation, and one failure mode — from the reading, no hardware needed.
-7. Deeper question: Why is "the motor turns" not enough information to design a supply or driver?
+7. Connectivity: one measured value off the bench — the route, the topic or peer, and one thing that failed.
+8. Deeper question: Why is "the motor turns" not enough information to design a supply or driver?
 
 
 > [!IMPORTANT]
@@ -209,4 +228,4 @@ Before the day ends, each pod shows the room **one thing that works and one that
 
 ---
 
-[← Previous: Module 6](./06-led-animation-sound-and-installations.md) | [Back to front page](../README.md) | [Quick module index](./00-index.md) | [Next: Module 8 — From Sensor to System →](./08-sensor-to-system-and-integration.md)
+[← Previous: Module 6](./06-led-animation-sound-and-installations.md) | [Back to front page](../README.md) | [Quick module index](./00-index.md) | [Next: Module 8 — Final Project →](./08-final-project.md)

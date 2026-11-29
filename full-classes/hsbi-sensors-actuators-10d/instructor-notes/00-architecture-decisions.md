@@ -58,6 +58,7 @@ The status vocabulary is deliberately small:
 | [D23](#d23) | Nine-day timetable, two project tracks, and a video artifact | accepted | syllabus; Modules 8–10; index |
 | [D24](#d24) | Module 6: two controllers, UART default, play mandatory | provisional | Module 6; Module 6 studio; reference project |
 | [D25](#d25) | ESP-NOW is this class's link; MQTT stays optional | provisional | Modules 6–8; syllabus; TODO |
+| [D26](#d26) | Modules 8–10 merge into one final project; connectivity moves to Module 7 | accepted | Module 7; Module 8; syllabus; index |
 
 ## 1. Provenance — how this class came to be
 
@@ -400,7 +401,7 @@ Dates are design events, not every commit; Git history is the authority.
 
 **Alternatives rejected.** Buying triangulation or pressure hardware; adding a new lab module; leaving the syllabus examples uncovered; turning the reading into a graded quiz.
 
-**Evidence.** [Module 7](../modules/07-motors-and-motion-actuators.md); [Module 8](../modules/08-sensor-to-system-and-integration.md); [liquid-level principles](../modules/Z-resources-bank.md#liquid-level-principles).
+**Evidence.** [Module 7](../modules/07-motors-and-motion-actuators.md); [Module 8](../modules/08-final-project.md); [liquid-level principles](../modules/Z-resources-bank.md#liquid-level-principles).
 
 <a id="d19"></a>
 ### D19 — Module 5 is evaluated: guided walkthrough, then challenge
@@ -494,8 +495,8 @@ Dates are design events, not every commit; Git history is the authority.
 - **Timetable:** 9 teaching days, **48 school hours (≈36 clock hours)**, 90- and 180-minute slots. The annual pattern varies over 8–10 days and is published in the LMS; student-facing text uses school hours, not a fixed block count. No Day 10.
 - **Checkpoints:** CP1 stays at the start of Day 4 (Modules 1–3). CP2 moves to the start of Day 8 and covers **Modules 4–7**, run as a lane while the Module 8 clinic is underway. There is no CP3: Module 8 is taught that same day, so its boundary document is checked at the Day 9 rehearsal. Day 9 stays free for the project.
 - **Project tracks:** Track A (default) is self-contained — local control loop, local UI/logging, and a **System Boundary Document** describing the network interface it would expose. Track B (optional) implements MQTT and a dashboard, and tests a broker restart. Both carry the same 5 points and the same sensing, characterization, actuation, and reliability must-haves.
-- **Module 8** becomes a one-block clinic: boundary, local loop, filter, fault behavior; MQTT and dashboard are `◇` (Track B).
-- **Kickoff split:** teams form and sketch the story in Day 7's supervised-self-study slot; Day 8 confirms the requirements with the Module 8 boundary template in hand and takes the first build. Module 9 itself stays Days 8–9 — the Day 7 slot is preparation, not graded studio time — and this keeps Day 8 from carrying the whole clinic, the kickoff, and a build at once.
+- **Modules 8–10 merge into one final-project module** (D26), with the boundary clinic as its opening block; MQTT and the dashboard are the `◇` Track B.
+- **Kickoff on Day 8.** Teams form and pitch there; Day 7's third slot carries the connectivity block instead, which is also what removed the need to split the kickoff.
 - **Final session:** Day 9, 08:30–11:30 finish, beautify, and practise; 11:30–12:30 break; 12:30–14:00 demo preparation and a full rehearsal; 14:15–15:45 three teams × 30 minutes (15–20 presentation, feedback fills the slot). The live walkthrough is a **feedback rehearsal**; the assessed artifacts are the submitted 5–10 minute video, slide deck, and documentation. The video is recorded and edited after class and submitted by the last day of the examination period (*Prüfungszeitraum*, announced in the LMS). The Part 1 portfolio is due on the same day; its Days 7–9 reflection may be written on the evening of Day 9 or the next morning.
 - **Grade table:** 20 = 1.0, 19 = 1.3, 18 = 1.7, 17 = 2.0, 16 = 2.3, 15 = 3.0, 14 = 4.0, below 14 = 5.0. A 2.7 is not a table row; the instructor may award it for an overall 3.0 performance with an exceptionally well-shaped portfolio.
 
@@ -503,7 +504,7 @@ Dates are design events, not every commit; Git history is the authority.
 
 **Alternatives rejected.** Keeping MQTT mandatory (duplicates the Networking class and costs project time); a 10-minute stage talk per team (nervous, weak evidence, no room for retries); assessing the live presentation (contradicts the artifact-based Kombinationsprüfung and the syllabus); lowering the pass mark to fit a full German grade scale (the 14-point pass stays); publishing a fixed block count and converting it to clock hours (caused the 22-block/44-hour/33-clock-hour miscount).
 
-**Evidence.** [Syllabus](../syllabus.md); [Module 8](../modules/08-sensor-to-system-and-integration.md); [Module 9](../modules/09-final-project-studio.md); [Module 10](../modules/10-demonstration-and-presentation.md); [index](../modules/00-index.md).
+**Evidence.** [Syllabus](../syllabus.md); [Module 8 — Final Project](../modules/08-final-project.md); [index](../modules/00-index.md).
 
 **Revisit if.** The timetable returns to 10 days; the Prüfungsausschuss rejects the contact-hour deviation; or a cohort wants the networked track as the default.
 
@@ -562,6 +563,29 @@ Dates are design events, not every commit; Git history is the authority.
 **Alternatives rejected.** MQTT as the class default (duplicates the Networking class, needs a broker on the network, and cost project time); IP/Wi-Fi in the core labs (same reason); UART everywhere (a wire per pair and the most common wiring fault); a phone hotspot per pod (worked in Module 5, but it is infrastructure the students then have to keep alive).
 
 **Revisit if.** A cohort's projects need broker semantics; the Networking class stops covering MQTT; or ESP-NOW's payload and peer-pairing limits block a project.
+
+<a id="d26"></a>
+### D26 — Modules 8–10 merge into one final project; connectivity moves to Module 7
+
+**Status:** accepted (2026-11-25).
+
+**Context.** CP2 covers Modules 4–7 at the start of Day 8, and Module 8 was taught after it on the same day — so Module 8 could never be checkpointed, and its learning goals were assessed only through the project. Its content (boundary, local loop, fault injection, optional MQTT) is exactly the project's must-haves. At the same time Day 7 is the only eight-school-hour content day in the course, and its motor tasks do not fill it, while the module handbook's *Konnektivität und Netzwerkanbindung* had no bench of its own.
+
+**Decision.**
+
+- **Modules 8, 9 and 10 become one module:** Module 8 — Final Project, Days 8–9. The boundary clinic is its opening block on Day 8, the studio tasks follow, and the walkthrough and video close it. One learning-goal list, one evidence list.
+- **The class runs Modules 0–8.** Part 1 of the assessment covers Modules 0–7; Part 2 is Module 8. The 20 points do not change, and neither does the grade table.
+- **Connectivity moves to Module 7**, taught after the motors: one measured value off the bench via MQTT to a public broker (recommended), ESP-NOW, or a small web server on the ESP. All three are optional play; none changes a project's required track.
+- **The campus network is explicitly out.** eduroam's WPA2-Enterprise certificate and the client-isolating WLAN make it unusable for student nodes; the material points to phone hotspots, borrowed OpenWrt routers (final project only), and [`martin-ger/esp32_nat_router`](https://github.com/martin-ger/esp32_nat_router).
+- **The kickoff returns to Day 8.** Teams form and pitch there, because Day 7's third slot now carries connectivity.
+
+**Consequences.** The project stops being split across three files and two naming schemes, and Module 8 is assessed where it always was: as the project. Module 7 fills its eight hours with a handbook requirement and gains a concrete, low-infrastructure link lab. The handbook's system-architecture line is claimed by Module 7 (connectivity) and Module 8 (the system), which is where the evidence is.
+
+**Alternatives rejected.** Keeping three modules with a Module 8 that cannot be checkpointed (a fiction); moving CP2 after Module 8 (no room on Day 8); leaving the handbook's network requirement without a bench (uncovered in practice); making MQTT mandatory in Module 7 (duplicates the Networking class and contradicts D25).
+
+**Revisit if.** A cohort wants the boundary clinic as a separate, assessed module; or Day 7 loses its third session.
+
+**Evidence.** [Module 7](../modules/07-motors-and-motion-actuators.md); [Module 8](../modules/08-final-project.md); [syllabus](../syllabus.md); [index](../modules/00-index.md).
 
 **Evidence.** [Module 6](../modules/06-led-animation-sound-and-installations.md); [Module 6 studio](./06-module-6-studio.md); [reference project](./module6-panel-lab/README.md).
 
@@ -679,3 +703,4 @@ The authoritative wording is in the [syllabus](../syllabus.md). This table is a 
 - **2026-11-25** — Day 7–9 timing re-checked against the WS 2026/27 calendar (48 school hours, 26 delivered by Day 6, 22 left). Checkpoints consolidated: CP2 on Day 8 over Modules 4–7, run as a lane during the clinic, and no CP3 — Module 8's boundary document is reviewed at the Day 9 rehearsal instead. Module 9 stays Days 8–9; teams form and sketch the story in Day 7's self-study slot. Run sheets added for Module 7 and for the folded Modules 8–10 project support.
 - **2026-11-25** — Module 6 first run. D24 evidence recorded: the library's online matrix example and the pre-tested rig carried first light; UART and ESP-NOW both worked, with ESP-NOW feeling easier for lack of wiring. D24 stays provisional until the link default is decided on more than one pod per route.
 - **2026-11-25** — Link and semester. D25 added: ESP-NOW is the class's preferred link, MQTT stays optional (Track B), UART remains the Module 6 default for now, and ESP-NOW moves earlier next run. Q13 resolved by removing the semester from student-facing text (mixed cohort, reusable material). Modules 5 and 6 moved their DRAFT BOUNDARY below the taught content, to the appendices.
+- **2026-11-25** — Structure. D26 added: Modules 8–10 merge into one final-project module (Module 8, Days 8–9), because the old Module 8 could never be checkpointed and its content is the project's must-haves. Connectivity — MQTT to a public broker, ESP-NOW, an ESP web server — moves to Module 7 after the motors and covers the handbook's network requirement; the campus network (eduroam, client isolation) is explicitly out. The kickoff returns to Day 8, and the class runs Modules 0–8.

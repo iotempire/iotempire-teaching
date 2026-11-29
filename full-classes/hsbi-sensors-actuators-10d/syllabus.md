@@ -135,7 +135,7 @@ You build and maintain one personal **GitHub portfolio**. The small tasks in eac
 
 | Component | Points | Details |
 |---|---|---|
-| Module 0 + Modules 1–8 — core technologies and lab challenges | 11 points | Portfolio setup, the technical labs, code, measurements, wiring, characterization, and functional artifacts that prove each module's learning goals. Module 0 is normally completed before Day 1; in a cohort that needs more setup time it can run as the first in-class module (same 1 point, same evidence). |
+| Module 0 + Modules 1–7 — core technologies and lab challenges | 11 points | Portfolio setup, the technical labs, code, measurements, wiring, characterization, and functional artifacts that prove each module's learning goals. Module 0 is normally completed before Day 1; in a cohort that needs more setup time it can run as the first in-class module (same 1 point, same evidence). |
 | Individual reflection and engineering decision log | 4 points | One logbook entry after each teaching day (Days 1–9, `ref01.md`–`ref09.md`): what you tried, what broke, how your mental model shifted, how you verified AI suggestions, and a short self-assessment against the module learning goals. |
 | **Part 1 total** | **15 points** | **75% of the assessment.** |
 
@@ -248,13 +248,14 @@ The kit is deliberately two-layered, so you can move fast and still meet real ph
   - Actuators: SG90 servo, small DC motor, 28BYJ-48 stepper with ULN2003, H-bridge driver (TB6612 / L298N), 5 V relay, piezo buzzer, high-brightness RGB LEDs, WS2812 / NeoPixel strip.
 - **Instruments:** **three shared digital multimeters** (one per two pods), **three shared HX711 load-cell scales with a known calibration mass (e.g., 50 g) per scale** (one per two pods; a second check weight is optional), USB power meter, thermometer for reference measurements; **no benchtop oscilloscope** — Module 2 builds/selects an ESP32-based scope/logic analyzer (with PulseView/sigrok) that the class uses for the rest of the course.
 - **Broker & infrastructure:** a Mosquitto MQTT broker running on any host in the network — a local OpenWrt travel router, a small Linux/Raspberry Pi host, or a laptop — plus laptops, USB power supplies, and hubs. Node-RED is optional; IoTempower is an optional declarative tool.
+- **Project routers (on request):** a few OpenWrt travel routers (Cudy TR1200) with Mosquitto pre-installed, lent to Project Teams for the final project only — DHCP, a broker, and no internet dependency. The campus network is not usable for student nodes: eduroam's WPA2-Enterprise certificate and the client-isolating WLAN block it, which is why ESP-NOW, a hotspot, or a borrowed router is the practical route.
 
 > [!WARNING]
 > **Electrical safety.** All microcontrollers here are 3.3 V logic. Never power motors, relays, strips, or locks directly from a GPIO pin. Always share a common ground between logic and load supplies, and never connect 5 V or 12 V to a 3.3 V pin. Disconnect power before rewiring.
 
 ## 9-Day Course Schedule
 
-The module is planned as **48 school hours (≈36 clock hours)** over **9 teaching days**, one module per day. The day table is a planning abstraction: a day may hold two, three, or four 90- or 180-minute slots, and the LMS publishes the binding times. Modules 1–8 deliver the technical foundations; the final-project arc (Modules 9–10) spans Days 8–9 so there is genuine build, rehearsal, and feedback time.
+The module is planned as **48 school hours (≈36 clock hours)** over **9 teaching days**, one module per day. The day table is a planning abstraction: a day may hold two, three, or four 90- or 180-minute slots, and the LMS publishes the binding times. Modules 1–7 deliver the technical foundations; Module 8 is the final project, spanning Days 8–9 so there is genuine build, rehearsal, and feedback time.
 
 > Indicative plan. The day-by-day mapping below is a planning draft and may shift — including during the semester — as we refine this class together. The learning objectives and the final project matter more than the exact day a topic lands on.
 
@@ -267,9 +268,9 @@ The module is planned as **48 school hours (≈36 clock hours)** over **9 teachi
 | 4 | [Module 4 — Liquid Measurement & Sensor Selection](./modules/04-liquid-measurement-and-sensor-selection.md) **+ Checkpoint 1** | *2-pod practice round (larger cohorts) or pod checkpoints first (Modules 1–3), then:* liquid-level sensing for a charter boat — binary/threshold/continuous/hybrid sensing, two pods aim for 4–5 decision-sheet rows, failure cases, IMU shock/motion; pod recommendation and theory reports. |
 | 5 | [Module 5 — LEDs & Light as Output](./modules/05-leds-and-light-output.md) | LED current limiting, PWM and gamma, RGB mixing, first addressable strip and power budget. |
 | 6 | [Module 6 — LED Animation, Sound & Interactive Installations](./modules/06-led-animation-sound-and-installations.md) | Two-controller 32×32 HUB75 bring-up and power ceiling, non-blocking breathing, microphone/IMU over UART (ESP-NOW optional), mandatory play task with a story hook. |
-| 7 | [Module 7 — Motors & Motion Actuators](./modules/07-motors-and-motion-actuators.md) | Servo control, DC motor speed/direction with an H-bridge, stepper stepping, current measurement; the remaining actuator families from the handbook as reading and a short round-robin. The supervised self-study slot closes the day by forming the project teams and sketching the story. |
-| 8 | [Module 8 — From Sensor to System: Boundary, Local Loop & Optional MQTT](./modules/08-sensor-to-system-and-integration.md) **+ Checkpoint 2 + kickoff confirmation** | *Checkpoint 2 runs as a lane while the clinic is underway (Modules 4–7), then:* system boundary and interface specification, local orchestration/filter/fault behavior; MQTT and dashboard as the optional networked track; the teams confirm their requirements and start the first build. |
-| 9 | [Module 9 — Final Project Studio](./modules/09-final-project-studio.md) + [Module 10 — Project Video & Feedback Walkthrough](./modules/10-demonstration-and-presentation.md) | Finish and beautify, then demo preparation and a full rehearsal; three teams, 30 minutes each, in the third slot (15–20 presentation, feedback fills the slot); video recorded and edited after class and submitted by the last day of the examination period; retrospective and portfolio polish. |
+| 7 | [Module 7 — Motors, Motion & Connectivity](./modules/07-motors-and-motion-actuators.md) | Servo control, DC motor speed/direction with an H-bridge, stepper stepping, current measurement; the remaining actuator families from the handbook as reading and a short round-robin; then one measured value off the bench — MQTT to a public broker, ESP-NOW between two boards, or a web server on the ESP. The campus network is not usable (eduroam, client isolation). |
+| 8 | [Module 8 — Final Project](./modules/08-final-project.md) **+ Checkpoint 2** | *Checkpoint 2 runs as a lane (Modules 4–7), then:* kickoff and requirements, the boundary clinic (system boundary, local loop, safe state, first fault tests), and the first end-to-end build. MQTT and the dashboard are the optional networked track; OpenWrt routers are available on request for the project. |
+| 9 | [Module 8 — Final Project](./modules/08-final-project.md) (continued) | Characterization and fault injection done during the week, then finish and beautify, demo preparation and a full rehearsal; three teams, 30 minutes each, in the third slot (15–20 presentation, feedback fills the slot); video recorded and edited after class and submitted by the last day of the examination period; retrospective and portfolio polish. |
 
 
 > [!TIP]
@@ -278,7 +279,7 @@ The module is planned as **48 school hours (≈36 clock hours)** over **9 teachi
 <a id="final-project-requirements-5-points"></a>
 ## Final Project Requirements (5 Points)
 
-The final project is a sensor/actuator system built by **Project Teams of 4–6 students** — the project merges two Task Pods from Modules 1–8, so you keep your pod and gain two or three more members (4–6 total). Project Teams form and pitch a stakeholder story during the project kickoff (Module 9), then map their requirements onto the criteria below. A Project Team may, by agreement with the instructor, continue an earlier project of their own instead of starting fresh — this is a possibility, not a requirement; the default is a self-contained sensor/actuator project.
+The final project is a sensor/actuator system built by **Project Teams of 4–6 students** — the project merges two Task Pods from Modules 1–7, so you keep your pod and gain two or three more members (4–6 total). Project Teams form and pitch a stakeholder story during the project kickoff on Day 8 (Module 8), then map their requirements onto the criteria below. A Project Team may, by agreement with the instructor, continue an earlier project of their own instead of starting fresh — this is a possibility, not a requirement; the default is a self-contained sensor/actuator project.
 
 ### Must-Have System Criteria:
 
@@ -302,7 +303,7 @@ The final project is a sensor/actuator system built by **Project Teams of 4–6 
 | **Code and system documentation** | 3.0 | Meets all must-haves; two sensors (≥1 I²C, addresses documented), one actuator demonstrated under control, credible transfer function/calibration with resolution and uncertainty, correct addressing/register handling, clear wiring/system diagram, system boundary and interface specification (network or local), firmware plus at least one filter, reproducible build, and clean Git history. | Documentation present and mostly complete; one gap (e.g. weak characterization or an undocumented address). | Hand-loaded data, no measured characterization, missing integrity, or non-reproducible build. |
 | **Video, slide deck / demo artifacts** | 2.0 | The submitted video, slide deck, and demo artifacts clearly show the story, architecture, measurement evidence, fault-injection evidence, and an artifact walkthrough; every claim is traceable to the portfolio or code. | Artifacts present but one section is thin, or the walkthrough is uneven across the team. | Artifacts missing, or they fail to show the measured quantity, the actuation, or the evidence behind the claims. |
 
-See the full [final project specification](./modules/10-demonstration-and-presentation.md) for the artifact checklist and presentation script.
+See the full [final project specification](./modules/08-final-project.md) for the artifact checklist and the walkthrough and video script.
 
 ## Portfolio & Documentation Standards
 

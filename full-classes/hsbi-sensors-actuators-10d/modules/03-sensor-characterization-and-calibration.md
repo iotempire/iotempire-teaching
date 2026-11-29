@@ -323,7 +323,7 @@ The tools above cover most measurements in this lab. You met the software versio
 Ask an LLM for its recommendation for the frost alarm, then mark which of its claims you can test in Task 5. Add one line to your study log.
 
 > [!TIP]
-> Implement the filters you choose in Task 5 and optional sub-task 5a. If you later explore [Module 8](./08-sensor-to-system-and-integration.md), IoTempower has built-in `average`, `median`, smoothing, and mapping filters — comparing the two is a good stretcher.
+> Implement the filters you choose in Task 5 and optional sub-task 5a. If you later explore IoTempower, it has built-in `average`, `median`, smoothing, and mapping filters — comparing the two is a good stretcher.
 
 #### ★ Task 5: Noise and filtering — measure the cost
 

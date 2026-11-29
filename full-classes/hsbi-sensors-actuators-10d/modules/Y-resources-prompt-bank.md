@@ -83,34 +83,23 @@ Use these to end a pod-study block with **agreed learning** and one shared artef
 3. Hybrid: *Interaction:* Describe your sensor→animation mapping and the hysteresis you needed.
 4. Project Context: *Two-hour show:* What did you have to consider about power, heat, and mounting to make it survive a long run?
 
-## 📌 Module 7 – Motors & Motion Actuators
-*Focus: servo, DC motor + H-bridge, stepper, drivers, current, safety.*
+## 📌 Module 7 – Motors, Motion & Connectivity
+*Focus: servo, DC motor + H-bridge, stepper, drivers, current, safety, and one value off the bench.*
 
 1. Technical: *Stall current:* Report measured running vs. stall current and explain why a supply/driver must be sized for stall.
 2. Technical: *Actuator selection:* For a pointer gauge, a wheel, and a precise dial, pick servo/DC/stepper with justification.
 3. Hybrid: *Sensor→motor logic:* Present your control rule, hysteresis, and safety interlock.
-4. Process: *Safety near-miss or lesson:* Document one wiring/current/ground lesson you will not forget.
+4. Technical: *The link:* Which route did you take — MQTT, ESP-NOW, or a web server — and what did the first attempt fail at?
+5. Process: *Safety near-miss or lesson:* Document one wiring/current/ground lesson you will not forget.
 
-## 📌 Module 8 – From Sensor to System: MQTT & Integration
-*Focus: MQTT publishing/commands, filters, Node-RED, control loops, failures; optional IoTempower comparison.*
+## 📌 Module 8 – Final Project
+*Focus: requirements, the system boundary, the local loop, characterization, evaluation, resilience, the walkthrough and the video.*
 
-1. Technical: *Direct vs. declarative:* What did you have to implement yourself for MQTT (connect, reconnect, topics, payloads), and what would an optional IoTempower node remove?
-2. Technical: *Filter choice:* Which filter and window did you choose for your sensor, and what did it cost in latency?
-3. Hybrid: *Closed loop:* Describe your control rule and how you arbitrated manual vs. automatic control.
-4. Process: *Fault injection:* Which of the four faults did your system survive, and what did you fix afterward?
-
-## 📌 Module 9 – Final Project Studio
-*Focus: requirements, integration, characterization, evaluation, resilience.*
-
-1. Technical: *Characterization explanation:* Explain your transfer function/calibration and the uncertainty you report from the submitted evidence.
-2. Technical: *Evaluation:* Present the actuator performance and one system metric (latency, rate, current) with conditions.
-3. Project Context: *Architecture split:* Which processing lives on the node and which in the integration layer — and why?
-4. Process: *Peer review value:* What blind spot did your review team find, and how did you fix it before the presentation?
-
-## 📌 Module 10 – Project Video & Feedback Walkthrough
-*Focus: feedback walkthrough, recorded video, portfolio, retrospective.*
-
-1. Technical: *The walkthrough demo:* Summarize how your system performed, including the fault-injection challenge.
-2. Technical: *What I measured:* Which single measurement from this course are you most confident in, and why?
-3. Personal Retrospective: *The biggest "Aha!" moment:* From an ADC code to a characterized system — what changed in how you think about sensors?
-4. Looking Ahead: How will you use characterization and actuator skills in your next project, thesis, or job?
+1. Technical: *Requirements:* Turn your stakeholder story into three measurable acceptance criteria and say how you tested each.
+2. Technical: *The boundary:* Which processing lives on the node, which in the local UI or log, and what would a network interface expose?
+3. Technical: *Filter choice:* Which filter and window did you choose, and what did it cost in latency?
+4. Technical: *Characterization:* Explain your transfer function or calibration and the uncertainty you report from the submitted evidence.
+5. Technical: *Evaluation:* Present the actuator performance and one system metric (latency, rate, current) with the conditions.
+6. Hybrid: *Closed loop:* Describe your control rule, its hysteresis, and how you arbitrated manual vs. automatic control.
+7. Process: *Fault injection:* Which faults did your system survive, and what did you fix afterward?
+8. Process: *The walkthrough:* What blind spot did the review team find, and what changed in the video because of it?
