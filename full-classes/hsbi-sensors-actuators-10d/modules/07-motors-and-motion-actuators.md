@@ -4,7 +4,7 @@
 
 > Now the node moves things. Servos, DC motors, and steppers each solve a different motion problem — and then the node sends one measured number to the rest of the system.
 
-**Course placement:** Day 7 — the motors first, then the link to the system. The day closes with your project story and a first prototype. Checkpoint 2 (Modules 4–7) comes at the start of Day 8.
+**Course placement:** Day 7 — the motors first, then the link to the system. The last block hands over to Module 8 for the project story and a first prototype. Checkpoint 2 (Modules 4–7) comes at the start of Day 8.
 
 ## 🎯 Learning Goals
 
@@ -31,7 +31,7 @@ Hendrik asks the question that separates a prototype from a machine: *"What does
 
 You work in your Task Pod at your own pace. The four tasks below are the bench. The background you need — the actuator families, how each one works inside, and the pointers — is in [Appendix A](#appendix-a) and [Appendix B](#appendix-b); read the part you are working on, not the whole thing first.
 
-Three families you will not drive today — fluid power, thermal, unconventional — are in the appendix too, and your instructor runs a short round-robin on them.
+Three families you will not drive today — fluid power, thermal, unconventional — are in the appendix too, and your instructor runs a short round-robin on them. The last block is not this module: you hand over to Module 8 and start the project story there.
 
 **Each task ends with a short "Why this works".** That paragraph is the point: at the end of each task you should be able to explain not just *how* to control that actuator, but *what happens inside it* when you do.
 
@@ -91,12 +91,18 @@ Join a sensor to a motor with real control logic:
 
 ## ◇ Task 5 — Thermal actuator and context (stretcher)
 
-1. If a Peltier element is available, power it through a suitable driver and measure its current, the temperature change, and how hot the hot side gets. Relate this to the thermal family in [Appendix A](#appendix-a).
-2. Or research a pump or valve working point (flow, pressure, voltage, current) for a fountain or flow project and write a short engineering note on how you would drive it safely.
+**The hardware is unlikely to be there.** A Peltier element is rarely in the kit, so this task is *do it if something turns up, otherwise use a stand-in*.
 
-**Log it.** One paragraph relating your measurement to the family, its cost, and one failure mode.
+1. **If a Peltier or a heater appears:** power it through a suitable driver or relay and measure the current, the temperature rise, and how hot the hot side gets.
+2. **The realistic version:** a relay switching a lamp or a power resistor, with the DS18B20 from Module 3 as the sensor. That is a genuine resistive heater. Measure the heating curve, estimate the time constant, and close an on/off loop with hysteresis.
+3. **If you have neither:** switch an LED with the relay and say in your write-up that the load is a stand-in. The control logic and the safety reasoning are still the exercise; you are skipping the physics, not the thinking.
+4. **Shopping around is allowed and encouraged.** If another pod, the lab, or the workshop has a Peltier, a fan, a small pump, or a valve, that is a better answer than the stand-in — borrow it and say where it came from.
 
-## 📡 Connectivity — one number off the bench
+**Log it.** One paragraph relating what you switched to the thermal family in [Appendix A](#appendix-a): what it is for, what it costs, and one failure mode.
+
+## ★ Task 6 — Connectivity: one number off the bench
+
+**Proves:** Goal 7 · **Produces:** one measured value off the bench, with the route and one failure documented.
 
 Everything so far stayed on one board. The module handbook asks for *Konnektivität und Netzwerkanbindung*, so you get **one measured value off the bench** — by whichever route you like. Nothing here changes which project track you take, and none of it is required for the final project's default track. **MQTT is the one worth the time**: it is what the networked track uses.
 
@@ -105,6 +111,8 @@ Pick one, or try two if your pod is fast:
 1. **MQTT to a public broker (recommended).** Publish the stall current you just measured, or a temperature, to a public test broker — `broker.hivemq.com` or `test.mosquitto.org` — and subscribe from a phone or a second board. Twenty minutes buys you publish/subscribe, a topic hierarchy, and the realisation that the broker is a third party.
 2. **ESP-NOW (optional).** Two boards, one value, no infrastructure at all. This is the class's preferred peer link for the project, and the only route that works when there is no usable network.
 3. **A web server on the ESP (optional).** Serve a small page with the temperature, or let an HTTP request toggle an LED or step the motor. Optionally start an access point on the ESP and connect your phone directly — the demo that works anywhere, with no router and no internet.
+
+**◇ Stretcher:** all three routes — MQTT, ESP-NOW, and the web server — plus one sentence on when you would choose each.
 
 > [!WARNING]
 > **The campus network is not an option.** eduroam uses WPA2-Enterprise with a server certificate; the ESP32's TLS stack and certificate size make that impractical, and the campus WLAN isolates clients, so a board cannot reach your laptop or another board even when it has joined. Use a phone hotspot, one of the class's OpenWrt routers (final project only — ask the instructor), or a peer link that needs no network. If you want to build your own bridge, [martin-ger/esp32_nat_router](https://github.com/martin-ger/esp32_nat_router) turns a spare ESP32 into a NAT router and L2 repeater.
@@ -117,7 +125,9 @@ Hendrik's gate makes the smallest honest demo: publish the gate state, then comm
 
 ## Share — one working, one broken
 
-Before the day ends, each pod shows the room **one thing that works and one that does not** — a servo that tracks, a motor that stalls and recovers, a stepper that buzzes instead of turning, a value that arrived on a phone. Thirty seconds each, no slides. The broken half is the interesting one: it is the raw material for your reflection, and it is the same habit that made Module 6 work.
+Before the day turns to the project, each pod shows the room **one thing that works and one that does not** — a servo that tracks, a motor that stalls and recovers, a stepper that buzzes instead of turning, a value that arrived on a phone. Thirty seconds each, no slides. The broken half is the interesting one: it is the raw material for your reflection, and it is the same habit that made Module 6 work.
+
+Then the last block belongs to [Module 8 — Final Project](./08-final-project.md), starting with the story.
 
 ## ✅ Suggested portfolio evidence (proofs of the learning goals)
 

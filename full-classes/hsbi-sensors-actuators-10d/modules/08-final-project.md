@@ -4,7 +4,7 @@
 
 > One system, built by four to six people, measured, broken on purpose, and explained in five minutes of video.
 
-**Course placement:** Days 8–9. Day 8 (6 school hours): checkout, kickoff, the boundary clinic, and the first build. Day 9 (8 school hours): finish, rehearse, and three walkthroughs. The assessed artifacts are submitted after class, by the last day of the examination period.
+**Course placement:** Days 7–9. Day 7's last block is the start: teams form, sketch the story, and prototype one element. Day 8 (6 school hours): the kickoff is confirmed, then the boundary clinic and the first build. Day 9 (8 school hours): finish, rehearse, and three walkthroughs. The assessed artifacts are submitted after class, by the last day of the examination period.
 
 This module is what used to be three modules — the boundary clinic, the project studio, and the walkthrough. They were one act split across three files: the clinic teaches what the project requires, the project builds it, and the walkthrough explains it. The learning goals and the evidence list are one list now, and the module handbook's *Aufbau technischer Sensor-/Aktorsysteme* (embedded systems, connectivity, network integration) is covered here.
 
@@ -53,7 +53,7 @@ Both tracks carry the same 5 points and the same sensing, characterization, actu
 
 ### ★ Task 1 — Kickoff: story, team, requirements
 
-*You sketched a story and a first prototype in Day 7's last block; this task makes it concrete and confirms it.*
+*This task starts in Day 7's last block — teams, story, first prototype — and is confirmed on Day 8.*
 
 **Proves:** Goal 1 · **Produces:** a named stakeholder, a requirements list, and the must-have mapping.
 

@@ -42,7 +42,7 @@ No minute plans. Each block is 90 minutes and the tasks in it *are* the block. I
 | 1 | 08:30–10:00 | Safety and the current rule; Task 1 (servo); Task 2 (DC motor, forward/reverse/PWM) |
 | 2 | 10:15–11:45 | Task 2's stall current; Task 3 (stepper); Task 4 (sensor in the loop) |
 | 3 | 12:30–14:00 | Round-robin on the three reading families; the connectivity lab |
-| 4 | 14:15–15:45 | Project story and a first prototype; the day's share |
+| 4 | 14:15–15:45 | 5-minute share (closes Module 7); then Module 8 starts: teams form, sketch the story, prototype one element |
 
 **Block 1 — two wins.** Two library examples, two actuators moving, one safety rule. If it takes the whole block, that is fine: block 2 then starts with the stall current and drops the stepper.
 
@@ -50,12 +50,12 @@ No minute plans. Each block is 90 minutes and the tasks in it *are* the block. I
 
 **Block 3 — reading, then the link.** The round-robin takes about 25 minutes: one family per pod, one minute each, then fill the five-family table together. The rest is the connectivity lab — one measured value off the bench, one direction each way, one failure. A pod that publishes its stall current and reads it on a phone has done the whole exercise.
 
-**Block 4 — start the project.** Teams form, sketch the story, and prototype one element: a sensor reading, a motor moving, a value on a phone. **Do not start a new motor task here.** The block exists because the day is long and a day that ends in planning sends people home thinking about the project instead of about the motors. End with the share.
+**Block 4 — hand over to Module 8.** Open with the five-minute share: one working and one broken thing per pod, and module 7 is done. Then switch papers and start the project — teams form, the story gets sketched, and each team prototypes one element: a sensor reading, a motor moving, a value on a phone. **Do not start a new motor task here.** The block exists because the day is long and a day that ends in planning sends people home thinking about the project instead of about the motors.
 
 ## What to demo, what to hand over
 
 - **Demo:** one servo that goes where it is told, one motor that runs both ways, one current number with the shaft blocked, and one value visible on a phone.
-- **Hand over:** the reading table, the reference sketches, and a project story sketch per team.
+- **Hand over:** the reading table, the reference sketches, and — at the end of the day — a project story sketch per team.
 
 ## Common failures
 
