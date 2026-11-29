@@ -85,7 +85,7 @@ By the end of this course, you will be able to (mapped to the module-handbook co
 ## Course Load & Credits
 
 - Format: **9 teaching days**, one module per day, **48 school hours (45-minute units) ≈ 36 clock hours**, delivered as 16 Übung + 16 Praktikum + 16 betreutes Selbststudium in 90- and 180-minute slots. The exact slot pattern changes each year (8–10 days); the LMS publishes the binding times.
-- Target Audience: Bachelor students in *Digitale Technologien* (6th semester, Campus Gütersloh).
+- Target Audience: Bachelor students in *Digitale Technologien* (Campus Gütersloh).
 - Module Number: 3350 (*Sensorik und Aktorik*), **5 ECTS**.
 - Total Workload: **150 hours**.
   - In-person lab and seminar contact: **48 school hours ≈ 36 clock hours** (16 Übung + 16 Praktikum + 16 betreutes Selbststudium).
@@ -121,7 +121,7 @@ Self-study is also where the course becomes yours: follow a datasheet further th
 
 - **Formal:** none beyond course registration.
 - **Content:** mathematical and technical fundamentals (basic algebra, physical units, basic electronics) help; ability to work with Git, a terminal, and a markup language is expected, as in the other IoT courses.
-- **Standalone elective:** *Sensorik und Aktorik* is a 6th-semester elective (Wahlmodul) that stands on its own — it neither requires nor continues a specific earlier module. It concentrates on the *physical* side of IoT — what a sensor really measures and how an actuator really moves — and can introduce the small amount of local-first infrastructure it uses (a node, an optional local MQTT broker, Node-RED); the self-contained track is the default, the networked track is optional.
+- **Standalone elective:** *Sensorik und Aktorik* is an elective (Wahlmodul) that stands on its own — it neither requires nor continues a specific earlier module. It concentrates on the *physical* side of IoT — what a sensor really measures and how an actuator really moves — and can introduce the small amount of local-first infrastructure it uses (a node, an optional local MQTT broker, Node-RED); the self-contained track is the default, the networked track is optional.
 - **Building on an earlier project (optional, by agreement):** the final project is self-contained by default. If you would like to continue an earlier project of your own, that is very welcome — just talk to the instructor, and we will agree on the scope and on how the sensors/actuators part is deepened.
 
 <a id="assessment-kombinationsprüfung-20-points"></a>

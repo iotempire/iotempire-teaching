@@ -20,7 +20,7 @@ A sensor is not a number, and an actuator is not a pin that goes high. Most cour
 - **You go to the bus before the device.** You wire and scan I²C, read registers, and resolve address conflicts before you trust a library.
 - **You characterize what you measure.** You determine real transfer functions, linearity, hysteresis, resolution, and uncertainty, then calibrate and filter.
 - **You build real systems.** Liquid measurement and sensor selection, LEDs and animation, servos, DC motors, and steppers — each with its driver, current draw, and safety rules.
-- **You connect the node to a system.** Your sensor/actuator node publishes directly over MQTT to a Mosquitto broker running anywhere on the local network, with an optional Node-RED dashboard and a closed control loop. [IoTempower](https://github.com/iotempire/iotempower) is available as an optional declarative shortcut if you want to explore it.
+- **You connect the node to a system.** Your node runs a local control loop with a local display or log, and you document the **system boundary** — the interface it would expose. The networked track (MQTT to a local Mosquitto broker, an optional Node-RED dashboard) is available if you want it, but it is not required. [IoTempower](https://github.com/iotempire/iotempower) is an optional declarative shortcut.
 - **You prove claims with evidence.** A number without units, conditions, and uncertainty is not a measurement. A demonstration without a characterization is not engineering.
 
 > [!IMPORTANT]
@@ -35,7 +35,7 @@ It also matters that we do this in person, together. A university class is at it
 And this class is always in flux — that is a feature, not a bug. No course is ever finished: every offering is adjusted while it runs, and each class teaches us as much as it teaches you.
 
 > [!NOTE]
-> **How the modules work.** Each module opens with its **learning goals** and a ***DRAFT BOUNDARY***; the tasks are negotiable as long as the goals are met. The [syllabus](./syllabus.md) is the single source of truth for the learning-goals contract and the “draft in motion” model.
+> **How the modules work.** Each module opens with its **learning goals**, and a ***DRAFT BOUNDARY*** marks the content that is still in motion; the tasks are negotiable as long as the goals are met. The [syllabus](./syllabus.md) is the single source of truth for the learning-goals contract and the “draft in motion” model.
 
 ## How the course is organized
 

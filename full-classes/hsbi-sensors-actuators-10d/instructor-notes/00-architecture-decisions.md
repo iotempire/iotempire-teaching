@@ -591,7 +591,7 @@ Dates are design events, not every commit; Git history is the authority.
 | Q9 | **Is the old Module 4 archive still useful?** Does anyone teach it, and do its links/story canon stay valid? | It is instructor-facing maintenance. | D15 |
 | Q11 | **How many M5StickC-S3 units are available, and is the BMI270 library stable?** | The IMU/display path depends on it. | D10 |
 | Q12 | **Is environment sensing covered enough?** The new Module 4 no longer has BME280/DHT22 as a core lab; Module 3 covers T/RH, and the final project can use environment sensors. | The handbook outcome 3 includes environment sensing. | D8, Appendix A |
-| Q13 | **Which semester is the module in?** The handbook says *5. Semester*; the syllabus says *6th semester*. | Students read both; it affects prerequisites and cohort expectations. | D1; syllabus |
+| Q13 | **Which semester is the module in?** The handbook says *5. Semester*. The syllabus no longer names one — the unconfirmed “6th semester” was removed on 2026-11-25, because advertising an unconfirmed number is worse than saying nothing. | Students read both; it affects prerequisites and cohort expectations. Confirm, then add it back in one place. | D1; syllabus |
 | Q14 | **Language of record.** The handbook says *Sprache: deutsch*; the class is taught and written in English and German. | If the Prüfungsausschuss treats the handbook line as binding, the material language needs a documented exception. | D16 |
 
 **Resolved.**
