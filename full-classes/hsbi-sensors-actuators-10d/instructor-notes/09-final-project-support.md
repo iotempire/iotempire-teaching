@@ -16,7 +16,7 @@
 
 | Session | What happens |
 |---|---|
-| 08:30–11:30 (Praktikum) | **Checkpoint 2 (Modules 4–7) as a lane** while the room works. Around it: the **kickoff** — teams merge, pitch the story, map requirements onto the must-haves — then the **clinic**: draw the boundary, close the loop with a filter and a safe state, run the sensor-disconnect and stall tests. Track B teams add MQTT in parallel; never as a prerequisite. |
+| 08:30–11:30 (Praktikum) | **Checkpoint 2 (Modules 4–7) as a lane** while the room works. Around it: **moves 1–2** — the pods merge, the story is pitched, the requirements are mapped onto the must-haves — then **move 3**: draw the boundary, close the loop with a filter and a safe state, run the sensor-disconnect and stall tests. Track B teams add MQTT in parallel; never as a prerequisite. |
 | 12:30–14:00 (supervised self-study) | **Build.** One end-to-end path: sensor → filter → rule → actuator → visible output. Log it, commit it. |
 
 **Running the checkpoint lane.** 08:30–08:40 is the kickoff framing for everyone. Teams arrive with a story sketch from Day 7, so this is about requirements and scope, not brainstorming. Then two lanes of three pods, 10–12 minutes each — one before the break, one after — while the rest map requirements and start on the boundary. Six pods is 60–72 minutes in total. The instructor records; nobody sits waiting.

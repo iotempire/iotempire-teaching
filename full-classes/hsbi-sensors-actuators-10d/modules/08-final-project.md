@@ -37,7 +37,7 @@ Your **Project Team** — two Task Pods merged into 4–6 people — picks one s
 
 ## 🔀 Two project tracks
 
-Choose one track and write the choice into your kickoff:
+Choose one track and write the choice into your requirements:
 
 - **Track A — self-contained (default).** The node senses, filters, controls an actuator locally, and shows or logs the data. A second node, if you need one, links over **ESP-NOW** (preferred) or a UART. You write a **System Boundary Document** (1–2 pages): the interface it would expose — topics/payloads or serial/BLE/Wi-Fi, broker, security, failure behavior.
 - **Track B — networked (optional).** Add MQTT publish/subscribe and a dashboard or CLI, and test a broker restart. This is where Module 7's connectivity block pays off.
@@ -47,89 +47,75 @@ Choose one track and write the choice into your kickoff:
 
 Both tracks carry the same 5 points and the same sensing, characterization, actuation, and reliability must-haves.
 
-## 🛠️ Day 8 — kickoff, clinic, first build
+## 🛠️ Task — Build the final project
 
-*Checkpoint 2 (Modules 4–7) runs as a lane during this block; the room keeps working while pods take their turn.*
+One project, five moves, two days and the week between them. The moves are a schedule, not a ladder: you go back and forth, and a move is done when its evidence exists.
 
-### ★ Task 1 — Kickoff: story, team, requirements
+### 1. Two pods, one team
 
-*This task starts in Day 7's last block — teams, story, first prototype — and is confirmed on Day 8.*
+**Day 7's last block.** Your Task Pod merges with a neighbouring pod into a **Project Team of 4–6**. That team is the unit for the rest of the course: one system, one repository, one video.
 
-**Proves:** Goal 1 · **Produces:** a named stakeholder, a requirements list, and the must-have mapping.
+- Merge the pods and write `docs/team.md`: who is in the team, and who owns what — the repository, the hardware, the measurements, the video.
+- Agree how you work across the week: when you meet, how you share the bench, and who keeps the README honest.
+- **One system, one video — individual evidence.** The project is shared; the portfolio is not. Every member writes their own reflection and names the part they built, measured, or recorded.
+- Continuing an earlier project of your own is possible by agreement with the instructor; the default is a fresh, self-contained build.
 
-1. Craft a story around a real stakeholder — a person with a name and a problem. It must be playable and pitchable, not a topic.
-2. Pitch to a neighbouring Project Team and note their questions.
-3. Merge two Task Pods into a Project Team of 4–6 and document individual roles. Continuing an earlier project of your own is possible by agreement with the instructor; the default is a fresh, self-contained build.
-4. Map your requirements onto the [must-haves](../syllabus.md#final-project-requirements-5-points): which sensors and buses, which actuator, which characterization, which fault tests, Track A or B.
-5. **Log it.** In `## Study log` in `Module08/README.md`: the stakeholder, the requirements, the team, and the track.
+### 2. The story and the requirements
 
-### ★ Task 2 — The clinic: draw the boundary, close the loop
+**Day 7's last block, confirmed on Day 8.** The story is the spine; the must-haves are the contract.
 
-**Proves:** Goals 2 and 3 · **Produces:** a working local loop, the first System Boundary Document, and a short fault log.
+- Pick a real stakeholder — a person with a name and a problem — or bring one of your own. A topic is not a story; *“the museum needs to count visitors without a visible computer”* is.
+- Pitch it to a neighbouring team and note their questions.
+- Map your requirements onto the [must-haves](../syllabus.md#final-project-requirements-5-points): which sensors and buses, which actuator, which characterization, which fault tests.
+- Choose **Track A** (self-contained) or **Track B** (networked) and write it down. You can change it before Day 8, not after.
+- **Log it** in `## Study log` in `Module08/README.md`: the stakeholder, the requirements, the team, and the track.
 
-This is the part that used to be its own module. Work it on a toy system first — one sensor, one actuator, one rule — then apply the same shape to your project.
+### 3. The boundary and the first path
 
-1. **Draw the boundary.** One sensor, one actuator, a local rule, a local UI or log. Mark what must keep working when the network is gone.
-2. **Close the loop.** Read the sensor, apply one filter (average, median, or cutoff), apply a rule with hysteresis, drive the actuator, and define the safe state on startup and on sensor failure.
-3. **Break it on purpose.** Unplug the sensor; block the actuator. Does the node stay alive, report a fault, and enter the safe state? One line per test: what you broke, what happened, what you changed.
-4. **Write the System Boundary Document** (template in [Appendix A](#appendix-a)), or the topic map for Track B.
-5. **Log it.** The boundary, the filter and rule, the safe state, and the track choice.
+**Day 8.** Checkpoint 2 runs as a lane while you work; the room keeps moving.
 
-**Done when:** the loop keeps working with the network off, and the boundary document says what the network would change.
+**Draw the boundary.** One sensor, one actuator, a local rule, a local UI or log. Mark what must keep working when the network is gone, and write it into the System Boundary Document ([Appendix A](#appendix-a)) — one page is enough.
 
-### ★ Task 3 — Build the first end-to-end path
+**Close the loop.** Read the sensor, apply one filter (average, median, or cutoff), apply a rule with hysteresis, drive the actuator, and define the **safe state** on startup and on sensor failure. Then unplug the sensor and block the actuator once, now: does the node stay alive, report the fault, and enter the safe state? One line per test.
 
-**Proves:** Goals 2–5 · **Produces:** one working path through the whole system.
+**Build the first end-to-end path.** The must-haves, in the smallest version that works:
 
-1. Two sensors, at least one on I²C, both identified by address in your documentation.
-2. One actuator that physically acts — motor, servo, stepper, or an addressable LED installation — under program control, with its own driver and supply.
-3. One filter in firmware, and one rule that closes the loop.
-4. A local display or serial UI (Track A) or a dashboard/CLI (Track B) that shows the data and can control the actuator.
-5. Safety: a defined safe state and at least one limit — maximum duty, timeout, or a limit switch.
+- two sensors, at least one on I²C, both named with their addresses in your documentation;
+- one actuator that physically acts — motor, servo, stepper, or an addressable installation — with its own driver and supply;
+- one filter in firmware and one rule that closes the loop;
+- a local display or serial UI (Track A) or a dashboard/CLI (Track B) that shows the data and controls the actuator;
+- a defined safe state and at least one limit — maximum duty, timeout, or a limit switch.
 
-**The freeze rule:** by the end of Day 8 the system works end to end and at least one sensor is measured. Everything after that is polish. New features after the freeze are how demos die.
+**The freeze rule.** By the end of Day 8 the system works end to end and at least one sensor is measured. Everything after that is polish. New features after the freeze are how demos die.
 
-## 🛠️ Day 9 — harden, rehearse, present
+**Log it.** The boundary, the filter and rule, the safe state, and the track choice.
 
-*The week between Day 8 and Day 9 is where the build actually happens. Come back with a system, not a plan.*
+### 4. Prove it
 
-### ★ Task 4 — Characterize and evaluate
+**The week between Day 8 and Day 9.** This is where the build actually happens, and where the project stops being a lab circuit. Come back with measurements, not a plan.
 
-**Proves:** Goals 4 and 5 · **Produces:** a measurement table or plot with stated conditions.
+*Characterize.* A transfer function or a calibration table for at least one sensor, from your own reference measurements; report resolution and a simple uncertainty. Measure the actuator too — speed, torque or force proxy, current, and what happens at stall. Then pick one system metric: sampling rate, end-to-end latency, current consumption, or robustness to noise. Present it as a small table or plot with the conditions stated.
 
-1. Sensor characterization: the transfer function or a calibration table for at least one sensor, from your own reference measurements; report resolution and a simple uncertainty.
-2. Actuator performance: speed, torque or force proxy, current, and stall behavior.
-3. One system metric: sampling rate, end-to-end latency, current consumption, or robustness to noise.
-4. Present it as a small table or plot, with the conditions stated.
+*Break it on purpose.* Four tests, one line each:
 
-### ★ Task 5 — Fault injection on your own system
+- **Sensor disconnect:** does the node stay alive, report a fault, and enter the safe state?
+- **Noise:** run a motor, lengthen a wire, add a light source. Does the filter or hysteresis cope?
+- **Actuator limit:** block the motor or servo. Does current or timing reveal it, and does the interlock react?
+- **Track B only:** restart Mosquitto. Do node and dashboard reconnect and resubscribe?
 
-**Proves:** Goal 6 · **Produces:** a fault log with observed behavior.
+“It did not recover” is a finding, not a failure — write it down.
 
-1. **Sensor disconnect:** does the node stay alive, report a fault, and enter the safe state?
-2. **Noise:** run a motor, lengthen a wire, add a light source. Does the filter or hysteresis cope?
-3. **Actuator limit:** block the motor or servo. Does current or timing reveal it, and does the interlock react?
-4. **Track B only — broker restart:** restart Mosquitto. Do node and dashboard reconnect and resubscribe?
-5. **Log it.** One line per test, including "it did not recover" — that is a finding, not a failure.
+### 5. Rehearse and present
 
-### ★ Task 6 — Peer review and dry run
+**Day 9.** Finish and beautify first — cable routing, a mount, a README another team can rebuild from — then rehearse and present. No new features.
 
-**Proves:** Goal 7 · **Produces:** a feedback log and a concrete change list.
+*Peer dry run.* Pair with another Project Team and take turns. Presenting: story, architecture, one live measurement, one actuator response, the video plan. Reviewing: is the characterization credible with units and uncertainty; what survives the fault tests; does the boundary document match what the system actually does? Then write down the three changes you will make before recording, and make them.
 
-Pair with another Project Team for a reciprocal dry run.
+*The walkthrough (15–20 minutes).* Five slides — story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected.
 
-- **Presenting:** story, architecture, one live measurement, one actuator response, the video plan.
-- **Reviewing:** is the characterization credible with units and uncertainty; what survives the fault tests; are wiring, addresses, and metrics documented; does the boundary document match what the system actually does?
-- **Then:** write down the three changes you will make before recording, and make them.
+*The feedback (10–15 minutes).* One thing that impressed, then the question that matters. This is a rehearsal, not the assessed artifact — nothing here is graded.
 
-### ★ Task 7 — Walkthrough and video
-
-**Proves:** Goal 8 · **Produces:** the submitted video, slide deck, and documentation.
-
-1. **The walkthrough (15–20 minutes, Day 9 third slot):** five slides — story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected.
-2. **The feedback (10–15 minutes):** one thing that impressed, then the question that matters. This is a rehearsal, not the assessed artifact — nothing here is graded.
-3. **The video (5–10 minutes), recorded after class:** 30 seconds story; 2–3 minutes the system working with the measurement visible; 2–3 minutes architecture and characterization with the numbers on screen; 1–2 minutes the failure test and one improvement. A phone camera and a screen recording are enough.
-4. **Submit** the video with the slide deck and the documentation by the last day of the examination period.
+*The video (5–10 minutes), recorded after class.* The script is in Appendix E. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period.
 
 ## ✅ Suggested portfolio evidence (proofs of the learning goals)
 
