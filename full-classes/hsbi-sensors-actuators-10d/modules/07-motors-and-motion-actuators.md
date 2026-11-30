@@ -12,7 +12,7 @@ This module gives you the opportunity to explore motion actuation and achieve co
 
 By the end of this module, you can:
 1. Place actuators in the classical taxonomy: mechanical, thermal, optical, unconventional — and choose appropriately.
-2. Control a servo by position with a 50 Hz PWM signal.
+2. Control a servo by position with a 50 Hz PWM signal, and explain what changes when the same servo is modified for continuous rotation.
 3. Control a brushed DC motor's speed and direction with an H-bridge and PWM.
 4. Step a stepper motor precisely and explain the difference from the other two.
 5. Measure motor current, recognize stall, and follow the safety rules for motor supplies and grounds.
@@ -35,46 +35,30 @@ Three families you will not drive today — fluid power, thermal, unconventional
 
 **Each task ends with a short "Why this works".** That paragraph is the point: at the end of each task you should be able to explain not just *how* to control that actuator, but *what happens inside it* when you do.
 
-## ★ Task 1 — Servo by position
+## ★ Task 1 — The motor bench: servo, stepper, and the shared DC motor
 
-**Proves:** Goals 2 and 5 · **Produces:** a servo at a commanded angle, three current readings, and the wiring photo.
+**Proves:** Goals 2, 3, 4, and 5 · **Produces:** a servo at a commanded angle, a stepper that steps a known count, the DC motor's truth table and stall current, and every current reading you took.
 
-1. **First light, no AI.** Wire the servo signal to a PWM-capable pin and the servo's power to the separate 5 V supply (common ground), then flash the servo library's sweep example and confirm the arm moves. Module 6's lesson holds: the library example is the fastest path to a known-good rig.
-2. Sweep the servo across its range with a smooth, non-blocking update — no `delay()` in the loop.
-3. Measure the current: idle/holding, sweeping, and blocked (gently hold the arm). Note the difference.
-4. Add a serial command (`0`–`180`) so you can set the angle by typing, and check the angle against a protractor.
+Start with the two actuators every pod has. The DC motor is **shared — two units for the room** — so it comes in a rotation, and twenty minutes is enough to take its evidence.
 
-**Why this works.** A hobby servo is a complete closed loop in a plastic case: a DC motor, a gearbox, a potentiometer on the output shaft, and a small controller. The pulse width is a **setpoint, not a power level** — the controller compares the measured angle with the commanded one and drives the motor until the error is zero. That explains all three current readings: it draws a little to hold a position, more to move, and as much as the stall current when you block it. It also explains the buzz and the heat when you command an angle past the mechanical stop: the controller keeps correcting an error it can never remove.
+1. **Servo — first light, no AI, and find out which kind you have.** About half the class servos are **modified for continuous rotation**: the mechanical stop is gone and the feedback potentiometer is centred, so they spin instead of holding an angle. Do not open the case to check — command the centre pulse (1.5 ms) and watch: a standard servo holds its position, a modified one stands still or creeps. Then take a standard servo through its range without `delay()`, command angles over serial, and check them against a protractor.
 
-**Log it.** The wiring, the three currents, and the measured angle error at three commanded angles.
+   **A modified servo is a geared motor with its driver built in.** 1.5 ms is stop, 1.0 ms full reverse, 2.0 ms full forward — you command *speed*, not position. That makes it the cheapest thing in the room that moves: one signal wire, no H-bridge, and the same PWM idea you will meet on the DC motor. Use it while the two DC motors are busy.
+2. **Stepper — first light, no AI.** Run the stepper example that ships with your library or driver board, then drive the 28BYJ-48 through the ULN2003 in full-step and half-step. Command one revolution and check the angle against a protractor.
+3. **DC motor — book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the enable pin. Block the shaft and record the stall current. While you wait for your slot, start the drawer lock (Task 3) rather than idling; if the queue never clears, the front rig's demonstration plus your truth table is enough evidence.
+4. **Measure and compare.** Servo current idle/sweeping/blocked, the stepper's warmth while holding, the DC motor's running and stall current. One sentence each on precision, speed, and control complexity.
 
-## ★ Task 2 — DC motor: speed and direction
+**Why this works — the servo.** A hobby servo is a complete closed loop in a plastic case: a DC motor, a gearbox, a potentiometer on the output shaft, and a small controller. The pulse width is a **setpoint, not a power level** — the controller compares the measured angle with the commanded one and drives the motor until the error is zero. That explains all three current readings: it draws a little to hold a position, more to move, and as much as the stall current when you block it. It also explains the buzz and the heat when you command an angle past the mechanical stop: the controller keeps correcting an error it can never remove.
 
-**Proves:** Goals 3 and 5 · **Produces:** forward and reverse at variable speed, the stall current, and a direction/PWM truth table.
+**And it explains the modified ones.** Remove the mechanical stop and centre the potentiometer, and the measured angle stops changing — but you keep commanding something else. The error never reaches zero, so the controller drives the motor continuously, and the further the pulse is from centre the larger the error and the faster it spins. There is exactly one pulse where the error is zero: 1.5 ms. Same controller, same signal, same wire — only the feedback changed. That is why a "servo" can behave like a motor, and why the two are one component with two personalities.
 
-1. **First light, no AI.** Wire the motor to the H-bridge, with the H-bridge logic on the MCU and the motor supply on the separate 5 V rail (common ground). Drive forward and reverse with plain `HIGH`/`LOW` and confirm the motor spins before you add PWM.
-2. Vary the speed with PWM on the enable pin, in both directions.
-3. Measure the current at low speed, high speed, and with the shaft gently blocked (stall). Record the stall current — this is why driver ratings matter.
-4. Find the lowest duty cycle at which the motor still starts from rest, and explain why it is not zero.
+**Why this works — the DC motor.** A brushed DC motor's speed follows the **average** voltage across its windings, so PWM at 30 % duty is roughly 30 % of the supply averaged over the period — the rotor cannot follow the switching, only the average. Direction is which way the current flows through the windings, which is exactly what the H-bridge switches. Load changes the picture: the motor generates a back-EMF proportional to its speed, so the current is `(V_supply − back-EMF) / R`. When the shaft is blocked, speed and back-EMF fall to zero and the current is limited only by the winding resistance — that is the jump you measured, and it is why the driver and the supply are sized for **stall**, not for running.
 
-**Why this works.** A brushed DC motor's speed follows the **average** voltage across its windings, so PWM at 30 % duty is roughly 30 % of the supply averaged over the period — the rotor cannot follow the switching, only the average. Direction is which way the current flows through the windings, which is exactly what the H-bridge switches. Load changes the picture: the motor generates a back-EMF proportional to its speed, so the current is `(V_supply − back-EMF) / R`. When the shaft is blocked, speed and back-EMF fall to zero and the current is limited only by the winding resistance — that is the jump you measured, and it is why the driver and the supply are sized for **stall**, not for running.
+**Why this works — the stepper.** A stepper has **no feedback and does not need one to move**: the driver energizes the coils in a fixed sequence and the rotor's magnets snap to the field, one increment at a time. Full-step energizes two coils at once for more torque; half-step alternates one and two for finer resolution. Holding torque is simply current in the coils with no motion — that is where the warmth comes from. And because there is no sensor, a load that exceeds the field's torque makes the rotor slip **silently**: the steps you commanded and the steps that happened diverge, and nothing tells you. That is the gate jamming in the story.
 
-**Log it.** The truth table (direction inputs × enable), the running current, and the stall current.
+**Log it.** Which kind of servo you had and how you told; the servo wiring and its three currents; the stepper's step sequence and measured rotation; the DC motor's truth table and stall current; and one sentence each on precision, speed, and control complexity.
 
-## ★ Task 3 — Stepper: precise steps
-
-**Proves:** Goal 4 · **Produces:** a known step count and a commanded-versus-measured rotation.
-
-1. **First light, no AI.** Run the stepper example that ships with your library or driver board and confirm the shaft turns before you write the sequence, then drive the 28BYJ-48 through the ULN2003 in full-step and half-step mode.
-2. Command an exact number of steps (for example one revolution) and verify the angle against a protractor or a mark.
-3. Compare positional precision with the servo and speed with the DC motor in one sentence each.
-4. Note how warm the motor becomes while holding position.
-
-**Why this works.** A stepper has **no feedback and does not need one to move**: the driver energizes the coils in a fixed sequence and the rotor's magnets snap to the field, one increment at a time. Full-step energizes two coils at once for more torque; half-step alternates one and two for finer resolution. Holding torque is simply current in the coils with no motion — that is where the warmth comes from. And because there is no sensor, a load that exceeds the field's torque makes the rotor slip **silently**: the steps you commanded and the steps that happened diverge, and nothing tells you. That is the gate jamming in the story.
-
-**Log it.** The step sequence, commanded versus measured rotation, and one sentence on what a lost step would look like.
-
-## ★ Task 4 — Sensor in the loop
+## ★ Task 2 — Sensor in the loop
 
 **Proves:** Goal 6 · **Produces:** a control rule with hysteresis and a safety interlock.
 
@@ -89,7 +73,11 @@ Join a sensor to a motor with real control logic:
 
 **Log it.** The control rule, the hysteresis width, the interlock condition, and one observed failure.
 
-## ◇ Task 5 — The drawer lock: on/off actuation and its thermal limit (stretcher)
+## ◇ Task 3 — The drawer lock: on/off actuation and its thermal limit
+
+**Proves:** Goal 1 — placing an actuator in the taxonomy and choosing it deliberately — and it rehearses the safe state behind Goal 6. **Produces:** the pull and holding currents, a temperature curve, and a bounded-open rule.
+
+**Do this one.** It is not the shortest path to a learning goal, but it is the most interesting actuator in the room: a real binary lock with a real duty-cycle limit, and the rule you write for it is the same one your project needs for an actuator limit. If you are waiting for a DC-motor slot, start here instead of idling.
 
 The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are a different kind of actuator from the three you drove — **binary, not proportional** — and they carry a constraint you can measure: they get hot fast and are not meant to stay energized.
 
@@ -104,7 +92,7 @@ The class has drawer locks: 12 V solenoids that throw a bolt when powered. They 
 
 **Fallbacks.** If the locks are all taken: a relay switching a lamp or a power resistor with the DS18B20 is a genuine resistive heater; a relay and an LED is a stand-in for the control logic. Say which one you used.
 
-## ★ Task 6 — Connectivity: one number off the bench
+## ★ Task 4 — Connectivity: one number off the bench
 
 **Proves:** Goal 7 · **Produces:** one measured value off the bench, with the route and one failure documented.
 
@@ -135,7 +123,7 @@ Then the last block belongs to [Module 8 — Final Project](./08-final-project.m
 
 ## ✅ Suggested portfolio evidence (proofs of the learning goals)
 
-1. Servo evidence: wiring, angle sweep, and measured current (idle/sweep/stall).
+1. Servo evidence: wiring, angle sweep, measured current (idle/sweep/stall), and whether yours was standard or continuous-rotation.
 2. H-bridge notes: your truth table for direction + PWM, and the measured stall current.
 3. Stepper evidence: full/half-step sequence, commanded versus measured rotation.
 4. Sensor→motor logic: the control rule, the hysteresis, and the safety interlock.
@@ -158,9 +146,9 @@ The classical taxonomy (from the module handbook) is still the right map:
 
 | Family | Examples | Strength | Limitation | Where you meet it here |
 |---|---|---|---|---|
-| Mechanical — electric | DC motor, servo, stepper, solenoid | Precise, clean, efficient at small scale | Needs a driver; stall current; a DC motor has no position sense | Tasks 1–4 |
+| Mechanical — electric | DC motor, servo, stepper, solenoid | Precise, clean, efficient at small scale | Needs a driver; stall current; a DC motor has no position sense | Task 1, Task 3 |
 | Mechanical — fluid | Hydraulic and pneumatic cylinders, valves, pumps, fans | Very high force density; a hydraulic load can hold without power | Pump/compressor, leaks, springy pneumatics, stored pressure | Reading below; pump/valve stretcher |
-| Thermal | Resistive heater, Peltier cooler | Simple, no moving parts, even heat | Slow; cooling has a COP well below 1; the hot side needs a heatsink | Stretcher: Peltier |
+| Thermal | Resistive heater, Peltier cooler | Simple, no moving parts, even heat | Slow; cooling has a COP well below 1; the hot side needs a heatsink | Task 3 (a solenoid's duty cycle) |
 | Optical | LED, dimmer, blinds, electrochromic glass | Fast, precise, no wear | Nonlinear perception, heat, driver | Modules 5–6 (LEDs, dimming); shading as reading |
 | Unconventional | Piezo, electrostrictive, magnetostrictive, shape memory | High force at a tiny stroke, or high frequency | Small stroke, hysteresis, high drive voltage, fatigue | Reading below; buzzer and ultrasonic transducer |
 
@@ -172,7 +160,7 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 
 **Brushed DC motors** spin fast and are easy to drive, but give no position feedback by themselves. Speed roughly follows the average voltage; direction follows polarity. Current is the real constraint — running current is modest, stall current can be many times higher. Motors are inductive, so switching them produces voltage spikes; that is why a driver has flyback protection and a bare transistor does not. An H-bridge (TB6612, L298N) gives two direction inputs plus a PWM enable; the motor gets its own supply and the grounds are common with the MCU.
 
-**Servos** contain a motor, a gearbox, and a feedback potentiometer — a closed-loop position device commanded by pulse width. 50 Hz PWM, about 1 ms for 0°, 1.5 ms for centre, 2 ms for 180° (typical, varies by model). They hold position while powered and resist being moved, drawing current to do it, and they can draw several hundred mA to over 1 A under load. Never command one past its mechanical range.
+**Servos** contain a motor, a gearbox, and a feedback potentiometer — a closed-loop position device commanded by pulse width. 50 Hz PWM, about 1 ms for 0°, 1.5 ms for centre, 2 ms for 180° (typical, varies by model). They hold position while powered and resist being moved, drawing current to do it, and they can draw several hundred mA to over 1 A under load. Never command one past its mechanical range. A **continuous-rotation** version has the stop removed and the potentiometer centred: the same 1.5 ms now means *stop*, and 1.0/2.0 ms mean full reverse/forward, so the same signal becomes a speed command.
 
 **Steppers** move in discrete steps — the 28BYJ-48 with its ULN2003 board is the class part. The driver sequences the coils, full-step or half-step, and handles the current and the flyback. A stepper has holding torque while powered (and gets warm), and its torque falls as the step rate rises. Great for dials, linear stages, valves, and camera sliders; poor for high-speed continuous spinning without a suitable driver. Without feedback it can lose steps when overloaded and never notice.
 
@@ -183,7 +171,7 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 
 **Fluid power.** Hydraulics pushes incompressible oil; pneumatics pushes compressed air. Both buy force density: a small cylinder moves a heavy load slowly, and a hydraulic load can hold position with the pump off. The price is infrastructure — pump or compressor, reservoir, filtration, hoses, and valves (directional for on/off, proportional for throttling). Pneumatics is fast and cheap but springy, so intermediate positions are hard to hold; hydraulics is stiff and precise but leaks and stores energy. The bilge pump and the fuel valve from Module 4 are fluid-power components you would rather monitor than guess at. Never deadhead a pump — give it a relief path — and remember that stored pressure is dangerous after the power is off.
 
-**Thermal.** A resistive heater turns electrical energy into heat at a coefficient of performance of 1 by definition: every watt becomes heat. A Peltier element is a heat pump — it moves heat from the cold side to the hot side, so it can cool below ambient — but its COP is typically well below 1, and the hot side needs a heatsink or it stops working. Thermal systems are slow: a thermal resistance and heat capacity give a time constant `τ = R_th · C_th`, and on/off control overshoots without hysteresis. Cooling is harder than heating because you must move heat, not create cold. The same argument explains actuator **duty cycles**: a solenoid or a holding coil is a resistive heater with poor cooling, which is why locks and servos are rated for intermittent use (Task 5).
+**Thermal.** A resistive heater turns electrical energy into heat at a coefficient of performance of 1 by definition: every watt becomes heat. A Peltier element is a heat pump — it moves heat from the cold side to the hot side, so it can cool below ambient — but its COP is typically well below 1, and the hot side needs a heatsink or it stops working. Thermal systems are slow: a thermal resistance and heat capacity give a time constant `τ = R_th · C_th`, and on/off control overshoots without hysteresis. Cooling is harder than heating because you must move heat, not create cold. The same argument explains actuator **duty cycles**: a solenoid or a holding coil is a resistive heater with poor cooling, which is why locks and servos are rated for intermittent use (Task 3).
 
 **Unconventional.** These trade stroke for force or bandwidth. A piezo element moves only micrometres, but at high force and high frequency, driven by tens to hundreds of volts; it shows hysteresis, so position control needs feedback or charge control. The same effect in reverse is your buzzer and the ultrasonic transducer from Module 4. Magnetostrictive materials strain in a magnetic field, and shape-memory alloys change shape with temperature — strong, slow, and subject to fatigue. In all of them the drive electronics, not the actuator, dominate the design.
 
@@ -195,7 +183,7 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 - **Servo** — [Last Minute Engineers: how a servo works and how to drive it](https://lastminuteengineers.com/servo-motor-arduino-tutorial/) (SG90, pulse widths, and the current numbers you are about to measure), plus the [Arduino Servo library reference](https://docs.arduino.cc/libraries/servo/).
 - **DC motor and H-bridge** — [SparkFun TB6612FNG Hookup Guide](https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all): continuous versus peak current, brake versus stop, and why the standby pin exists.
 - **Stepper** — [Last Minute Engineers: 28BYJ-48 with the ULN2003](https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/): the coil sequence, the gear reduction, and why one phase wants about 240 mA.
-- **Solenoid lock (Task 5)** — [12 V solenoid lock: fail-secure wiring](https://makerhub.my/tutorials/solenoid-lock-12v-fail-secure-arduino/) (relay or MOSFET, flyback diode, pulse then rest) and the [Arduino MOSFET guide](https://bluegrays.com/en/blog/arduino-mosfet-logic-level-irlz44n) (why 0.5–1 A is not a GPIO, and why the coil heats).
+- **Solenoid lock (Task 3)** — [12 V solenoid lock: fail-secure wiring](https://makerhub.my/tutorials/solenoid-lock-12v-fail-secure-arduino/) (relay or MOSFET, flyback diode, pulse then rest) and the [Arduino MOSFET guide](https://bluegrays.com/en/blog/arduino-mosfet-logic-level-irlz44n) (why 0.5–1 A is not a GPIO, and why the coil heats).
 - **Connectivity** — [Random Nerd: getting started with ESP-NOW](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/), [Random Nerd: ESP32 web server](https://randomnerdtutorials.com/esp32-web-server-arduino-ide/), and the [public test broker](https://test.mosquitto.org/). The test broker is a community service: it may restart or run slowly, and every topic is world-readable.
 - **Drivers** — the TB6612/L298N datasheets in the [resource bank](./Z-resources-bank.md#datasheets--standards-to-read-once).
 - **The three families you only read** — [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery), [Pneumatics](https://en.wikipedia.org/wiki/Pneumatics), [Thermoelectric cooling](https://en.wikipedia.org/wiki/Thermoelectric_cooling), [Piezoelectric actuator](https://en.wikipedia.org/wiki/Piezoelectric_actuator), [Magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), [Shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy).
