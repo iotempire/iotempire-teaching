@@ -16,6 +16,9 @@ Prüfungsausschuss.
 | [Nebula session](./nebula-session.md) | Preparing the lighthouse, class CA, bundles, handout, in-session recovery, cleanup |
 | [Chatto session](./chatto-session.md) | The class chat on `oldplex01`: single binary, port 4000 over the overlay, TLS with a self-signed certificate, the one firewall rule, rooms, accounts, and the optional MQTT bridge |
 | [Module 4 CoAP lab](./module4-coap-lab/README.md) | The reference `coap_unit.py` for Task 3: one state, two interfaces (MQTT and CoAP), three tests from the pod LAN to the cluster, and the traps that cost an afternoon |
+| [Module 6 KickCAT lab](./module6-kickcat-lab/README.md) | EtherCAT without hardware: the verified build and run of KickCAT's `simulated_bus` (master reaches OPERATIONAL), the ESI and TAP traps, the 10-minute exercise, and the Raspberry Pi recipe |
+| [Pi lab](./pi-lab/README.md) | The 15× Pi 4 fleet: DietPi image, one baked golden master, per-card identity, the IoTempower/Node-RED/Mosquitto traps, and the Mon–Fri burn-in checklist |
+| [Ask the prof](./ask-the-prof.md) | The blackboard hour behind the student-facing opener: format, the four questions, the Feynman reference and its warning, and what not to do |
 | [Collecting portfolios](./portfolios.md) | The one-click template link, the invite rule, bulk-accepting invitations and cloning repositories |
 
 Technical hints that are useful to students (capture points, router quirks,

@@ -40,6 +40,12 @@
       story, the discussion map, and the portfolio structure — the problem is the bloat, not the
       studio pattern.
 
+- [ ] **One verified source per task, study in the appendix.** [D27](./00-architecture-decisions.md#d27)
+      records the rule and Module 5 is the worked example: four rounds, four dated primary sources,
+      theory in Appendix B. Module 4 exposed the failure mode in the room — students could not tell
+      a maintained reference from an abandoned tutorial, and PubSubClient was already unmaintained
+      when it was recommended. Sweep Modules 6–9 before they are taught again.
+
 ## How to recognise the same problem in another module
 
 - [ ] **A step tells the student what to conclude.** Replace the conclusion with the evidence and
@@ -139,8 +145,81 @@
 - [x] **MicroPython + MQTT stretcher** — landed as Module 3's `◇ Task 6 — The router as a node`.
       Module 4's Task 6 now builds the threshold service on top of it instead of repeating the
       client.
+- [ ] **Module 4: move the four short "Theory you need" boxes into an appendix.** They are the
+      good version of the pattern — short, and raised by the task rather than before it — but
+      [D27](./00-architecture-decisions.md#d27) puts study in an appendix. Deferred on 2026-11-30
+      because the day works as it is; do it in the next revision, together with combining the
+      stretchers that still make the day too long.
+
+## Module 5 — after the session
+
+- [ ] **Decide demo-only vs one hands-on OTA in Module 7 — after Module 5 (and Module 6).**
+      Module 7 currently keeps one declared node and one OTA per pod; the alternative is a
+      demonstration only, with the fleet deployment entirely in the project must-have. Judge it on
+      how the pace and the breakage feel in Modules 5 and 6: if the room runs slower than planned,
+      cutting Tasks 2–3 buys two hours for the drill and the project. Record the outcome in the ADR
+      if it changes the shape; the syllabus goal 8 wording is tied to this (item above).
+
+- [ ] **Decide whether the blackboard opener repeats in Module 7.** [D28](./00-architecture-decisions.md#d28) keeps it in Module 5 only for WS 2026/27, because repeating it in every module is the duplication [D26](./00-architecture-decisions.md#d26) forbids. If the session lands, Module 7 is the candidate (fleet day, same experimental character); if not, it stays a one-off. Either way, Modules 6 and 9 do not get it.
+
+## Module 6 — next run
+
+- [ ] **Decide the last fieldbus bridge: simulate EtherCAT or CANopen.** Module 6 ends with Modbus
+      and a contrast to EtherCAT. Simulation is possible without industrial hardware: **KickCAT**
+      ships a software ESC and a network emulator, **ec-sim** presents a virtual slave to an
+      unmodified SOEM/IgH master, and **CANopen** runs over `python-can`'s virtual bus with no
+      hardware at all (and on Windows). Evaluate one against the four-hour budget; the
+      CANopen → CoE object dictionary is the cheapest conceptual bridge, EtherCAT the more honest
+      picture of the wire.
+
+## Raspberry Pi lab (15× Pi 4) — next run
+
+- [ ] **Image the 15 Pis with DietPi.** Plan and decisions: [`pi-lab/README.md`](./pi-lab/README.md).
+      From the 2026-11-30 discussion: **identical image, no per-card config** — static
+      `192.168.14.50/24`, hostname `podpi`, installed one at a time behind the test router. DietPi
+      wins for 15 cards because `dietpi.txt` + `Automation_Custom_Script.sh` do the unattended
+      install and `dietpi-software` has Node-RED and Mosquitto in its catalogue. IoTempower's docs
+      name DietPi and Raspberry Pi OS Lite as the supported base and deprecate the Pi image.
+      **Bake:** IoTempower as user `iot` (PlatformIO + espressif platforms + Node-RED at `/nodered`),
+      `uv` + `/opt/iot/venv` (`paho-mqtt`, `pymodbus`, `aiocoap`, `canopen`), `avahi-daemon`,
+      `mosquitto-clients`, `iperf3`, `tcpdump`, `tmux`. **Never start** Mosquitto or the access
+      point (the router is both); add a systemd unit for Node-RED so it survives a reboot instead
+      of living in the tmux service session.
+      **Not a dependency of Modules 5–7:** every simulator there is Python and runs from `uv` on a
+      laptop, and Module 7's one-node deployment needs no Pi. The Pis are **handed out in Module 8**
+      as project hosts. D11 is unchanged — the cluster stays the course default for Node-RED; the Pi
+      is a project option.
+- [ ] **One Pi per pod as the pod server (next run).** Wired to the router's LAN, not eduroam
+      (client isolation makes a wireless Pi useless): Node-RED, the Python bridges, the CoAP mock and
+      the IoTempower host on the pod's own machine. This would remove the shared Optiplex cluster
+      from daily work and cut relay traffic, but it overrides D11 — write the ADR before changing
+      anything. **Do not re-architect during this run.**
+- [ ] **Two Pis as KickCAT fieldbus stations.** The verified recipe is in
+      [`module6-kickcat-lab/`](./module6-kickcat-lab/README.md); the demo is a 770 KB binary, no root,
+      no NIC.
+- [ ] **Measurement experiment: wired versus Wi-Fi.** One Pi on the router's Ethernet, one on its
+      2.4 GHz AP, the same `iperf3`/`ping` run under class load. This is the Module 5 “shared medium”
+      claim made measurable with hardware the class owns, and it feeds Module 2's choke point.
+- [ ] **Termux demo on an old phone.** IoTempower and Node-RED on Android is officially supported
+      (installation docs list Termux); run it once as the reuse story in [D29](./00-architecture-decisions.md#d29).
+- [ ] **Hardware logistics.** 15× 5 V/3 A supplies (do not power a Pi from the router's USB), A2
+      endurance SD cards plus one master image, and a small 5-port switch where a pod needs laptop,
+      Pi and a second device wired at once.
 
 ## Before the next semester (reset)
+
+- [ ] **Check the syllabus wording after the Module 7 restructure.** Goal 8 says "manage,
+      configure, and update **multiple** M5Stack nodes over-the-air"; Module 7 now deploys one node
+      per pod and the fleet deployment lives in the project must-have. If that is too thin, the fix
+      is in the syllabus (assessment home), not in the module.
+
+- [x] **Sweep Modules 6–9 against D26 and D27.** Done 2026-11-30: Module 6 (310 → 190 lines)
+      now has four rounds with one dated source each, the two protocol tables merged into one, and
+      the study plus the bridge scripts in appendices. Module 7 (397 → 196) was restructured again
+      on 2026-12-01: Python service + one real OTA + a fleet drill, with the Pi hand-out moved to
+      Module 8. Module 8 (161 → 139) lost the duplicated
+      pointers/LLM block and the session-arc diagram; Module 9 needed only its evidence list
+      aligned. Remaining debt: Module 4's four "Theory you need" boxes (below).
 
 - [ ] **Pack the hardware box for the stretcher.** ESP32/M5Stack boards and the sensors students will
       ask for (temperature, light, distance). Task 5 is optional and on demand — bring a few of each,

@@ -24,49 +24,15 @@ By the end of this module, you can:
 
 Your **Project Team** — two Task Pods merged into 4–6 people — is the engineering team behind that night. You pick a stakeholder story (Stadtwerke, Lumenwerk's remote exhibition, Klimapark's greenhouse, Frachtflow's warehouse, or one of your own), turn it into a multi-node architecture, and then do the thing that separates a demo from a system: break it on purpose and prove it recovers.
 
-## 📖 Studio Briefing: From Story to Resilient System
+## 🧭 How the project runs
 
-Before you build, read this short briefing on the project craft:
+Kickoff (in Module 6) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighbouring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
 
-### Pointers (start here, then keep looking)
+**Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** — Node-RED, the Python services, and IoTempower with PlatformIO preinstalled. It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
 
-- Story-driven modeling — [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling)
-- Requirements and acceptance criteria — [Wikipedia: Requirement](https://en.wikipedia.org/wiki/Requirement), [Acceptance testing](https://en.wikipedia.org/wiki/Acceptance_testing)
-- Fault injection and resilience — [Wikipedia: Fault injection](https://en.wikipedia.org/wiki/Fault_injection), [Chaos engineering](https://en.wikipedia.org/wiki/Chaos_engineering)
-- Network architecture — [Wikipedia: Network architecture](https://en.wikipedia.org/wiki/Network_architecture)
-- The [story canon](./Z-resources-bank.md#story-canon-the-recurring-cast) and the [final-project must-haves](../syllabus.md#final-project-requirements-5-points)
+## 📖 Architecting for resiliency
 
-### Questions to ask an LLM (then verify against your kit)
-
-- "Here is our stakeholder story: `<paste it>`. Turn it into a requirements list with measurable acceptance criteria and flag anything we cannot build with our routers and M5Stack nodes."
-- "What is the smallest multi-node architecture that satisfies these requirements? Name every failure point."
-- "List five fault-injection tests for this architecture and the graceful behavior we should expect from each."
-- "How do we measure recovery time objectively, and what evidence should we capture?"
-- "Review our must-have mapping and tell us what is missing or untestable."
-
-> Treat every generated requirement as a hypothesis. Verify it against the kit, the syllabus must-haves, and a live test.
-
-## 📖 How the Studio Sessions Work
-
-The project is not a single lab exercise; it is a short engineering sprint. Expect roughly this arc:
-
-```text
-[Kickoff]            Story, team, requirements, first architecture sketch
-    |
-[Build & Integrate]  Assemble hardware, network, broker, integration layer
-    |
-[Harden]             Fault injection, resilience fixes, documentation
-    |
-[Rehearse]           Peer dry run against the must-haves
-    |
-[Present]            Module 9: live demo + portfolio presentation
-```
-
-Sessions are open-ended by design: Project Teams naturally progress at different speeds. If you finish an integration milestone early, use the time for hardening, measurements, or helping a neighboring Project Team (a strong **Excellence Stretcher** candidate). If a lab from an earlier module ran over, this is the buffer that absorbs it.
-
-## 📖 Architecting for Resiliency in the Continuum
-
-A toy IoT project works only when every component is connected under ideal conditions. An engineered IoT system anticipates failure:
+An engineered system assumes failure. Four questions to answer for your own architecture:
 - What happens when an intermediate OpenWrt router loses power? Does a mesh or overlay re-route packets?
 - What happens when Wi-Fi disconnects? Do M5Stack nodes buffer data, or does ESP-NOW continue functioning locally?
 - What happens when the MQTT broker restarts? Do subscribers receive the latest system state via retained messages upon reconnection?
@@ -90,6 +56,14 @@ A toy IoT project works only when every component is connected under ideal condi
 ```
 
 You do not have to use every layer. A strong project uses each layer it includes *deliberately* and can explain that choice. If you saw the optional B.A.T.M.A.N. showcase, this is where a mesh would have to earn its place by carrying real traffic across a link you can physically break; it is not required.
+
+## 🤖 Ask an LLM — then verify
+
+Treat every generated requirement as a hypothesis and test it against the kit, the syllabus must-haves, and a live run.
+
+- "Here is our stakeholder story: `<paste it>`. Turn it into requirements with measurable acceptance criteria; flag what we cannot build with our routers and nodes."
+- "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
+- "List five fault-injection tests for this architecture and the graceful behaviour we should expect from each."
 
 ## Studio Labs — **Challenging**
 
@@ -121,7 +95,9 @@ Before presenting, intentionally break your system and document the recovery:
 - Test B (Node Power Loss): Unplug an M5Stack sensor node. Does the broker publish its Last Will and Testament (`offline`)? Does the dashboard alert update accordingly?
 - Test C (Broker Restart): Restart Mosquitto (`/etc/init.d/mosquitto restart`). Do the M5Stack nodes and Python bridges automatically reconnect and resubscribe?
 
-Document these failure scenarios and your mitigation strategies in your portfolio!
+Document these failure scenarios and your mitigation strategies in your portfolio.
+
+**Source (verified 2026-11-30):** [Principles of Chaos Engineering](https://principlesofchaos.org/) — define a steady state, state a hypothesis, inject a real-world variable, compare.
 
 ### ★ Task 4: Peer Review & Dry Run Rehearsal
 
@@ -150,10 +126,12 @@ Pair with another Project Team for a reciprocal dry run:
 
 ## 📚 Resources
 
+One verified primary source per task, checked 2026-11-30.
+
+- [Principles of Chaos Engineering](https://principlesofchaos.org/) — deliberate failure as a method (Task 3).
 - [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling) — the method behind the stories.
 - [Wikipedia: Requirement](https://en.wikipedia.org/wiki/Requirement) and [Acceptance testing](https://en.wikipedia.org/wiki/Acceptance_testing) — turning a story into testable criteria.
-- [Fault injection](https://en.wikipedia.org/wiki/Fault_injection) and [Chaos engineering](https://en.wikipedia.org/wiki/Chaos_engineering) — how to prove resilience.
-- [Network architecture](https://en.wikipedia.org/wiki/Network_architecture) — layers, interfaces, and trade-offs.
+- [Fault injection](https://en.wikipedia.org/wiki/Fault_injection) and [Chaos engineering](https://en.wikipedia.org/wiki/Chaos_engineering) — background on resilience testing.
 - The [story canon](./Z-resources-bank.md#story-canon-the-recurring-cast) — keep your new story consistent with the course universe.
 
 ---

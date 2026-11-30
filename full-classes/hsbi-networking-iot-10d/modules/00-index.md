@@ -13,13 +13,21 @@ A normal teaching date is two 90-minute slots = **4 school hours**; Dec 14 is th
 | [Module 2](./02-local-networking-and-gateways.md) | Fri 2026-11-13 | Local Networking, TCP/IP & OpenWrt: IPv4 subnetting, DHCP, DNS, NAT, routing tables, OpenWrt flash and extroot, LuCI/SSH, 2.4 GHz pod LAN, local Mosquitto, `tcpdump` at the choke point. |
 | [Module 3](./03-overlay-and-mesh-networks.md) | Fri 2026-11-20 | Overlay Networks: Nebula bundle, cross-NAT proof, router gateway, Node-RED on the Optiplex cluster, MQTT through the overlay. |
 | [Module 4](./04-mqtt-and-integration.md) | Fri 2026-11-27 | MQTT Deep Dive & Integration: topic hierarchy, QoS 0/1/2, Retain, Last Will, MQTT vs CoAP/HTTP, Node-RED on the pod's cluster instance, Python `paho-mqtt` mock devices and integrator, MicroPython on the router. |
-| [Module 5](./05-wireless-technologies-and-espnow.md) | Fri 2026-12-04 | Wireless Technologies & ESP-NOW: radio spectrum, ISM bands, Wi-Fi vs. BLE vs. LoRaWAN, ESP-NOW action frames and gateway bridge. |
-| [Module 6](./06-industrial-protocols-and-bridging.md) | Fri 2026-12-11, first slot | Industrial Protocols & Edge Bridging: short fieldbus briefing, Modbus/OPC-UA/RS-485 overview, ISO/OSI mapping and bus comparison, RS-485/Modbus demo, EtherCAT guest slot; optional Python wrapper. |
-| [Module 7](./07-fleet-management-and-iotempower.md) | Mon 2026-12-14, P slot | Fleet clinic: declarative node configuration, one OTA deployment, one recovery; topic/canary work moves into the project. |
+| [Module 5](./05-wireless-technologies-and-espnow.md) | Fri 2026-12-04 | Wireless Technologies & ESP-NOW: blackboard opener (why an overlay, draw your own architecture), radio choice by measurement (Wi-Fi vs. BLE vs. LoRaWAN vs. ESP-NOW), raw ESP-NOW frames, bridge to MQTT, latency comparison; the study is an appendix. |
+| [Module 6](./06-industrial-protocols-and-bridging.md) | Fri 2026-12-11, first slot | Industrial Protocols & Edge Bridging: bus map on the OSI layers, determinism (EtherCAT, TSN), one RS-485/Modbus demo, simulated Modbus→MQTT bridge, EtherCAT contrast; study and code in appendices. |
+| [Module 7](./07-fleet-management-and-iotempower.md) | Mon 2026-12-14, P slot | Fleet thinking: inventory (desired vs observed), a Python service that survives its host, one declared node and one OTA with post-reboot proof, a fleet drill with diagnosis; the Pi host is handed out in the project. |
 | [Module 8](./08-final-project-studio.md) | Dec 11 second slot; Dec 14 BS slots; Dec 15, 18, 21 | Final Project Studio: kickoff and story, multi-node integration, resilience testing, peer review rehearsal. |
 | [Module 9](./09-project-presentation-and-portfolio.md) | Tue 2026-12-22 | Project Presentation & Technical Report Submission: short presentation, live multi-node demo, network fault-injection test, report hand-in. |
 | [Prompt bank](./Y-resources-prompt-bank.md) | — | Supplementary: reflection prompts, LLM-verification drills, quick references. |
 | [Resource bank](./Z-resources-bank.md) | — | Supplementary: RFCs, cheat sheets, Git/GitHub primer, story canon, troubleshooting, instructor hints. |
+
+## How tasks and evidence work
+
+- **The learning goals are the contract.** The tasks are one path to them, not a checklist.
+- **If a task feels convoluted or reads like it was generated, negotiate it.** Propose a different task that proves the same goal — or, when you can justify it, simply do that instead.
+- **Unfinished is not failed.** An exploration that did not arrive, with its logs and your doubts, proves more than a task finished in five minutes. Keep the log of what you tried and what you still do not believe.
+- **Nothing is wasted if you share it.** Alternative tasks, working solutions and dead ends go to the class Discord, so the next pod does not repeat your afternoon.
+- **You only need to prove the goals.** A convincing subset, or a better artefact you design yourself, is worth more than a ticked list.
 
 ## What changed, and why
 

@@ -45,9 +45,9 @@ The final project is assessed according to the [syllabus](../syllabus.md#final-p
 - [ ] Module 2: OpenWrt setup, network topology diagram, DHCP/ARP captures, and NAT/port forwarding test.
 - [ ] Module 3: Nebula overlay setup, cross-NAT ping/SSH proof, Node-RED reachability, and MQTT through the overlay (optional: direct laptop join or B.A.T.M.A.N. `batctl` showcase notes).
 - [ ] Module 4: MQTT QoS, Retain, LWT analysis, Node-RED flows (`.json`), and the Python mock-device and integrator scripts.
-- [ ] Module 5: Wireless comparison table, ESP-NOW peer-to-peer code, and ESP-NOW to MQTT gateway bridge proof.
-- [ ] Module 6: Industrial protocol analysis (recommended); optional simulated Modbus/OPC-UA server and bridge.
-- [ ] Module 7: IoTempower declarative node configuration (`setup.cpp`), OTA deployment logs, and fleet integration.
+- [ ] Module 5: Radio matrix with one sentence per job, the two MACs and serial output, the ESP-NOW→MQTT bridge message, and two latency numbers with the method.
+- [ ] Module 6: Bus map with the meter/motion choices; one register read (or the read you would issue) and the register-to-topic translation; optional Modbus→MQTT bridge.
+- [ ] Module 7: the pod inventory (desired vs observed), the service unit with its health topic, the OTA log with post-reboot proof, and the diagnosis note.
 - [ ] Modules 8 & 9: The final project section of the technical engineering report, architecture diagrams, fault-injection test logs, presentation slides/script, and final course retrospective.
 - [ ] Reflection logbook entries for the teaching blocks, using the [reflection template](https://github.com/iotempire/iot-portfolio-template/blob/main/Reflections/TEMPLATE.md) in `Reflections/`.
 - [ ] Where you did not work entirely alone: links to pod mates, sources, and borrowed configuration.
