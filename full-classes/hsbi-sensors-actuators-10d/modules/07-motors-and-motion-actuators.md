@@ -190,16 +190,16 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 <a id="appendix-b"></a>
 ## 📎 Appendix B — Pointers and LLM prompts
 
-**Pointers**
+**Pointers — start with these**
 
-- Servos — [Wikipedia: Servomotor](https://en.wikipedia.org/wiki/Servomotor), and the SG90 datasheet (pulse widths, stall current)
-- Brushed DC motors and H-bridges — [Wikipedia: Brushed DC electric motor](https://en.wikipedia.org/wiki/Brushed_DC_electric_motor), [H-bridge](https://en.wikipedia.org/wiki/H-bridge)
-- Steppers — [Wikipedia: Stepper motor](https://en.wikipedia.org/wiki/Stepper_motor), and the 28BYJ-48/ULN2003 datasheet
-- Driver selection — the TB6612/L298N datasheets in the [resource bank](./Z-resources-bank.md#datasheets--standards-to-read-once)
-- Fluid power — [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery), [Pneumatics](https://en.wikipedia.org/wiki/Pneumatics)
-- Thermal — [Thermoelectric cooling](https://en.wikipedia.org/wiki/Thermoelectric_cooling)
-- Unconventional — [Piezoelectric actuator](https://en.wikipedia.org/wiki/Piezoelectric_actuator), [Magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), [Shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy)
-- Safety — the [resource bank's power guidance](./Z-resources-bank.md#power--instrumentation)
+- **Servo** — [Last Minute Engineers: how a servo works and how to drive it](https://lastminuteengineers.com/servo-motor-arduino-tutorial/) (SG90, pulse widths, and the current numbers you are about to measure), plus the [Arduino Servo library reference](https://docs.arduino.cc/libraries/servo/).
+- **DC motor and H-bridge** — [SparkFun TB6612FNG Hookup Guide](https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all): continuous versus peak current, brake versus stop, and why the standby pin exists.
+- **Stepper** — [Last Minute Engineers: 28BYJ-48 with the ULN2003](https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/): the coil sequence, the gear reduction, and why one phase wants about 240 mA.
+- **Solenoid lock (Task 5)** — [12 V solenoid lock: fail-secure wiring](https://makerhub.my/tutorials/solenoid-lock-12v-fail-secure-arduino/) (relay or MOSFET, flyback diode, pulse then rest) and the [Arduino MOSFET guide](https://bluegrays.com/en/blog/arduino-mosfet-logic-level-irlz44n) (why 0.5–1 A is not a GPIO, and why the coil heats).
+- **Connectivity** — [Random Nerd: getting started with ESP-NOW](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/), [Random Nerd: ESP32 web server](https://randomnerdtutorials.com/esp32-web-server-arduino-ide/), and the [public test broker](https://test.mosquitto.org/). The test broker is a community service: it may restart or run slowly, and every topic is world-readable.
+- **Drivers** — the TB6612/L298N datasheets in the [resource bank](./Z-resources-bank.md#datasheets--standards-to-read-once).
+- **The three families you only read** — [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery), [Pneumatics](https://en.wikipedia.org/wiki/Pneumatics), [Thermoelectric cooling](https://en.wikipedia.org/wiki/Thermoelectric_cooling), [Piezoelectric actuator](https://en.wikipedia.org/wiki/Piezoelectric_actuator), [Magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), [Shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy).
+- **Safety** — the [resource bank's power guidance](./Z-resources-bank.md#power--instrumentation).
 
 **Questions to ask an LLM (then verify against your hardware)**
 
@@ -215,10 +215,11 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 
 ## 📚 If you want to go deeper
 
-- [Wikipedia: Servomotor](https://en.wikipedia.org/wiki/Servomotor) — the closed-loop hobby servo and its pulse-width command.
-- [Brushed DC electric motor](https://en.wikipedia.org/wiki/Brushed_DC_electric_motor) and [H-bridge](https://en.wikipedia.org/wiki/H-bridge) — speed, direction, and flyback.
+- [Last Minute Engineers: the servo in detail](https://lastminuteengineers.com/servo-motor-arduino-tutorial/) — pulse widths, the internal loop, and the current at idle, moving, and stalled.
+- [SparkFun TB6612FNG Hookup Guide](https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all) — the driver this class uses, with braking and current limits spelled out.
+- [Last Minute Engineers: the 28BYJ-48](https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/) — coil sequence, gear ratio, and the full-step/half-step code.
+- [Brushed DC electric motor](https://en.wikipedia.org/wiki/Brushed_DC_electric_motor) and [H-bridge](https://en.wikipedia.org/wiki/H-bridge) — the theory behind the back-EMF and the current you measured.
 - [Stepper motor](https://en.wikipedia.org/wiki/Stepper_motor) — full-step, half-step, holding torque, and lost steps.
-- The TB6612/L298N datasheets — linked from the [resource bank](./Z-resources-bank.md#datasheets--standards-to-read-once).
 - [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery) and [pneumatics](https://en.wikipedia.org/wiki/Pneumatics) — force density, valves, and why compressed air is springy.
 - [Thermoelectric cooling](https://en.wikipedia.org/wiki/Thermoelectric_cooling) — why a Peltier moves heat instead of making cold.
 - [Piezoelectric actuator](https://en.wikipedia.org/wiki/Piezoelectric_actuator), [magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), and [shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy) — the unconventional families.
