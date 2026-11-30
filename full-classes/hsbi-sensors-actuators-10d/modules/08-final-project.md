@@ -115,7 +115,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 *The feedback (10–15 minutes).* One thing that impressed, then the question that matters. This is a rehearsal, not the assessed artifact — nothing here is graded.
 
-*The video (5–10 minutes), recorded after class.* The script is in Appendix E. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period.
+*The video (5–10 minutes), recorded after class.* [Appendix E](#appendix-e) offers a set of beats; the order follows your story, and the story from move 2 should still be running when the video ends. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period.
 
 ## ✅ Suggested portfolio evidence (proofs of the learning goals)
 
@@ -188,16 +188,30 @@ Module 4 gave you distance and level by ToF, ultrasound, a scale, and switches. 
 - **Triangulation.** An IR emitter and a position-sensitive detector measure the angle of the reflected spot; the fixed baseline gives the distance. Cheap and fast, but the target decides: black, mirror-like, or transparent surfaces return too little or the wrong light, and resolution falls with distance.
 - **Gyroscope.** A gyro measures angular rate (deg/s), not angle. Integrate the rate and the angle drifts because a small bias accumulates; the accelerometer gives an absolute but noisy reference. Real systems fuse the two. Your BMI270 used the accelerometer half in Module 4; the gyro is the other half.
 
+<a id="appendix-e"></a>
 ## 📎 Appendix E — Video script
 
-```text
-0:00-0:30   The story and the user. One person, one problem.
-0:30-3:00   The system working, with the measurement visible on screen.
-3:00-5:00   Architecture and characterization, with the numbers visible.
-5:00-7:00   The failure test and the recovery, plus one improvement.
-```
+**This is a template, not a running order,** and it is the weakest thing in this module if you follow it literally. The best videos are a continuation of the story from move 2: the same person, the same problem, and now the thing that answers it. Build the narrative first, then fit the shots to it.
 
-Say the numbers out loud as they appear. A video that shows a dashboard but never states a value proves nothing.
+A set of beats that usually works:
+
+| Beat | Roughly |
+|---|---|
+| The story and the user — one person, one problem | half a minute |
+| The system working, with the measurement visible on screen | the longest block |
+| Architecture and characterization, with the numbers visible | a couple of minutes |
+| The failure test and the recovery, plus one improvement | a minute or two |
+
+But the order is yours. If your story is stronger opening on the failure, open on the failure. If the user's problem is best shown by the actuator moving, show that first. If the video is funnier or clearer as a day in the life of the person you built it for, do that.
+
+**What cannot move, whatever the order:**
+
+- **Every claim is traceable** to your documentation, your code, or a measurement on screen.
+- **The numbers are on screen and said out loud.** A video that shows a dashboard but never states a value proves nothing.
+- **The failure is shown,** not described.
+- **The user is a person a viewer can name,** not “the user”.
+
+**Write before you record.** One paragraph — the person, the problem, the moment it works, the moment it breaks, what you learned — is worth more than a shot list. Read it to your team; if it is boring, the video will be.
 
 ## 📎 Appendix F — Pointers and prompts
 
