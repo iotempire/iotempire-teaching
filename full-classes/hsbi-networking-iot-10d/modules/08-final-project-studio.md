@@ -30,9 +30,9 @@ Kickoff (in Module 6) → build and integrate → harden → rehearsal → prese
 
 **Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** — Node-RED, the Python services, and IoTempower with PlatformIO preinstalled. It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
 
-## 📖 Architecting for resiliency
+## 📖 What could break?
 
-An engineered system assumes failure. Four questions to answer for your own architecture:
+Before you build, answer these four for your own architecture. If a question has no answer yet, that is a design item, not a gap in the briefing:
 - What happens when an intermediate OpenWrt router loses power? Does a mesh or overlay re-route packets?
 - What happens when Wi-Fi disconnects? Do M5Stack nodes buffer data, or does ESP-NOW continue functioning locally?
 - What happens when the MQTT broker restarts? Do subscribers receive the latest system state via retained messages upon reconnection?
@@ -76,7 +76,7 @@ Treat every generated requirement as a hypothesis and test it against the kit, t
 2. Pitch to a neighboring Project Team: present the story, take notes on their questions.
 3. Discuss feasibility: what can you build with the kit, what must be mocked, and what integration is needed?
 4. Merge two Task Pods into a **Project Team of 4–6** and document individual roles and contributions in each personal portfolio.
-5. Map requirements onto the final project must-haves (see the syllabus): which nodes, which network layers, which messaging, which integration, which resilience test will you demonstrate?
+5. Write down what the live demo will show — which nodes, which network layers, which messages, which integration, one resilience test. Each line you just wrote is a **requirement**; now check them against the [final-project must-haves](../syllabus.md): which one is still missing, and which is untestable?
 
 ### ★ Task 2: Complete System Integration
 

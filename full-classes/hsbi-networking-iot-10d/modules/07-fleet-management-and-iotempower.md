@@ -39,7 +39,8 @@ The order is a suggestion. If the board string is wrong, stop and ask. If no nod
 
 ### ★ Task 1 — The pod as a system
 
-- Draw what runs where: router and broker, your services, Node-RED, the nodes. Mark each as **desired** or **observed**.
+- Draw what runs where: router and broker, your services, Node-RED, the nodes.
+- Now mark two things separately: what you can watch working right now, and what your plan says should be running. The first is the **observed** state; the second is the **desired** state.
 - Run your Module 4 integrator or bridge on purpose; watch the stream on `mosquitto_sub`.
 - Now break the host: suspend the laptop, close the lid, drop Wi-Fi. What does the broker show (last will, retained value)? What does the dashboard show? What did your inventory claim?
 - Restart it the way your OS offers — systemd, launchd, Task Scheduler, a supervisor — or pair with someone who has one. The requirement matters more than the tool.
@@ -74,7 +75,7 @@ The order is a suggestion. If the board string is wrong, stop and ask. If no nod
 
 ### ★ Task 4 — Fleet drill
 
-The instructor runs the demonstration: two nodes, one canary, one deliberate failure (a wrong board string, a node that is offline, a copied name). Do not touch anything — predict.
+The instructor runs the demonstration on two nodes: the change goes to one node first, and to the other only after it worked — that first node is the **canary**. One step is broken on purpose (a wrong board string, a node that is offline, a copied name). Do not touch anything — predict.
 
 - Before each step, write down what the deploy will report, what the broker will show, and what the inventory will claim.
 - After it: which layer failed, which evidence decided it, and which rule you would adopt.

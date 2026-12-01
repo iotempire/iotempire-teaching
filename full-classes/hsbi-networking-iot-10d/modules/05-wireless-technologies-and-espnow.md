@@ -2,7 +2,7 @@
 
 [← Back to Module 4](./04-mqtt-and-integration.md) | [Quick module index](./00-index.md) | [Next: Module 6 →](./06-industrial-protocols-and-bridging.md)
 
-**Course placement:** Fri 2026-12-04 — the wireless day. You choose a radio by measurement, then bridge ESP-NOW into MQTT. Four rounds, **one source each**. Everything to *study* is in the [appendix](#-appendix-b--the-study).
+**Course placement:** Fri 2026-12-04 — the wireless day. You choose a radio from the published numbers, then measure one difference yourself by bridging ESP-NOW into MQTT. Four rounds, **one source each**. Everything to *study* is in the [appendix](#-appendix-b--the-study).
 
 ## 🧑‍🏫 Ask the prof
 
@@ -27,7 +27,7 @@ And remember what the goals are: you have to prove the **learning goals**, not f
 
 Operations manager **Tobias Kern** asks the question the module is built on: *"Which radio fits each job — and what does it cost in range, latency, power and payload?"*
 
-**Done when you can show:** a trade-off matrix with one justified choice per job · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two latency numbers with the method behind them.
+**Done when you can show:** a trade-off matrix with one justified choice per job · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them.
 
 **Constraints.** 2 nodes + 1 router per pod. ESP-NOW and Wi-Fi share the radio: same channel, or the bridge hears nothing. Payload ≤ 250 bytes. No association, no DHCP, no TCP on the ESP-NOW path. Coordinate channels with the other pods.
 
@@ -40,7 +40,7 @@ Pod check-in: one artefact from Module 4, one open question. Rotate roles each r
 | 1 | **Choose the radio** | Matrix + one sentence per job | "Which radio for the gate, which for the button?" |
 | 2 | **Send a raw frame** | Two MACs, serial output both sides | "What did ESP-NOW skip?" |
 | 3 | **Bridge to MQTT** | A frame arriving as an MQTT message | "Where does the frame become an MQTT message?" |
-| 4 | **Measure the difference** | Two latency numbers + method | "What did you measure, and what did it cost?" |
+| 4 | **Measure the difference** | Two measured numbers + method | "What did you measure, and what did it cost?" |
 | ◇ | **Capture the air** | One ESP-NOW frame as pcap | "Where did reliability go?" |
 
 The order is a suggestion. If the bridge node refuses the channel, fix the channel before the code.
@@ -91,6 +91,7 @@ The order is a suggestion. If the bridge node refuses the channel, fix the chann
 - Button on A drives an LED on B over ESP-NOW. Measure press → light (phone slow-motion, logic analyser, or serial timestamps — **state the method**).
 - Same action over Wi-Fi/MQTT: button → broker → bridge/dashboard → LED.
 - Repeat with the class traffic on. Two numbers, one sentence on what the Wi-Fi path added.
+- What you just measured is **latency** — physical press to physical reaction. The number is only as good as the method behind it.
 
 **Source (verified 2026-11-30):** [MetaGeek — Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) — why the channel you share is the variable you are measuring (page updated 2025-08, now under Oscium).
 

@@ -37,6 +37,8 @@ The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the r
 
 ## The Briefing
 
+**Warm-up — before the map.** Start the simulated meter from [Appendix B](#-appendix-b--the-simulated-bridge) and read its first three values with the two-line client next to it. Run it twice; the numbers move. You have just used Modbus TCP without knowing it; the table below tells you what you did.
+
 ### ★ Round 1 — Place the protocols
 
 - Fill the map for two jobs: the energy meter (Modbus RTU over RS-485) and a microsecond motion axis.
@@ -70,7 +72,7 @@ The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the r
 ### ★ Round 3 — Touch the bus
 
 - Wire A, B and GND on the RS-485 adapter; common ground, termination only if the bus needs it.
-- Read one holding register with the vendor tool or `pymodbus`; note the address, the function code, the scaling.
+- Read the values from the warm-up again, now with the register map or the vendor tool in front of you; note the address, the function code, the scaling. The 16-bit word you are reading is a **holding register** — that is the whole name for it.
 - Publish it as `factory/meter/power` with `mosquitto_pub`.
 - No adapter? Take the register map from the meter datasheet and write down the exact read you would issue.
 
@@ -163,6 +165,14 @@ def update():
 threading.Thread(target=update, daemon=True).start()
 print("meter on 0.0.0.0:5020")
 StartTcpServer(context=context, address=("0.0.0.0", 5020))
+```
+
+**Read it** — the two-line client for the warm-up:
+
+```python
+from pymodbus.client import ModbusTcpClient
+c = ModbusTcpClient("localhost", port=5020); c.connect()
+print(c.read_holding_registers(0, count=3, slave=1).registers)
 ```
 
 **Bridge** — `bridge.py`:

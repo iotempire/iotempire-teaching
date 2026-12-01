@@ -64,6 +64,19 @@
       *A theory box that answers a question the task has not raised yet* is the same fault one
       paragraph later. Sweep Modules 1–2 and 6–9 with that test before they are taught again.
 
+## Format and pedagogy
+
+- [ ] **Name after the observation.** New or rewritten material lets students do it and see it before
+      it gives them the word; explanation follows the step. Sensors Module 7 is the worked example —
+      wire and run the servo sweep before “pulse width”, watch the chatter before “hysteresis”.
+      Audited Modules 5–9 on 2026-12-01 and fixed three places: Module 6 now reads a register in a
+      warm-up before the protocol map (and “holding register” lands after the read), Module 7 marks
+      observed vs desired only after watching a service die with its host, and Module 8 writes the
+      demo list before calling each line a “requirement”. Module 8's briefing heading became *What
+      could break?* so “resilience” arrives in Task 3. Remaining risk at the next rewrite: task
+      titles (“The pod as a system”, “Fleet drill”) and the briefing sections of Modules 6 and 8.
+      Rule: [AGENTS.md](../../../AGENTS.md#writing-the-action-before-the-name).
+
 ## Module 2 — after the first run
 
 - [ ] **Unify the pod SSID naming next run.** Module 2 allows both `pod<NN>` (this workbook) and
