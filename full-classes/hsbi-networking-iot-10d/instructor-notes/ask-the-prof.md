@@ -19,8 +19,9 @@ answers are verified. That is also why some days are rougher than a polished cou
 
 ## 2. Format
 
-- **Blackboard, no slides.** 10–15 minutes, usually at the start of the day, sometimes when a
-  question breaks out mid-round.
+- **Blackboard, no slides.** 10–30 minutes, usually at the start of the day, sometimes when a
+  question breaks out mid-round. The length follows the room: a few good questions can fill ten
+  minutes, and a silent room gets the script in §2.1.
 - **Draw.** The campus, the NAT, the overlay, the container, the packet path. The drawing is the
   answer; the slides would only hide the uncertainty.
 - **Admit ignorance out loud.** "I don't know, let me look it up" is the lesson. The instructor is
@@ -32,6 +33,25 @@ answers are verified. That is also why some days are rougher than a polished cou
   [How tasks and evidence work](../modules/00-index.md#how-tasks-and-evidence-work) — one sentence
   out loud, not a speech.
 - **No slides also means no script.** The questions below are prompts, not a presentation.
+
+### 2.1 The 30-minute script (when they want to be talked at)
+
+Use this when the room is silent or explicitly asks for a talk. It is a fallback, not the plan: the
+first two minutes are still an invitation, and any question interrupts the script. The two slides in
+[`02-why-nebula.md`](../slides/02-why-nebula.md) are the projection version of B and D if the board
+is not usable.
+
+| Time | Beat | What you do |
+|---|---|---|
+| 0–4 | **Why this format** | The experiment (curriculum modernization, AI, companies expecting "AI first"), then the deal: *ask me anything; if you don't, I talk and you interrupt.* One sentence on the goal: understand the system, then verify the AI. |
+| 4–14 | **Why an overlay at all** | Three columns: campus (one public IPv4, no IPv6, client isolation), home (CGNAT), VPS (the lighthouse). Then the four alternatives that fail — port forward per device, public broker, VPN per student, layer-2 mesh — each with the reason in one sentence. Then the address plan `10.100.0.0/16` and the certificate bound to it. |
+| 14–22 | **Draw the architecture with real addresses** | Sensor `192.168.14.x` → router `.1` → WAN → overlay `10.100.0.x` → lighthouse `10.100.0.1` → container `10.88.0.x` → browser. Every arrow is a translation. **Draw one deliberate mistake** (e.g. the container with a `192.168.14.x` address, or the sensor reaching `10.100.x` without the router) and let them find it. Then they draw their own pod's path. |
+| 22–28 | **Two hard questions** | *Where does one packet leave the building?* (name every rewrite; one hop is logically different). *Which failure would you never notice?* (one-way firewall rule, stale retained value, wrong ESP-NOW channel, a client that says goodbye). Take answers; park the rest in `## Study log`. |
+| 28–30 | **Close** | What I will look up and bring next time; what goes in the log. No summary slide. |
+
+**If the room is warm after B,** stop the script and take questions — the drawing stays on the board
+as the shared object. **If they are lost in B,** the four ideas from the Tailscale video are a
+three-minute rescue: an encrypted tunnel, a key map, the reply rule, a relay.
 
 ## 3. The questions
 
@@ -86,8 +106,8 @@ not the whole story".
 
 ## 5. What not to do
 
-- Do not turn it into a lecture. If it takes more than 15 minutes, it has become the thing the
-  class is reacting against.
+- Do not turn a question-driven hour into a lecture. If the room wants to be talked at, use the
+  script in §2.1 and keep it to 30 minutes — the script is the exception, not the default.
 - Do not answer every question. Park the ones that need a source, and bring the answer next time —
   that models the verification habit better than a confident answer.
 - Do not repeat this section verbatim in every module. For WS 2026/27 it lives in **Module 5

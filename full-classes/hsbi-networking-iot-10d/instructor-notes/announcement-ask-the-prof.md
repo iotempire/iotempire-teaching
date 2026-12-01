@@ -10,8 +10,9 @@
 
 Hi all,
 
-Friday opens differently: instead of a lecture, fifteen minutes where you ask and I answer at the
-blackboard.
+Friday opens differently: instead of a lecture, up to thirty minutes where you ask and I answer at
+the blackboard. If nobody asks anything, I will draw the system and you interrupt — but the time is
+better spent on your questions.
 
 Why: this class is an experiment. The curriculum is being modernized while AI changes how we learn
 and work, and companies increasingly expect graduates to "do AI first" — so we deliberately go the
