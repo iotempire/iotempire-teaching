@@ -104,7 +104,7 @@ Rationale: Sensors [D21](full-classes/hsbi-sensors-actuators-10d/instructor-note
 ## Typography: use markers sparingly
 
 - `★` and `◇` are **tier markers on task headings**, nothing else. Use them on `★ Task N` / `◇ Task N` where the tier matters; do not put them on subtasks, log lines, evidence lines, emphasis, or status labels. `Log it`, `Done when`, `Proves`, and `Produces` are plain text.
-- **One marker per heading.** If a heading already carries a semantic marker — a `★`/`◇` tier, a `**Challenging**`/`**Short and Dry**` difficulty label, or a navigation emoji such as 🎯 — do not add a decorative emoji in front of it. Keep the marker that has a function and drop the other.
+- **One marker per heading.** If a heading already carries a semantic marker - a `★`/`◇` tier, a `**Challenging**`/`**Short and Dry**` difficulty label, or a navigation emoji such as 🎯 - do not add a decorative emoji in front of it. Keep the marker that has a function and drop the other.
 - **No AI markers.** Do not use ✨, 🤖, 🧠, 🚀, 🔥, or similar symbols. A heading, a task, or a prompt says what it is in words; the sparkle and robot make the material feel generated and hollow, and they distract from the learning.
 - A single emoji is allowed only when it helps scanning (for example 🎯 for Learning Goals or ✅ for the evidence list). Otherwise, plain text.
 - Apply this to every workbook under `full-classes/`, not only `hsbi-*`.
@@ -117,8 +117,10 @@ Rationale: Sensors [D21](full-classes/hsbi-sensors-actuators-10d/instructor-note
 - **Do not use the em dash (`—`) or en dash (`–`) as a sentence connector.** The instructor treats
   the long dash as a tell of generated text; in student-facing material it is close to an insult
   to the reader.
-- `--` is allowed **sparsely** in Markdown where a single hyphen would read as a compound word or
-  a minus sign.
+- **Even where grammar would want a dash, type the single hyphen.** The slightly wrong single
+  dash is the voice; do not repair it to a long dash.
+- `--` is allowed **sparsely** in Markdown, mainly where a single hyphen would read as a compound
+  word or a minus sign.
 - Applies to new and rewritten material. Existing text is migrated as it is next touched; do not
   mass-rewrite a workbook just for punctuation.
 - Decided 2026-12-01; recorded here because it applies to every workbook.
