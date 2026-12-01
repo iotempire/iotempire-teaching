@@ -39,18 +39,16 @@ Three families you will not drive today — fluid power, thermal, unconventional
 
 **Proves:** Goals 2, 3, 4, and 5 · **Produces:** a servo at a commanded angle, a stepper that steps a known count, the DC motor's truth table and stall current, and every current reading you took.
 
-Start with the two actuators every pod has. The DC motor is **shared — two units for the room** — so it comes in a rotation, and twenty minutes is enough to take its evidence.
+Your pod has a servo and a stepper; the room shares **two DC motors**. Work through the list in order.
 
-1. **Servo — first light, no AI, and find out which kind you have.** About half the class servos are **modified for continuous rotation**: the mechanical stop is gone and the feedback potentiometer is centred, so they spin instead of holding an angle. Do not open the case to check — command the centre pulse (1.5 ms) and watch: a standard servo holds its position, a modified one stands still or creeps. Then take a standard servo through its range without `delay()`, command angles over serial, and check them against a protractor.
-
-   **A modified servo is a geared motor with its driver built in.** 1.5 ms is stop, 1.0 ms full reverse, 2.0 ms full forward — you command *speed*, not position. That makes it the cheapest thing in the room that moves: one signal wire, no H-bridge, and the same PWM idea you will meet on the DC motor. Use it while the two DC motors are busy.
-2. **Stepper — first light, no AI.** Run the stepper example that ships with your library or driver board, then drive the 28BYJ-48 through the ULN2003 in full-step and half-step. Command one revolution and check the angle against a protractor.
-3. **DC motor — book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the enable pin. Block the shaft and record the stall current. While you wait for your slot, start the drawer lock (Task 3) rather than idling; if the queue never clears, the front rig's demonstration plus your truth table is enough evidence.
+1. **Servo: wire it, run the example, then change the pulse.** Take the servo example that ships with your library — the sweep — wire the signal to a PWM-capable pin and the power to the separate 5 V supply (common ground), and run it. Watch: does the arm go to a position and hold it, or does the shaft keep turning and only pause near the middle of the sweep? That is how you find out which kind you have; do not open the case. Now replace the sweep with three fixed values — `write(0)`, `write(90)`, `write(180)` — and watch again. Standard servo: three angles, and you can check them with a protractor. Modified: full reverse, stop, full forward — a geared motor with its driver built in, and the cheapest thing in the room that moves. Use it while the DC motors are busy.
+2. **Stepper: first light, no AI.** Run the stepper example that ships with your library or driver board, then drive the 28BYJ-48 through the ULN2003 in full-step and half-step. Command one revolution and check the angle against a protractor.
+3. **DC motor: book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the enable pin. Block the shaft and record the stall current. While you wait, start the drawer lock (Task 3); if the queue never clears, the front rig's demonstration plus your truth table is enough evidence.
 4. **Measure and compare.** Servo current idle/sweeping/blocked, the stepper's warmth while holding, the DC motor's running and stall current. One sentence each on precision, speed, and control complexity.
 
 **Why this works — the servo.** A hobby servo is a complete closed loop in a plastic case: a DC motor, a gearbox, a potentiometer on the output shaft, and a small controller. The pulse width is a **setpoint, not a power level** — the controller compares the measured angle with the commanded one and drives the motor until the error is zero. That explains all three current readings: it draws a little to hold a position, more to move, and as much as the stall current when you block it. It also explains the buzz and the heat when you command an angle past the mechanical stop: the controller keeps correcting an error it can never remove.
 
-**And it explains the modified ones.** Remove the mechanical stop and centre the potentiometer, and the measured angle stops changing — but you keep commanding something else. The error never reaches zero, so the controller drives the motor continuously, and the further the pulse is from centre the larger the error and the faster it spins. There is exactly one pulse where the error is zero: 1.5 ms. Same controller, same signal, same wire — only the feedback changed. That is why a "servo" can behave like a motor, and why the two are one component with two personalities.
+**And it explains the modified ones.** About half the class servos have been modified this way. Remove the mechanical stop and centre the potentiometer, and the measured angle stops changing — but you keep commanding something else. The error never reaches zero, so the controller drives the motor continuously, and the further the pulse is from centre the larger the error and the faster it spins. There is exactly one pulse where the error is zero: 1.5 ms. Same controller, same signal, same wire — only the feedback changed. That is why a "servo" can behave like a motor, and why the two are one component with two personalities.
 
 **Why this works — the DC motor.** A brushed DC motor's speed follows the **average** voltage across its windings, so PWM at 30 % duty is roughly 30 % of the supply averaged over the period — the rotor cannot follow the switching, only the average. Direction is which way the current flows through the windings, which is exactly what the H-bridge switches. Load changes the picture: the motor generates a back-EMF proportional to its speed, so the current is `(V_supply − back-EMF) / R`. When the shaft is blocked, speed and back-EMF fall to zero and the current is limited only by the winding resistance — that is the jump you measured, and it is why the driver and the supply are sized for **stall**, not for running.
 
@@ -77,9 +75,9 @@ Join a sensor to a motor with real control logic:
 
 **Proves:** Goal 1 — placing an actuator in the taxonomy and choosing it deliberately — and it rehearses the safe state behind Goal 6. **Produces:** the pull and holding currents, a temperature curve, and a bounded-open rule.
 
-**Do this one.** It is not the shortest path to a learning goal, but it is the most interesting actuator in the room: a real binary lock with a real duty-cycle limit, and the rule you write for it is the same one your project needs for an actuator limit. If you are waiting for a DC-motor slot, start here instead of idling.
+**Do this one.** It is the most interesting actuator in the room — and the rule you write for it is the one your project needs for an actuator limit. If you are waiting for a DC-motor slot, start here instead of idling.
 
-The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are a different kind of actuator from the three you drove — **binary, not proportional** — and they carry a constraint you can measure: they get hot fast and are not meant to stay energized.
+The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are binary, not proportional, and they get hot fast because they are not meant to stay energized.
 
 1. **Wire it safely.** A 12 V supply, a relay or a low-side MOSFET, and a **flyback diode across the coil** — a solenoid is an inductor, exactly like a motor. Never drive it from a GPIO pin, and never leave it energized while you rewire.
 2. **Measure the pull.** The current while the bolt throws, and the holding current while it stays energized. Compare them with what the label says.
@@ -96,7 +94,7 @@ The class has drawer locks: 12 V solenoids that throw a bolt when powered. They 
 
 **Proves:** Goal 7 · **Produces:** one measured value off the bench, with the route and one failure documented.
 
-Everything so far stayed on one board. The module handbook asks for *Konnektivität und Netzwerkanbindung*, so you get **one measured value off the bench** — by whichever route you like. Nothing here changes which project track you take, and none of it is required for the final project's default track. **MQTT is the one worth the time**: it is what the networked track uses.
+Get **one measured value off the bench** — by whichever route you like. Nothing here changes your project track, and **MQTT is the one worth the time**, because the networked track uses it.
 
 Pick one, or try two if your pod is fast:
 

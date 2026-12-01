@@ -46,7 +46,7 @@ No minute plans. Each block is 90 minutes and the tasks in it *are* the block. I
 | 3 | 12:30–14:00 | Round-robin on the three reading families; Task 4 — the connectivity lab; the lock continues if a pod is on it |
 | 4 | 14:15–15:45 | 5-minute share (closes Module 7); then Module 8 starts: teams form, sketch the story, prototype one element |
 
-**Block 1 — two wins.** Two library examples, two actuators moving, one safety rule. Every pod does this: servo, then stepper. The 1.5 ms test sorts the modified servos from the standard ones in ten seconds and is worth doing out loud — half the room will have the one that spins. If the stepper runs over, it finishes in block 2.
+**Block 1 — two wins.** Two library examples, two actuators moving, one safety rule. Every pod does this: servo, then stepper. **Run the sweep and watch the room** — that example sorts the modified servos from the standard ones in ten seconds, and half the room will have the one that spins; it is worth naming out loud. If the stepper runs over, it finishes in block 2.
 
 **Block 2 — the rotation and the loop.** Two DC motors, six pods, about twenty minutes each: post the slot list, call pods by name, and protect the stall measurement inside the slot — it is the learning goal of the whole day. **A pod waiting for its slot starts the lock (Task 3), not the queue.** The sensor-in-the-loop task runs around the rotation; if the room is slow, move it into block 3.
 
@@ -62,8 +62,8 @@ No minute plans. Each block is 90 minutes and the tasks in it *are* the block. I
 ## Common failures
 
 - **Servo jitters or resets the board:** powered from the board's 5 V pin, or no common ground. Give it its own supply.
-- **A servo spins instead of holding:** it is one of the modified ones, not broken. 1.5 ms stops it.
-- **A modified servo creeps at 1.5 ms:** its potentiometer is not quite centred; trim it, or accept a slow drift.
+- **A servo spins instead of holding:** it is one of the modified ones, not broken. Centre (90° on `write()`) stops it.
+- **A modified servo creeps at centre:** its potentiometer is not quite centred; trim it, or accept a slow drift.
 - **DC motor runs the wrong way:** swap the two motor leads or invert the direction pin — agree on one convention per pod.
 - **Driver hot, nothing moves:** both inputs high (brake), or no PWM on the enable pin.
 - **Stepper buzzes without turning:** coil order swapped at the ULN2003, or a step rate past what the motor can follow.
