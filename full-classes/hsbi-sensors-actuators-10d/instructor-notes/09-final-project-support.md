@@ -1,4 +1,4 @@
-# Final Project — Module 8 (Days 8–9)
+# Final Project – Module 8 (Days 8–9)
 
 [Module 8](../modules/08-final-project.md) · [Module 7 studio](./08-module-7-studio.md) · [Architecture decisions](./00-architecture-decisions.md) · [All instructor notes](./README.md)
 
@@ -10,28 +10,28 @@
 | **Practice** | One timed 15-minute walkthrough from the projector before the first team presents |
 | **Students leave with** | Day 8: a boundary document, a working local loop, and one end-to-end path. Day 9: a stable demo, two rehearsals, and feedback |
 | **Must run** | Day 8: checkpoint lane, kickoff, clinic, one end-to-end path. Day 9: two rehearsals, three walkthroughs |
-| **Cut first** | Beautifying, slides, stretch goals — never the measurement, never the rehearsal |
+| **Cut first** | Beautifying, slides, stretch goals - never the measurement, never the rehearsal |
 
-## Day 8 — 2026-12-09 · 6 school hours (2 sessions)
+## Day 8 - 2026-12-09 · 6 school hours (2 sessions)
 
 | Session | What happens |
 |---|---|
-| 08:30–11:30 (Praktikum) | **Checkpoint 2 (Modules 4–7) as a lane** while the room works. Around it: **moves 1–2** — the pods merge, the story is pitched, the requirements are mapped onto the must-haves — then **move 3**: draw the boundary, close the loop with a filter and a safe state, run the sensor-disconnect and stall tests. Track B teams add MQTT in parallel; never as a prerequisite. |
+| 08:30–11:30 (Praktikum) | **Checkpoint 2 (Modules 4–7) as a lane** while the room works. Around it: **moves 1–2** - the pods merge, the story is pitched, the requirements are mapped onto the must-haves - then **move 3**: draw the boundary, close the loop with a filter and a safe state, run the sensor-disconnect and stall tests. Track B teams add MQTT in parallel; never as a prerequisite. |
 | 12:30–14:00 (supervised self-study) | **Build.** One end-to-end path: sensor → filter → rule → actuator → visible output. Log it, commit it. |
 
-**Running the checkpoint lane.** 08:30–08:40 is the kickoff framing for everyone. Teams arrive with a story sketch from Day 7, so this is about requirements and scope, not brainstorming. Then two lanes of three pods, 10–12 minutes each — one before the break, one after — while the rest map requirements and start on the boundary. Six pods is 60–72 minutes in total. The instructor records; nobody sits waiting.
+**Running the checkpoint lane.** 08:30–08:40 is the kickoff framing for everyone. Teams arrive with a story sketch from Day 7, so this is about requirements and scope, not brainstorming. Then two lanes of three pods, 10–12 minutes each - one before the break, one after - while the rest map requirements and start on the boundary. Six pods is 60–72 minutes in total. The instructor records; nobody sits waiting.
 
 **The freeze rule, said at the start of the day:** by the end of Day 8 the system works end to end and at least one sensor is measured. Everything after that is polish. New features after the freeze are how demos die.
 
 **What to do while they build.** You are the runner: a spare jumper, a spare driver, another USB cable, a knife, and a router for a team that asked in time. Sit with the team that is behind, not the one that is ahead. Ask two questions of every team before they leave: *what is measured,* and *what breaks.*
 
-**Routers and the network.** A team that wants Track B should ask for an OpenWrt router on Day 8, not on Day 9 — there is no time to configure a broker in the last morning. Nobody should plan around eduroam: it is WPA2-Enterprise and the campus WLAN isolates clients.
+**Routers and the network.** A team that wants Track B should ask for an OpenWrt router on Day 8, not on Day 9 - there is no time to configure a broker in the last morning. Nobody should plan around eduroam: it is WPA2-Enterprise and the campus WLAN isolates clients.
 
-## Day 9 — 2026-12-16 · 8 school hours (3 sessions)
+## Day 9 - 2026-12-16 · 8 school hours (3 sessions)
 
 | Session | What happens |
 |---|---|
-| 08:30–11:30 (Praktikum) | Finish and beautify: cable routing, a cardboard or diffuser mount, a power connection that survives a bump, and a README another team can rebuild from. **No new features.** Characterization and fault injection should already be done — if they are not, this is the morning for them, and the polish does not happen. One timed rehearsal done by 11:15. |
+| 08:30–11:30 (Praktikum) | Finish and beautify: cable routing, a cardboard or diffuser mount, a power connection that survives a bump, and a README another team can rebuild from. **No new features.** Characterization and fault injection should already be done - if they are not, this is the morning for them, and the polish does not happen. One timed rehearsal done by 11:15. |
 | 11:30–12:30 | Break. Teams may keep practising; nothing new is introduced and no new hardware is handed out. |
 | 12:30–14:00 (supervised self-study) | Demo preparation and a second full rehearsal: the 15–20 minute walkthrough, the 2-minute fallback clip, and who answers which question. |
 | 14:15–15:45 (supervised self-study) | The three walkthroughs, 30 minutes each: 15–20 minutes presentation, 10–15 minutes feedback from the instructor and the other teams. |
@@ -42,7 +42,7 @@
 - **10–15 minutes:** feedback. One thing that impressed, then the question that matters. The other teams ask first; the instructor closes.
 - **Not assessed live.** Say it out loud at the start of the block: the graded artifacts are the documentation, the video, and the deck. This is a feedback rehearsal, so a crashed demo costs nothing.
 
-Two rounds are not scheduled. Teams that want a second attempt record it after class as the submitted video — that is the second round, and it is better than a live retry.
+Two rounds are not scheduled. Teams that want a second attempt record it after class as the submitted video - that is the second round, and it is better than a live retry.
 
 ## After class
 

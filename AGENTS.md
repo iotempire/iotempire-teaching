@@ -125,6 +125,16 @@ Rationale: Sensors [D21](full-classes/hsbi-sensors-actuators-10d/instructor-note
   mass-rewrite a workbook just for punctuation.
 - Decided 2026-12-01; recorded here because it applies to every workbook.
 
+## Typography: a spaced hyphen, not an em dash
+
+- **Use a spaced hyphen: `text - text`.** It reads as a person typing, not as a machine generating, and it is what the existing student material uses.
+- **Do not use the em dash (—) or en dash (–) as a sentence connector.** Not in modules, not in instructor notes, not in commit messages.
+- **Even where grammar would want a dash, type the single hyphen.** The slightly wrong single dash is the voice; do not repair it to a long dash.
+- `--` is allowed **sparsely**, mainly where a single hyphen would read as a compound word or a minus sign.
+- En dashes stay where they are notation rather than punctuation: ranges (`Modules 4–7`, `0.5–1 A`) and the module title separator (`# Module 7 – Motors, Motion & Connectivity`).
+- Applies to new and rewritten material. Existing text is migrated as it is next touched; do not mass-rewrite a workbook just for punctuation.
+- Decided 2026-12-01; first applied to Sensors Module 7.
+
 ## One fact, one home
 
 - Assessment → syllabus. Design rationale → class ADR. Technical reference → `modules/Z-resources-bank.md`. Teaching hints and answer keys → `instructor-notes/`. Student text → module. Cross-class patterns and the new-class checklist → [`instructor-notes/`](./instructor-notes/README.md).
