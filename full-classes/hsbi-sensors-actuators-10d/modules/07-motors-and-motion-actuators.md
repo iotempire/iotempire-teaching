@@ -178,13 +178,15 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 
 **Pointers - start with these**
 
+*Verified 2026-12-01.* These are starting points; the datasheets and your own measurements always win.
+
 - **Servo** - [Last Minute Engineers: how a servo works and how to drive it](https://lastminuteengineers.com/servo-motor-arduino-tutorial/) (SG90, pulse widths, and the current numbers you are about to measure), plus the [Arduino Servo library reference](https://docs.arduino.cc/libraries/servo/).
 - **DC motor and H-bridge** - [SparkFun TB6612FNG Hookup Guide](https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all): continuous versus peak current, brake versus stop, and why the standby pin exists.
 - **Stepper** - [Last Minute Engineers: 28BYJ-48 with the ULN2003](https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/): the coil sequence, the gear reduction, and why one phase wants about 240 mA.
 - **Solenoid lock (Task 3)** - [12 V solenoid lock: fail-secure wiring](https://makerhub.my/tutorials/solenoid-lock-12v-fail-secure-arduino/) (relay or MOSFET, flyback diode, pulse then rest) and the [Arduino MOSFET guide](https://bluegrays.com/en/blog/arduino-mosfet-logic-level-irlz44n) (why 0.5–1 A is not a GPIO, and why the coil heats).
-- **Connectivity** - [Random Nerd: getting started with ESP-NOW](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/), [Random Nerd: ESP32 web server](https://randomnerdtutorials.com/esp32-web-server-arduino-ide/), and the [public test broker](https://test.mosquitto.org/). The test broker is a community service: it may restart or run slowly, and every topic is world-readable.
+- **Connectivity** - [Random Nerd: getting started with ESP-NOW](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/), [Random Nerd: building an ESP32 web server](https://randomnerdtutorials.com/esp32-web-server-beginners-guide/), and the [public test broker](https://test.mosquitto.org/). The test broker is a community service: it may restart or run slowly, and every topic is world-readable.
 - **Drivers** - the TB6612/L298N datasheets in the [resource bank](./Z-resources-bank.md#datasheets--standards-to-read-once).
-- **The three families you only read** - [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery), [Pneumatics](https://en.wikipedia.org/wiki/Pneumatics), [Thermoelectric cooling](https://en.wikipedia.org/wiki/Thermoelectric_cooling), [Piezoelectric actuator](https://en.wikipedia.org/wiki/Piezoelectric_actuator), [Magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), [Shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy).
+- **The three families you only read** - [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery), [Pneumatics](https://en.wikipedia.org/wiki/Pneumatics), [Thermoelectric heat pump](https://en.wikipedia.org/wiki/Thermoelectric_heat_pump), [Piezoelectric motor](https://en.wikipedia.org/wiki/Piezoelectric_motor), [Magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), [Shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy).
 - **Safety** - the [resource bank's power guidance](./Z-resources-bank.md#power--instrumentation).
 
 **Questions to ask an LLM (then verify against your hardware)**
@@ -201,14 +203,16 @@ Optical actuation is not only "LED on": dimming (PWM, or phase-cut for mains lam
 
 ## 📚 If you want to go deeper
 
+*Verified 2026-12-01.*
+
 - [Last Minute Engineers: the servo in detail](https://lastminuteengineers.com/servo-motor-arduino-tutorial/) - pulse widths, the internal loop, and the current at idle, moving, and stalled.
 - [SparkFun TB6612FNG Hookup Guide](https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all) - the driver this class uses, with braking and current limits spelled out.
 - [Last Minute Engineers: the 28BYJ-48](https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/) - coil sequence, gear ratio, and the full-step/half-step code.
 - [Brushed DC electric motor](https://en.wikipedia.org/wiki/Brushed_DC_electric_motor) and [H-bridge](https://en.wikipedia.org/wiki/H-bridge) - the theory behind the back-EMF and the current you measured.
 - [Stepper motor](https://en.wikipedia.org/wiki/Stepper_motor) - full-step, half-step, holding torque, and lost steps.
 - [Hydraulic machinery](https://en.wikipedia.org/wiki/Hydraulic_machinery) and [pneumatics](https://en.wikipedia.org/wiki/Pneumatics) - force density, valves, and why compressed air is springy.
-- [Thermoelectric cooling](https://en.wikipedia.org/wiki/Thermoelectric_cooling) - why a Peltier moves heat instead of making cold.
-- [Piezoelectric actuator](https://en.wikipedia.org/wiki/Piezoelectric_actuator), [magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), and [shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy) - the unconventional families.
+- [Thermoelectric heat pump](https://en.wikipedia.org/wiki/Thermoelectric_heat_pump) - why a Peltier moves heat instead of making cold.
+- [Piezoelectric motor](https://en.wikipedia.org/wiki/Piezoelectric_motor), [magnetostriction](https://en.wikipedia.org/wiki/Magnetostriction), and [shape-memory alloy](https://en.wikipedia.org/wiki/Shape-memory_alloy) - the unconventional families.
 
 ---
 

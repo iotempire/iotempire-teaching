@@ -217,6 +217,8 @@ But the order is yours. If your story is stronger opening on the failure, open o
 
 **Pointers**
 
+*Verified 2026-12-01.*
+
 - Story-driven modeling - [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling)
 - Requirements and acceptance criteria - [Wikipedia: Requirement](https://en.wikipedia.org/wiki/Requirement), [Acceptance testing](https://en.wikipedia.org/wiki/Acceptance_testing)
 - System architecture - [Wikipedia: Systems architecture](https://en.wikipedia.org/wiki/Systems_architecture)
