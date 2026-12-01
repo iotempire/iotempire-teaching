@@ -34,7 +34,7 @@ We provide several comprehensive workbooks that serve as the foundation for our 
 
 - [Mastering IoT Solutions – Hands-On Workshop (2–3 h)](workshops/mastering-iot-solutions/README.md): The hands-on Day 1 master class (M5StickC, Node-RED, and the local IoTempower stack) exploring IoT solutions from a business and implementation perspective.
 
-- [Magic Wands – Edge & Voice Computing Workshop (4–16 h, draft)](workshops/magic-wands-edge-computing/README.md): Voice- and gesture-driven IoT using an M5StickC, a local Whisper speech-to-text server, and Node-RED. Note: This is currently in **draft stage** - content may be incomplete.
+- [Magic Wands – Voice and Gesture on the Edge (30 min lecture to half-day lab)](workshops/magic-wands-edge-computing/README.md): An M5StickC wand, a router as Wi-Fi and MQTT broker, local Whisper speech-to-text, and Node-RED fusing spoken spells with traced gestures into projector effects.
 
 We introduce the IoTempower framework early in the class to allow rapid prototyping and quick success, which keeps students motivated to learn more. Once the students have experienced key IoT development tools (after about 50 to 70% of the class), they start designing and then implementing their final project. Starting from stories, students describe a challenge inspired by a real-world problem and work towards constructing a feasible solution. Guest speakers from industry and academia highlight different problem domains to help guide the students in picking and describing challenges for their final projects.
 
