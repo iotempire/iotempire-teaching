@@ -59,6 +59,15 @@ the architecture log first.
 
 ## Format and pedagogy
 
+- [ ] **Name after the observation.** New or rewritten material should let students do it, see it,
+      and then hear what it is called; explanation goes after the step. Sensors Module 7 is the
+      worked example — wire and run the servo sweep before “pulse width”, watch the chatter before
+      “hysteresis”, read a value on a phone before “publish/subscribe”. This class is in
+      final-project mode, so nothing changes during the run; but the project module is exactly where
+      the risk sits: *vertical slice*, *requirement*, *constraint*, and *evidence* all appear before
+      the student has built one. When the project module is next rewritten, start each move with the
+      thing to build or measure and let the word follow. Rule:
+      [AGENTS.md](../../../AGENTS.md#writing-the-action-before-the-name).
 - [ ] **Switch to one reflection per teaching session.** The instructor's rule across all classes is
       one logbook entry after each teaching day or session, whether the class is taught as a block
       or spread over weeks. This class currently specifies four block entries. Align the points

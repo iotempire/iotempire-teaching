@@ -57,6 +57,12 @@
       up.** That is the clearest sign that discovery has been designed out.
 - [ ] **Safety and exploration are mixed in the same list.** Separate the non-negotiable guardrails
       from the part students are allowed to own.
+- [ ] **A step names a thing the student has not touched yet.** Let them do it, see it, and then
+      hear what it is called. Sensors Module 7 is the worked example of the opposite: the servo
+      sweep teaches pulse width, the chatter at the threshold teaches hysteresis, `write(0/90/180)`
+      teaches the three positions, and “read it back on a phone” comes before “publish/subscribe”.
+      *A theory box that answers a question the task has not raised yet* is the same fault one
+      paragraph later. Sweep Modules 1–2 and 6–9 with that test before they are taught again.
 
 ## Module 2 — after the first run
 

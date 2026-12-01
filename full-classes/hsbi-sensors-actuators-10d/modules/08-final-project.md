@@ -76,7 +76,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 **Draw the boundary.** One sensor, one actuator, a local rule, a local UI or log. Mark what must keep working when the network is gone, and write it into the System Boundary Document ([Appendix A](#appendix-a)) — one page is enough.
 
-**Close the loop.** Read the sensor, apply one filter (average, median, or cutoff), apply a rule with hysteresis, drive the actuator, and define the **safe state** on startup and on sensor failure. Then unplug the sensor and block the actuator once, now: does the node stay alive, report the fault, and enter the safe state? One line per test.
+**Close the loop.** Read the sensor, apply one filter (average, median, or cutoff), apply a rule with hysteresis, drive the actuator, and decide the **safe state** — what the system does when it boots and when the sensor dies (valve closed, fan off, panel dark). Then unplug the sensor and block the actuator once, now: does the node stay alive, report the fault, and enter the safe state? One line per test.
 
 **Build the first end-to-end path.** The must-haves, in the smallest version that works:
 

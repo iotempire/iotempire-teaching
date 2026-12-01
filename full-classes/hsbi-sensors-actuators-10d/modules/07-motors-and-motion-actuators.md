@@ -42,8 +42,8 @@ Three families you will not drive today — fluid power, thermal, unconventional
 Your pod has a servo and a stepper; the room shares **two DC motors**. Work through the list in order.
 
 1. **Servo: wire it, run the example, then change the pulse.** Take the servo example that ships with your library — the sweep — wire the signal to a PWM-capable pin and the power to the separate 5 V supply (common ground), and run it. Watch: does the arm go to a position and hold it, or does the shaft keep turning and only pause near the middle of the sweep? That is how you find out which kind you have; do not open the case. Now replace the sweep with three fixed values — `write(0)`, `write(90)`, `write(180)` — and watch again. Standard servo: three angles, and you can check them with a protractor. Modified: full reverse, stop, full forward — a geared motor with its driver built in, and the cheapest thing in the room that moves. Use it while the DC motors are busy.
-2. **Stepper: first light, no AI.** Run the stepper example that ships with your library or driver board, then drive the 28BYJ-48 through the ULN2003 in full-step and half-step. Command one revolution and check the angle against a protractor.
-3. **DC motor: book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the enable pin. Block the shaft and record the stall current. While you wait, start the drawer lock (Task 3); if the queue never clears, the front rig's demonstration plus your truth table is enough evidence.
+2. **Stepper: first light, no AI.** Run the stepper example that ships with your library or driver board. Command exactly one revolution and check it against a protractor. Then find the half-step setting in the example, run the same revolution again, and compare: more and smaller steps, smoother motion, less force per step.
+3. **DC motor: book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the pin that gates the output — labelled `ENA` or `PWMA` on the board. Block the shaft and record the stall current. While you wait, start the drawer lock (Task 3); if the queue never clears, the front rig's demonstration plus your truth table is enough evidence.
 4. **Measure and compare.** Servo current idle/sweeping/blocked, the stepper's warmth while holding, the DC motor's running and stall current. One sentence each on precision, speed, and control complexity.
 
 **Why this works — the servo.** A hobby servo is a complete closed loop in a plastic case: a DC motor, a gearbox, a potentiometer on the output shaft, and a small controller. The pulse width is a **setpoint, not a power level** — the controller compares the measured angle with the commanded one and drives the motor until the error is zero. That explains all three current readings: it draws a little to hold a position, more to move, and as much as the stall current when you block it. It also explains the buzz and the heat when you command an angle past the mechanical stop: the controller keeps correcting an error it can never remove.
@@ -58,14 +58,14 @@ Your pod has a servo and a stepper; the room shares **two DC motors**. Work thro
 
 ## ★ Task 2 — Sensor in the loop
 
-**Proves:** Goal 6 · **Produces:** a control rule with hysteresis and a safety interlock.
+**Proves:** Goal 6 · **Produces:** a control rule with a dead band and a safety interlock.
 
 Join a sensor to a motor with real control logic:
 
-1. Use a distance sensor (Module 4) to set a servo angle — a pointer or gauge driven by measured distance — or to start and stop the DC motor when an object is detected.
-2. Add **hysteresis** (a dead band) so the actuator does not chatter at the threshold.
-3. Add a **safety interlock**: for example, never run the motor while a limit switch or light barrier is broken.
-4. Test with moving objects and document the timing and any jitter.
+1. **Make it react.** Use a distance sensor (Module 4) to set a servo angle — a pointer or gauge driven by measured distance — or to start and stop the DC motor when an object is detected.
+2. **Watch it chatter.** Hold an object right at the threshold and move it slowly. The actuator will flip on and off. That is the sensor's noise, not your code.
+3. **Give it a dead band.** Use two thresholds instead of one — on at 30 cm, off at 35 cm — so small wobbles change nothing. You have just built hysteresis; that is all the word means.
+4. **Add an interlock.** For example, never run the motor while a limit switch or light barrier is broken. Then test with moving objects and log the timing and any jitter.
 
 **Why this works.** This is the whole course in miniature: a measurement with noise, a decision with a threshold, and an actuator with inertia. Hysteresis is not a software nicety — it matches the dead band to the sensor's noise, so the actuator stops chasing noise. The interlock is the difference between a prototype and a machine, and it is the same idea as the safe state in the final project.
 
@@ -79,7 +79,7 @@ Join a sensor to a motor with real control logic:
 
 The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are binary, not proportional, and they get hot fast because they are not meant to stay energized.
 
-1. **Wire it safely.** A 12 V supply, a relay or a low-side MOSFET, and a **flyback diode across the coil** — a solenoid is an inductor, exactly like a motor. Never drive it from a GPIO pin, and never leave it energized while you rewire.
+1. **Wire it safely.** A 12 V supply, a **relay module** (the easy route) or a MOSFET switch, and a diode across the coil with the stripe toward the + side. A solenoid is an inductor, exactly like a motor: switch it off and the coil throws a voltage spike back at whatever switched it. Never drive it from a GPIO pin, and never rewire it while it is energized.
 2. **Measure the pull.** The current while the bolt throws, and the holding current while it stays energized. Compare them with what the label says.
 3. **Measure the heat.** Tape the DS18B20 from Module 3 to the body, energize the lock, and record the temperature at 30 s, 1 min, and 2 min. Estimate how long it can stay on before it is too hot to touch.
 4. **Close the loop.** Write a rule that energizes the lock for a bounded time with a cooldown, and refuses a second open while the cooldown runs. That is a safe state and an actuator limit — the same test the final project asks for.
@@ -98,7 +98,7 @@ Get **one measured value off the bench** — by whichever route you like. Nothin
 
 Pick one, or try two if your pod is fast:
 
-1. **MQTT to a public broker (recommended).** Publish the stall current you just measured, or a temperature, to a public test broker — `broker.hivemq.com` or `test.mosquitto.org` — and subscribe from a phone or a second board. Twenty minutes buys you publish/subscribe, a topic hierarchy, and the realisation that the broker is a third party.
+1. **MQTT to a public broker (recommended).** Send the stall current you just measured, or a temperature, to a public test broker — `broker.hivemq.com` or `test.mosquitto.org` — and read it back on a phone or a second board. Twenty minutes, and you have watched a value leave one device and arrive at another.
 2. **ESP-NOW (optional).** Two boards, one value, no infrastructure at all. This is the class's preferred peer link for the project, and the only route that works when there is no usable network.
 3. **A web server on the ESP (optional).** Serve a small page with the temperature, or let an HTTP request toggle an LED or step the motor. Optionally start an access point on the ESP and connect your phone directly — the demo that works anywhere, with no router and no internet.
 
@@ -109,7 +109,7 @@ Pick one, or try two if your pod is fast:
 
 Hendrik's gate makes the smallest honest demo: publish the gate state, then command it from a phone.
 
-**Why this works.** The value leaves the board as bytes over a link — Wi-Fi frames for MQTT and the web server, proprietary frames for ESP-NOW — and a broker or a peer turns those bytes into something another device can act on. You are not adding a cloud; you are adding one hop, and the interesting part is what happens when the hop fails.
+**Why this works.** The value leaves the board as bytes over a link — Wi-Fi frames for MQTT and the web server, proprietary frames for ESP-NOW — and a broker or a peer turns those bytes into something another device can act on. Over MQTT the two halves have names: you **publish** to a *topic* and others **subscribe** to it, and the topic hierarchy is just the addressing that decides who hears what. You are not adding a cloud; you are adding one hop, and the interesting part is what happens when the hop fails.
 
 **Log it.** The route you chose, the topic or peer, the value that arrived, and one failure you observed — broker unreachable, peer missing, phone on the wrong network.
 

@@ -91,6 +91,16 @@ Terminal file writes bypass the editor's change review; that is why the editor's
 - The study→practice moment is an **Exchange**, not a gate: a short peer share that opens the next move. The final-project check is the **Story test**, and the shared progress list is the **progress board**. Do not use “gate” as an activity name.
 - Do not reintroduce Stage/Round/Studio as activity names in `hsbi-*`; the reasoning is Sensors [D21](full-classes/hsbi-sensors-actuators-10d/instructor-notes/00-architecture-decisions.md#d21).
 
+## Writing: the action before the name
+
+- **New material gives the student something to do before it gives them a word.** A step opens with an action; the term arrives in the sentence after the observation. Sensors Module 7 is the worked example: you wire a servo and run the sweep before “pulse width” is named, you watch the actuator chatter before “hysteresis” appears, you use `write(0/90/180)` before “setpoint”, and you read a value back on a phone before “publish/subscribe”.
+- **Let the artefact teach where it can.** A library example that already shows the behaviour beats a paragraph describing it: change one value and compare, rather than explain the parameter first.
+- **The check for any new or rewritten step:** *does it name something the student has not touched yet?* If yes, move the name after the observation.
+- **Explanation goes after the step**, never before it. “Why this works” sections follow the actions they explain.
+- Applies to new and rewritten material in every workbook; existing material is migrated as it is next taught.
+
+Rationale: Sensors [D21](full-classes/hsbi-sensors-actuators-10d/instructor-notes/00-architecture-decisions.md#d21).
+
 ## Typography: use markers sparingly
 
 - `★` and `◇` are **tier markers on task headings**, nothing else. Use them on `★ Task N` / `◇ Task N` where the tier matters; do not put them on subtasks, log lines, evidence lines, emphasis, or status labels. `Log it`, `Done when`, `Proves`, and `Produces` are plain text.
