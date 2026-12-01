@@ -71,6 +71,8 @@ You have developed a deep, practical mastery of:
 
 ## 📚 Resources
 
+Verified 2026-12-01.
+
 - [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling) — the method behind the project stories.
 - [Wikipedia: Fault injection](https://en.wikipedia.org/wiki/Fault_injection) — the resilience test you will face live.
 - [Wikipedia: Technical presentation](https://en.wikipedia.org/wiki/Technical_presentation) — structure, evidence, and time discipline.

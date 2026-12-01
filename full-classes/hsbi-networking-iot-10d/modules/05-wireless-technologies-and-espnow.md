@@ -123,6 +123,8 @@ No ritual. Collect the odd bits in `## Study log` and say them out loud — a fr
 
 One verified primary source per round, checked 2026-11-30. If a link rots, say so in `## Study log` — that is a finding, not an excuse.
 
+**Watch — two questions in your log.** [Getting Started with ESP-NOW (Random Nerd Tutorials)](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) — written tutorial with a video; the sender/receiver pair is the same shape as Appendix A. *While watching:* (1) Which steps does ESP-NOW skip compared with joining Wi-Fi? (2) Why must both boards sit on the same channel?
+
 - [ESP-IDF — ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) — frames, peers, channel rules, v1.0/v2.0 sizes, callback rules (Rounds 2–3).
 - [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) — the maintained MQTT client, ESP32 example included (Round 3).
 - [The Things Network — Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) — ETSI sub-bands, 1 % at 868.0–868.6 MHz (Round 1).

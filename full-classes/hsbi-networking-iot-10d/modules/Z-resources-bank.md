@@ -102,7 +102,7 @@ uv run python iot_bridge.py
 ## 🎥 Pre-Class Videos by Module
 
 > [!NOTE]
-> **Videos are external and temporary.** YouTube links get renamed, region-locked, or taken down without notice, so an entry that worked when this table was written may already be gone. Each row carries the date it was last verified (see the *Checked* column). The **guiding question**, not the exact video, is the part that matters: if a link is dead, search for the topic yourself and post a working replacement in the class channel. The written pointers and LLM prompts inside the modules are the authoritative path — a video is only ever a second opinion.
+> **Videos are external and temporary.** YouTube links get renamed, region-locked, or taken down without notice, so an entry that worked when this table was written may already be gone. Each row carries the date it was last verified (see the *Checked* column). The **guiding question**, not the exact video, is the part that matters: if a link is dead, search for the topic yourself and post a working replacement in the class channel. The written pointers and LLM prompts inside the modules are the authoritative path — a video is only ever a second opinion. Rows checked on 2026-12-01 carry two questions on purpose: answer them in `## Study log`, or the video was entertainment.
 
 | Module | Topic | Video | Guiding Question | Checked |
 |---|---|---|---|---|
@@ -117,6 +117,13 @@ uv run python iot_bridge.py
 | 6 (optional) | OPC-UA for Beginners | [The ABCs of OPC UA (RealPars)](https://www.youtube.com/watch?v=_rQHcKwvRJw) | How is an OPC-UA node different from a Modbus register? | 2026-11-02 |
 | 6 (optional) | Modbus for Beginners | [What is Modbus and How does it Work? (RealPars)](https://www.youtube.com/watch?v=txi2p5_OjKU) | What happens when 100 Modbus devices share a single RS-485 line? | 2026-11-02 |
 | 7 | Raspberry Pi Gateway | [Raspberry Pi IoT Server: InfluxDB, MQTT, Grafana, Node-RED & Docker](https://www.youtube.com/watch?v=_DO2wHI6JWQ) | What job does the gateway perform that neither the sensor nor the cloud can do alone? | 2026-11-02 |
+| 3 | Overlay: how it works (Tailscale) | [How Tailscale Actually Works](https://www.youtube.com/watch?v=b2Im4vGpXn8) | Which part is the control plane, which is the data plane? · When hole punching fails, where does the packet go — and who can read it there? | 2026-12-01 |
+| 3 | Overlay: the basics (NetBird) | [What is an Overlay Network?](https://www.youtube.com/watch?v=PNMnqoiF0ck) | What does the overlay add that the physical network lacks? · Why does it need a coordination service at all? | 2026-12-01 |
+| 3 | Overlay: architecture (NetBird) | [NetBird Explained](https://www.youtube.com/watch?v=CFa7SY4Up9k) | Which of the four components would you run yourself if you self-hosted? · What is the difference between the signal service and the relay? | 2026-12-01 |
+| 3 | Overlay: comparison | [Tailscale and ZeroTier explained](https://www.youtube.com/watch?v=wKaMnfPYDos) | Which control plane would you trust, and why? · What changes when the relay belongs to someone else? | 2026-12-01 |
+| 4 | MQTT essentials (video series) | [HiveMQ — MQTT Essentials](https://www.hivemq.com/blog/mqtt-essentials-video-series) | Which QoS for a doorbell, and which for a billing event? · What does retain do for a late subscriber — and what does it not do? | 2026-12-01 |
+| 5 | ESP-NOW getting started | [Getting Started with ESP-NOW (Random Nerd Tutorials)](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) | Which steps does ESP-NOW skip compared with joining Wi-Fi? · Why must both boards sit on the same channel? | 2026-12-01 |
+| 7 | IoTempower in practice | [Teaching the IoTempower Way](https://video.iotempower.us) | Which parts does the framework generate, and which does the student still decide? · What would you have to write yourself in a raw PlatformIO project? | 2026-12-01 |
 
 <a id="rfcs--standards-every-student-should-glance-once"></a>
 ## 📖 RFCs & Standards Every Student Should Glance Once
@@ -531,6 +538,8 @@ The module stories share a small cast of named (fictional) organizations and peo
 - **Architecture and layering:** [RFC 1958](https://www.rfc-editor.org/rfc/rfc1958) · [RFC 3439 §3](https://www.rfc-editor.org/rfc/rfc3439#section-3) · [Wikipedia: OSI model](https://en.wikipedia.org/wiki/OSI_model)
 - **TCP/IP and routing:** [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) · [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131) · [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022) · [Practical Networking](https://www.practicalnetworking.net/)
 - **Overlay and services:** [Nebula](https://nebula.defined.net/docs/) · [Node-RED](https://nodered.org/docs/) · [OpenWrt firewall](https://openwrt.org/docs/guide-user/firewall/firewall_configuration). Yggdrasil is deferred to a later class; [OpenWrt batman-adv](https://openwrt.org/docs/guide-user/network/wifi/mesh/batman) is an optional showcase.
+- **Overlay, lecture style:** [Tailscale — How it works](https://tailscale.com/blog/how-tailscale-works) · [NetBird — Networks](https://docs.netbird.io/manage/networks) · [WireGuard paper](https://www.wireguard.com/papers/wireguard.pdf) · [MIT 6.857 — Security analysis of WireGuard](https://courses.csail.mit.edu/6.857/2018/project/He-Xu-Xu-WireGuard.pdf). Verified 2026-12-01; read the Tailscale text first.
+- **Visual explainers:** [How DNS Works](https://howdns.works/) (comic) · [Julia Evans' zines](https://wizardzines.com/) — short, visual, and honest about what is hard.
 - **Messaging:** [MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html) · [HiveMQ: MQTT essentials](https://www.hivemq.com/mqtt-essentials/) · [Node-RED](https://nodered.org/docs/) · [paho-mqtt](https://eclipse.dev/paho/files/paho.mqtt.python/html/index.html)
 - **Wireless:** [ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html) · [LoRa Alliance](https://lora-alliance.org/) · [Bluetooth LE](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy)
 - **Industrial:** [Modbus](https://modbus.org/) · [OPC-UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) · [TSN](https://en.wikipedia.org/wiki/Time-Sensitive_Networking)

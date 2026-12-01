@@ -62,6 +62,7 @@ The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the r
 ### ★ Round 2 — Watch and argue the seam
 
 - Watch one video: [RealPars — What is Modbus?](https://www.youtube.com/watch?v=txi2p5_OjKU) (register model, RTU) or [RealPars — What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) (the deterministic contrast).
+- While watching, hold two questions: (1) What travels on the wire that the video never draws? (2) Who decides the meaning of a bit — the device or the reader?
 - Answer in one line each: what does Modbus add on top of RS-485? Why does EtherCAT process frames differently? Where does the wrapper sit?
 - Then argue: the PLC team refuses code changes and the IT team wants JSON. What does each side actually own?
 

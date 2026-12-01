@@ -327,9 +327,12 @@ Why bother: network faults hide in the odd bits — a stale ARP entry, a route t
 
 ## 📚 If you want to go deeper
 
+Verified 2026-12-01. **Optional for this run** — added after the session; nothing here is required or assessed. Next run it becomes part of the normal path.
+
 - [RFC 1958](https://www.rfc-editor.org/rfc/rfc1958) — the architectural principles of the Internet.
 - [RFC 3439 §3](https://www.rfc-editor.org/rfc/rfc3439#section-3) — “Layering Considered Harmful.”
 - [Practical Networking: How Data Moves Through the Internet](https://www.practicalnetworking.net/index/networking-fundamentals-how-data-moves-through-the-internet/) — the packet journey from the pre-study.
+- [Julia Evans' networking zines](https://wizardzines.com/) — short, visual, and honest about what is hard; the DNS and TCP zines pair with Modules 2 and 4.
 - [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/) — how to read the capture you took.
 - [HiveMQ: MQTT essentials](https://www.hivemq.com/mqtt-essentials/) — the messaging layer you will use all course.
 - [Node-RED documentation](https://nodered.org/docs/) — the flow editor, for when the workshop's click-path is not enough.

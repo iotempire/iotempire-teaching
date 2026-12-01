@@ -66,6 +66,19 @@
 
 ## Format and pedagogy
 
+- [ ] **The resource list is a teaching artefact, not a bibliography.** Keep the *Watch / Read /
+      Compare* structure from Module 3: one or two videos, each with two questions to answer in the
+      log, lecture-style reading in order, and a date on the section. Students said the overlay
+      material was unfindable and that AI summaries did not help — a curated path with a question
+      per video is the answer. Videos rot faster than docs: re-check the YouTube links before each
+      run (all overlay, MQTT and ESP-NOW links returned 200 on 2026-12-01).
+
+- [ ] **Next run, the 2026-12-01 resource additions become the normal path.** Modules 1–4 carry them
+      as *optional for this run* because those sessions had already happened. Next run: the Watch
+      list (with its two questions) is expected preparation, the module text points at it from the
+      task that needs it, and the section stops being labelled optional. Keep the two-question rule —
+      a video without a question is entertainment.
+
 - [ ] **Name after the observation.** New or rewritten material lets students do it and see it before
       it gives them the word; explanation follows the step. Sensors Module 7 is the worked example —
       wire and run the servo sweep before “pulse width”, watch the chatter before “hysteresis”.

@@ -538,10 +538,13 @@ This is a **suggestion, not a checklist** — the learning goals are the contrac
 
 ## 📚 If you want to go deeper
 
+Verified 2026-12-01. **Optional for this run** — added after the session; nothing here is required or assessed. Next run it becomes part of the normal path.
+
 - [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) — private address space.
 - [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131) — DHCP.
 - [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022) — NAT.
 - [Wikipedia: CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) and [Practical Networking](https://www.practicalnetworking.net/) — the subnetting refresher.
+- [How DNS Works](https://howdns.works/) — a comic that walks one lookup from stub to authoritative server; the fastest way to make the DNS round concrete.
 - [OpenWrt documentation](https://openwrt.org/docs/start), [UCI](https://openwrt.org/docs/guide-user/base-system/uci), and the [firewall configuration](https://openwrt.org/docs/guide-user/firewall/firewall_configuration) — the router you are actually configuring.
 - [OpenWrt Cudy TR1200 device page](https://openwrt.org/toh/cudy/tr1200) — hardware, flash layout, and recovery.
 - [OpenWrt WWAN / USB tethering](https://openwrt.org/docs/guide-user/network/wan/wwan/start) — the phone-tether path.

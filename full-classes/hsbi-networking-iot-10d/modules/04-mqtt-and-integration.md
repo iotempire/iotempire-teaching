@@ -253,6 +253,14 @@ A suggestion, not a checklist — the learning goals are the contract, and an ar
 
 ## 📚 Resources
 
+Verified 2026-12-01. **Optional for this run:** the video and the dates were added after the session. The one correction that is not optional: PubSubClient is unmaintained, use `arduino-mqtt`.
+
+**Watch — two questions to answer in your log.**
+
+- [HiveMQ — MQTT Essentials video series](https://www.hivemq.com/blog/mqtt-essentials-video-series) (short episodes, one concept each). *While watching:* (1) Which QoS would you use for a doorbell, and which for a billing event? (2) What does retain do for a late subscriber — and what does it *not* do?
+
+**Read.**
+
 - [MQTT 5.0 specification](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html) and [mqtt.org](https://mqtt.org/) — the protocol reference.
 - [HiveMQ: MQTT essentials](https://www.hivemq.com/mqtt-essentials/) — the readable guide to topics, QoS, retain, and LWT.
 - [Node-RED documentation](https://nodered.org/docs/) — flows, context, and dashboards.
@@ -263,7 +271,7 @@ A suggestion, not a checklist — the learning goals are the contract, and an ar
 - [`node-red-contrib-coap`](https://flows.nodered.org/node/node-red-contrib-coap) — the `coap request`, `coap in` and `coap response` nodes.
 - [MicroPython `umqtt`](https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple) — the small MQTT client for the router path.
 - [M5Stack documentation](https://docs.m5stack.com/) — the boards and sticks the instructor brings; their Arduino examples are the shortest path to a first publish.
-- [PubSubClient](https://pubsubclient.knolleary.net/) — the usual small MQTT client for Arduino/PlatformIO boards.
+- [arduino-mqtt](https://github.com/256dpi/arduino-mqtt) — the maintained MQTT client for Arduino/PlatformIO. PubSubClient, the older default in tutorials, is unmaintained since 2026 and caps a packet at 256 bytes.
 - [IoTempower](https://iotempower.us) — declarative node setup and OTA deploy; Module 7 takes it apart.
 - [Chatto](https://github.com/chattocorp/chatto) — the self-hosted chat the class uses; compare a room with a topic. Its [self-hosting docs](https://docs.chatto.run/) cover the HTTP API and incoming webhooks that Task 4 talks to.
 - The [resource bank](./Z-resources-bank.md) — the [protocol/port table](./Z-resources-bank.md#protocol-port-table), the [`uv` environment](./Z-resources-bank.md#python-environment-with-uv-optional), and the [MQTT command cheat sheet](./Z-resources-bank.md#mqtt-command-cheat-sheet).

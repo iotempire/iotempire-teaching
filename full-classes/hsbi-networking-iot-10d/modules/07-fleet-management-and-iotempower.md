@@ -109,6 +109,8 @@ One paragraph plus artefacts: the inventory with desired/observed · the service
 
 One verified primary source per task, checked 2026-11-30.
 
+**Watch — two questions in your log.** [Teaching the IoTempower Way](https://video.iotempower.us) (talk). *While watching:* (1) Which parts does the framework generate, and which does the student still decide? (2) What would you have to write yourself in a raw PlatformIO project?
+
 - [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) — what a service unit declares (Task 1).
 - [IoTempower — quickstart](https://github.com/iotempire/iotempower/blob/master/doc/quickstart.rst) — template to first flash (Task 2).
 - [IoTempower — deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst) — generation, serial and OTA (Task 3).

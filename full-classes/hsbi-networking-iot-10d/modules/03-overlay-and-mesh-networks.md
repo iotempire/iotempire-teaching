@@ -207,14 +207,34 @@ Treat every answer as a claim to test against your own mesh.
 
 ## 📚 Resources
 
-- [Nebula documentation](https://nebula.defined.net/docs/) — lighthouses, certificates, firewall rules, relay.
+Verified 2026-12-01. **Optional for this run** — the list was rebuilt after the session; the tasks and their per-round sources are the required path. Two habits: watch with the questions in hand, and if a link rots, say so in `## Study log`. If an AI summary left you with nothing, that is the signal: watch one video, answer its two questions, and write down what you still cannot explain.
+
+**Watch one, then answer its questions in your log.** Pick by how you think — not all three.
+
+- [How Tailscale Actually Works](https://www.youtube.com/watch?v=b2Im4vGpXn8) (video, ~15 min) — the four ideas in order: an encrypted tunnel, a key map, the reply rule, a relay. *While watching:* (1) Which part is the control plane, which is the data plane? (2) When hole punching fails, where does the packet go — and who could read it there?
+- [What is an Overlay Network? — the basics](https://www.youtube.com/watch?v=PNMnqoiF0ck) (video, ~5 min) — underlay versus overlay with a road-network analogy. *While watching:* (1) What does the overlay add that the physical network does not have? (2) Why does an overlay need a coordination service at all?
+- [NetBird Explained — architecture](https://www.youtube.com/watch?v=CFa7SY4Up9k) (video, ~10 min) — management, signal, relay, client. *While watching:* (1) Which of the four would you have to run yourself if you self-hosted? (2) What is the difference between the signal service and the relay?
+
+**Read — lecture style, in this order.**
+
+- [Tailscale: How it works](https://tailscale.com/blog/how-tailscale-works) — the canonical long read: hub-and-spoke, key distribution, NAT traversal, DERP relays. If you read only one text, this is it.
+- [NetBird docs — Networks](https://docs.netbird.io/manage/networks) — the mental model of peers, routing peers and policies; the closest published description of what this class builds.
+- [WireGuard: the paper](https://www.wireguard.com/papers/wireguard.pdf) — sections 1–2 only; why the tunnel is ~4,000 lines and what that buys.
+- [MIT 6.857 — Security analysis of WireGuard](https://courses.csail.mit.edu/6.857/2018/project/He-Xu-Xu-WireGuard.pdf) — a university course write-up; skim the threat model.
+- [Nebula documentation](https://nebula.defined.net/docs/) — the overlay we run: lighthouses, certificates, firewall, relay.
+
+**Compare and go deeper.**
+
+- [Tailscale and ZeroTier explained](https://www.youtube.com/watch?v=wKaMnfPYDos) (video) — *while watching:* (1) Which control plane would you trust, and why? (2) What changes when the relay belongs to someone else?
+- [Packet Pushers: WireGuard and overlay VPNs](https://packetpushers.net/podcasts/packet-protector/pp054-understanding-wireguard-and-overlay-vpns-with-tom-lawrence) (podcast, ~45 min) — engineers arguing about when an overlay is the wrong tool.
+- [Headscale](https://github.com/juanfont/headscale) — a self-hosted control server for Tailscale clients; the closest thing to running your own lighthouse.
+- [Tailscale](https://tailscale.com/), [NetBird](https://netbird.io/) — the managed overlays; same problem, someone else's control plane.
 - [nebula-manager](https://github.com/iotempire/nebula-manager) — the class CA and bundle tool: [bundles](https://github.com/iotempire/nebula-manager/blob/main/docs/bundles.md), [certificates](https://github.com/iotempire/nebula-manager/blob/main/docs/certificates.md), [firewall](https://github.com/iotempire/nebula-manager/blob/main/docs/firewall.md).
-- [Tailscale](https://tailscale.com/), [NetBird](https://netbird.io/), [Headscale](https://github.com/juanfont/headscale) — the managed overlays that solve the same problem: a coordination server, NAT traversal, a relay fallback. Headscale is the open-source control server for Tailscale clients, and the closest thing to running your own lighthouse.
-- [OpenWrt firewall](https://openwrt.org/docs/guide-user/firewall/firewall_configuration) — zones, forwarding, masquerading.
-- [Node-RED](https://nodered.org/docs/), [NAT traversal](https://en.wikipedia.org/wiki/NAT_traversal), [UDP hole punching](https://en.wikipedia.org/wiki/UDP_hole_punching).
+- [OpenWrt firewall](https://openwrt.org/docs/guide-user/firewall/firewall_configuration) — zones, forwarding, masquerading; the other half of every overlay rule.
+- [NAT traversal](https://en.wikipedia.org/wiki/NAT_traversal), [UDP hole punching](https://en.wikipedia.org/wiki/UDP_hole_punching), [Node-RED documentation](https://nodered.org/docs/).
 - [MicroPython](https://micropython.org/) and [`umqtt.simple`](https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple) — the stretcher's MQTT client on the router.
+- [B.A.T.M.A.N. advanced](https://docs.kernel.org/networking/batman-adv.html) and its [OpenWrt guide](https://openwrt.org/docs/guide-user/network/wifi/mesh/batman) — a **Layer-2** mesh where every node forwards for the others, with no lighthouse and no per-peer tunnel. That is truer to the word *mesh* than the overlay here — which is exactly why the two get confused.
 - The [resource bank's Nebula bundle sheet](./Z-resources-bank.md#nebula-bundles--the-class-ca) and [networking snippets](./Z-resources-bank.md#networking-snippets-copypaste).
-- [B.A.T.M.A.N. advanced](https://docs.kernel.org/networking/batman-adv.html) and its [OpenWrt guide](https://openwrt.org/docs/guide-user/network/wifi/mesh/batman) — a different, proven kind of mesh: a **Layer-2** network where every node forwards for the others and the routes emerge from the links, with no lighthouse and no per-peer tunnel. That is truer to the word *mesh* than the overlay here — which is exactly why the two get confused.
 - **If mesh clients cannot reach the router's broker,** check that Mosquitto listens on `nebula1` (or `0.0.0.0`) with `netstat -ltn` on the router — the broker's bind address is the usual culprit.
 
 ---
