@@ -42,8 +42,8 @@ Two Wi-Fi networks, one router:
 ## Phase 1 – See the wand
 
 1. Join `iotempire-b1300-5g` on your laptop.
-2. Open the dashboard: `http://localhost:1880/nodered/dashboard`. The editor is
-   at `http://localhost:1880/nodered` (`admin` / `iotempire`).
+2. Open the dashboard: `http://localhost:40080/nodered/dashboard`. The editor
+   is at `http://localhost:40080/nodered` (`admin` / `iotempire`).
 3. Pick up a wand. Its screen shows its number (`wand-01` … `wand-05`).
 4. On the **Main** dashboard page, watch the raw motion charts. Tilt, turn and
    push the wand. Every wand has its own chart; they all publish to

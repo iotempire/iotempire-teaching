@@ -62,10 +62,12 @@ cd ~/iot-systems/magic-wand-workshop
 the previous file as `flows.json.bak`. Use `--force-import` to replace an
 existing flow file.
 
-Node-RED lives under `/nodered` on both the editor and the HTTP nodes:
+Node-RED lives under `/nodered` on both the editor and the HTTP nodes. The URL
+is the Caddy front end that IoTempower's `web_starter` starts (Node-RED itself
+listens on `1880` internally; `40080` proxies `/nodered/*` to it):
 
-- editor: `http://localhost:1880/nodered` (`admin` / `iotempire`)
-- dashboard: `http://localhost:1880/nodered/dashboard`
+- editor: `http://localhost:40080/nodered` (`admin` / `iotempire`)
+- dashboard: `http://localhost:40080/nodered/dashboard`
 
 ### 2.3 Whisper
 
@@ -351,7 +353,9 @@ effect cooldown is one trigger per 5 s. If you change Whisper's step/length,
 - **Node-RED broker field is static.** It is patched to `192.168.114.1` when
   the flows are imported; the sticks use `_gateway`. If the router LAN address
   changes, re-import the flows with the new `--broker`.
-- **The dashboard is under `/nodered`.** `http://localhost:1880/nodered/dashboard`.
+- **Node-RED is served through Caddy on port 40080** (`/nodered`), which
+  proxies to Node-RED's internal `1880`. Use
+  `http://localhost:40080/nodered/dashboard`.
 - **`effects/videos` is a symlink** on the instructor machines. If the target
   is missing, point `WAND_VIDEO_DIR` at a real folder.
 
