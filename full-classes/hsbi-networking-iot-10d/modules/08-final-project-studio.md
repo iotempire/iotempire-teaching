@@ -2,7 +2,7 @@
 
 [← Back to Module 7](./07-fleet-management-and-iotempower.md) | [Quick module index](./00-index.md) | [Next: Module 9 →](./09-project-presentation-and-portfolio.md)
 
-**Course placement:** the project block — kickoff in the last two school hours of Module 6 (Dec 11), build in the two BS slots of Dec 14 after the Module 7 clinic and Checkpoint 2, then Dec 15, Dec 18, and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
+**Course placement:** the project block - kickoff in the last two school hours of Module 6 (Dec 11), build in the two BS slots of Dec 14 after the Module 7 clinic and Checkpoint 2, then Dec 15, Dec 18, and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
 
 ## 🎯 Learning Goals
 
@@ -16,19 +16,19 @@ By the end of this module, you can:
 5. Refine your system documentation and the presentation script for the final presentation.
 
 
-**⬇︎ ===== DRAFT BOUNDARY — content below is a provisional draft ===== ⬇︎**
+**⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
 
-## 📖 Story — The Operations Centre at 3 A.M.
+## 📖 Story - The Operations Centre at 3 A.M.
 
 **Stadtwerke Gütersloh** is about to run its first winter with the new monitoring system. **Petra Sommer** is on call. At 3 a.m. an intermediate router loses power, a sensor node reboots, and the MQTT broker restarts after an update. The control room must still show the last known state, flag what is stale, and recover without a technician driving across the city.
 
-Your **Project Team** — two Task Pods merged into 4–6 people — is the engineering team behind that night. You pick a stakeholder story (Stadtwerke, Lumenwerk's remote exhibition, Klimapark's greenhouse, Frachtflow's warehouse, or one of your own), turn it into a multi-node architecture, and then do the thing that separates a demo from a system: break it on purpose and prove it recovers.
+Your **Project Team** - two Task Pods merged into 4–6 people - is the engineering team behind that night. You pick a stakeholder story (Stadtwerke, Lumenwerk's remote exhibition, Klimapark's greenhouse, Frachtflow's warehouse, or one of your own), turn it into a multi-node architecture, and then do the thing that separates a demo from a system: break it on purpose and prove it recovers.
 
 ## 🧭 How the project runs
 
 Kickoff (in Module 6) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighbouring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
 
-**Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** — Node-RED, the Python services, and IoTempower with PlatformIO preinstalled. It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
+**Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** - Node-RED, the Python services, and IoTempower with PlatformIO preinstalled. It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
 
 ## 📖 What could break?
 
@@ -57,7 +57,7 @@ Before you build, answer these four for your own architecture. If a question has
 
 You do not have to use every layer. A strong project uses each layer it includes *deliberately* and can explain that choice. If you saw the optional B.A.T.M.A.N. showcase, this is where a mesh would have to earn its place by carrying real traffic across a link you can physically break; it is not required.
 
-## 🤖 Ask an LLM — then verify
+## 🤖 Ask an LLM - then verify
 
 Treat every generated requirement as a hypothesis and test it against the kit, the syllabus must-haves, and a live run.
 
@@ -65,18 +65,18 @@ Treat every generated requirement as a hypothesis and test it against the kit, t
 - "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
 - "List five fault-injection tests for this architecture and the graceful behaviour we should expect from each."
 
-## Studio Labs — **Challenging**
+## Studio Labs - **Challenging**
 
 *Project Teams of 4–6 students (two merged Task Pods) assemble their full hardware and networking setup. Work through the tasks as milestones, not as a rigid clock.*
 
-### ★ Task 1: Project Kickoff — Story, Project Team & Requirements
+### ★ Task 1: Project Kickoff - Story, Project Team & Requirements
 
-1. Craft a story. Pick one scenario around a real stakeholder (a person with a name and a problem). If you have no idea yet, generate one with AI and refine it by hand — the story must be *yours*.
+1. Craft a story. Pick one scenario around a real stakeholder (a person with a name and a problem). If you have no idea yet, generate one with AI and refine it by hand - the story must be *yours*.
    - It must be playable and pitchable: something you can demo live in a few minutes.
 2. Pitch to a neighboring Project Team: present the story, take notes on their questions.
 3. Discuss feasibility: what can you build with the kit, what must be mocked, and what integration is needed?
 4. Merge two Task Pods into a **Project Team of 4–6** and document individual roles and contributions in each personal portfolio.
-5. Write down what the live demo will show — which nodes, which network layers, which messages, which integration, one resilience test. Each line you just wrote is a **requirement**; now check them against the [final-project must-haves](../syllabus.md): which one is still missing, and which is untestable?
+5. Write down what the live demo will show - which nodes, which network layers, which messages, which integration, one resilience test. Each line you just wrote is a **requirement**; now check them against the [final-project must-haves](../syllabus.md): which one is still missing, and which is untestable?
 
 ### ★ Task 2: Complete System Integration
 
@@ -97,7 +97,7 @@ Before presenting, intentionally break your system and document the recovery:
 
 Document these failure scenarios and your mitigation strategies in your portfolio.
 
-**Source (verified 2026-11-30):** [Principles of Chaos Engineering](https://principlesofchaos.org/) — define a steady state, state a hypothesis, inject a real-world variable, compare.
+**Source (verified 2026-11-30):** [Principles of Chaos Engineering](https://principlesofchaos.org/) - define a steady state, state a hypothesis, inject a real-world variable, compare.
 
 ### ★ Task 4: Peer Review & Dry Run Rehearsal
 
@@ -128,12 +128,12 @@ Pair with another Project Team for a reciprocal dry run:
 
 One verified primary source per task, checked 2026-11-30.
 
-- [Principles of Chaos Engineering](https://principlesofchaos.org/) — deliberate failure as a method (Task 3).
-- [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling) — the method behind the stories.
-- [Wikipedia: Requirement](https://en.wikipedia.org/wiki/Requirement) and [Acceptance testing](https://en.wikipedia.org/wiki/Acceptance_testing) — turning a story into testable criteria.
-- [Fault injection](https://en.wikipedia.org/wiki/Fault_injection) and [Chaos engineering](https://en.wikipedia.org/wiki/Chaos_engineering) — background on resilience testing.
-- The [story canon](./Z-resources-bank.md#story-canon-the-recurring-cast) — keep your new story consistent with the course universe.
+- [Principles of Chaos Engineering](https://principlesofchaos.org/) - deliberate failure as a method (Task 3).
+- [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling) - the method behind the stories.
+- [Wikipedia: Requirement](https://en.wikipedia.org/wiki/Requirement) and [Acceptance testing](https://en.wikipedia.org/wiki/Acceptance_testing) - turning a story into testable criteria.
+- [Fault injection](https://en.wikipedia.org/wiki/Fault_injection) and [Chaos engineering](https://en.wikipedia.org/wiki/Chaos_engineering) - background on resilience testing.
+- The [story canon](./Z-resources-bank.md#story-canon-the-recurring-cast) - keep your new story consistent with the course universe.
 
 ---
 
-[← Previous: Module 7](./07-fleet-management-and-iotempower.md) | [Back to front page](../README.md) | [Quick module index](./00-index.md) | [Next: Module 9 — Project Presentation & Portfolio Submission →](./09-project-presentation-and-portfolio.md)
+[← Previous: Module 7](./07-fleet-management-and-iotempower.md) | [Back to front page](../README.md) | [Quick module index](./00-index.md) | [Next: Module 9 - Project Presentation & Portfolio Submission →](./09-project-presentation-and-portfolio.md)

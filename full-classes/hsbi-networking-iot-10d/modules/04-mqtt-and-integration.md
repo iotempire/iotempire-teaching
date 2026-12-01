@@ -255,9 +255,9 @@ A suggestion, not a checklist — the learning goals are the contract, and an ar
 
 Verified 2026-12-01. **Optional for this run:** the video and the dates were added after the session. The one correction that is not optional: PubSubClient is unmaintained, use `arduino-mqtt`.
 
-**Watch — two questions to answer in your log.**
+**Watch - two questions to answer in your log.**
 
-- [HiveMQ — MQTT Essentials video series](https://www.hivemq.com/blog/mqtt-essentials-video-series) (short episodes, one concept each). *While watching:* (1) Which QoS would you use for a doorbell, and which for a billing event? (2) What does retain do for a late subscriber — and what does it *not* do?
+- [HiveMQ - MQTT Essentials video series](https://www.hivemq.com/blog/mqtt-essentials-video-series) (short episodes, one concept each). *While watching:* (1) Which QoS would you use for a doorbell, and which for a billing event? (2) What does retain do for a late subscriber — and what does it *not* do?
 
 **Read.**
 

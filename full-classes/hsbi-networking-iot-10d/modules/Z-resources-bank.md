@@ -5,12 +5,12 @@
 <a id="where-to-run-the-labs-your-editors-terminal"></a>
 ## 💻 Where to run the labs: your editor's terminal
 
-Run the module commands in your **editor's integrated terminal** (VS Code or Zed) — you are already inside your portfolio repo, and the router/SSH/capture commands work best from there.
+Run the module commands in your **editor's integrated terminal** (VS Code or Zed) - you are already inside your portfolio repo, and the router/SSH/capture commands work best from there.
 
 - **macOS / Linux:** the built-in terminal is already a Unix shell (bash/zsh). Nothing to set up.
-- **Windows:** it defaults to **PowerShell**, which cannot run the heredocs, pipes, and `<` redirects used in some labs. Point it at **Git Bash** once — **no extra install**, because Git Bash ships with Git for Windows:
+- **Windows:** it defaults to **PowerShell**, which cannot run the heredocs, pipes, and `<` redirects used in some labs. Point it at **Git Bash** once - **no extra install**, because Git Bash ships with Git for Windows:
   - **VS Code:** in the terminal, click the **⌄** beside **+** → *Select Default Profile* → **Git Bash** (auto-detected). New terminals then use bash.
-  - **Zed (Windows):** the terminal follows your default system shell — set **Git Bash** (e.g. via Windows Terminal) as the default, or open the standalone **Git Bash** app.
+  - **Zed (Windows):** the terminal follows your default system shell - set **Git Bash** (e.g. via Windows Terminal) as the default, or open the standalone **Git Bash** app.
   - **Also fine:** run the labs in **WSL** (`wsl`) for a full Linux shell and a real `ssh`/`tcpdump` experience.
 - **PowerShell translation** (only if you must stay there): `mkdir -p Module02` → `New-Item -ItemType Directory -Force Module02`; `cmd < file` → `Get-Content file | cmd`; `time cmd` → `Measure-Command { cmd }`.
 
@@ -19,15 +19,15 @@ Run the module commands in your **editor's integrated terminal** (VS Code or Zed
 <a id="git--github-primer-template-editor-markdown-conflicts"></a>
 ## 🐙 Git & GitHub primer (template, editor, Markdown, conflicts)
 
-In class we work with **GitHub on the web** and the **Git UI inside your editor** (VS Code or Zed) — commit, fetch, pull, and push from the buttons, not the terminal. **`gh` is optional**: it can create your repository, invite the instructor, and clone it, but the browser does all three as well. Command-line `git`/`gh` and SSH keys are *optional*.
+In class we work with **GitHub on the web** and the **Git UI inside your editor** (VS Code or Zed) - commit, fetch, pull, and push from the buttons, not the terminal. **`gh` is optional**: it can create your repository, invite the instructor, and clone it, but the browser does all three as well. Command-line `git`/`gh` and SSH keys are *optional*.
 
 ### Create the portfolio from the template (not a fork)
 
 [![Create Portfolio](https://img.shields.io/badge/1--Click-Create%20Portfolio-brightgreen?style=for-the-badge&logo=github)](https://github.com/new?template_name=iot-portfolio-template&template_owner=iotempire)
 
-The button opens GitHub's *new repository* form with `iotempire/iot-portfolio-template` already selected — no hunting for the green **Use this template** button, and no way to fork by accident. If it ever lands you on an empty form without the template pre-selected, use [`github.com/iotempire/iot-portfolio-template/generate`](https://github.com/iotempire/iot-portfolio-template/generate) instead: same form, guaranteed to be the template.
+The button opens GitHub's *new repository* form with `iotempire/iot-portfolio-template` already selected - no hunting for the green **Use this template** button, and no way to fork by accident. If it ever lands you on an empty form without the template pre-selected, use [`github.com/iotempire/iot-portfolio-template/generate`](https://github.com/iotempire/iot-portfolio-template/generate) instead: same form, guaranteed to be the template.
 
-1. **Name it exactly** `net-iot-hsbi-2026-portfolio` and make it **public** — or at least readable by the instructor. Same name for everybody; your GitHub account tells them apart.
+1. **Name it exactly** `net-iot-hsbi-2026-portfolio` and make it **public** - or at least readable by the instructor. Same name for everybody; your GitHub account tells them apart.
 2. **Invite the instructor.** Open `https://github.com/<YOUR-USERNAME>/net-iot-hsbi-2026-portfolio/settings/access` → **Add people** → search for **`ulno`** → role **Write** (Admin is fine too).
 3. **Confirm it worked:** the repository shows `ulno` under *Settings → Access*.
 
@@ -43,7 +43,7 @@ The button opens GitHub's *new repository* form with `iotempire/iot-portfolio-te
 
 **Reflections:** copy `Reflections/TEMPLATE.md` to `Reflections/refNN.md`; `ref02.md` is the worked example.
 
-> A **template** gives you a fresh repo with one clean commit and no upstream link; a **fork** keeps a link to the original and the full history — not what a personal portfolio wants.
+> A **template** gives you a fresh repo with one clean commit and no upstream link; a **fork** keeps a link to the original and the full history - not what a personal portfolio wants.
 
 ### Clone it once (if you work locally)
 
@@ -51,7 +51,7 @@ The button opens GitHub's *new repository* form with `iotempire/iot-portfolio-te
 gh repo clone <you>/net-iot-hsbi-2026-portfolio    # the ONLY gh command you need
 ```
 
-Then **open the folder in VS Code or Zed** and do everything else in the editor's Git UI. Working only in the browser is fine too — GitHub's web editor commits for you.
+Then **open the folder in VS Code or Zed** and do everything else in the editor's Git UI. Working only in the browser is fine too - GitHub's web editor commits for you.
 
 ### Install the tools (once)
 
@@ -63,18 +63,18 @@ Then **open the folder in VS Code or Zed** and do everything else in the editor'
 
 Set your identity once: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
 
-### Day-to-day commits — in your IDE (recommended)
+### Day-to-day commits - in your IDE (recommended)
 
-- **VS Code** — the **Source Control** view: stage, write a message, **Commit**, then **Sync/Push**; **Pull** when you sit down. ([docs](https://code.visualstudio.com/docs/sourcecontrol/overview))
-- **Zed** — the **Git panel**: stage, commit, push/pull. ([docs](https://zed.dev/docs/git))
-- **GitHub on the web** — edit any file and commit right in the browser; ideal for a quick fix or pasting a capture note.
+- **VS Code** - the **Source Control** view: stage, write a message, **Commit**, then **Sync/Push**; **Pull** when you sit down. ([docs](https://code.visualstudio.com/docs/sourcecontrol/overview))
+- **Zed** - the **Git panel**: stage, commit, push/pull. ([docs](https://zed.dev/docs/git))
+- **GitHub on the web** - edit any file and commit right in the browser; ideal for a quick fix or pasting a capture note.
 
 **What “Git proficiency” means here.** You prove it by **edits and check-ins**, not by memorizing commands: several commits with messages that say what changed; Markdown with headings, lists, tables, code fences, and **interlinks** (including pod mates' evidence); and working in your pod with changing roles.
 
 **Learning the pieces:** [Hello World / your first commit](https://docs.github.com/en/get-started/start-your-journey/hello-world) · [create from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) · [Markdown basics](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) · [resolve a merge conflict (GitHub editor)](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github) · [GitHub Skills](https://skills.github.com/)
 
 > [!TIP]
-> Keep your portfolio **public** (or at least readable by the instructor) and build it up with **many small commits**, each message saying what changed — a clean `git log` is itself part of the evidence.
+> Keep your portfolio **public** (or at least readable by the instructor) and build it up with **many small commits**, each message saying what changed - a clean `git log` is itself part of the evidence.
 
 <a id="python-environment-with-uv-optional"></a>
 ## 🐍 Python environment with `uv`
@@ -96,18 +96,18 @@ uv sync                               # rebuild from uv.lock after a fresh clone
 uv run python iot_bridge.py
 ```
 
-> Commit `pyproject.toml` and `uv.lock`; never commit `.venv/`. If you only use Node-RED and the shell, you can skip this section — but do not mix a global `pip install` into the lab instructions.
+> Commit `pyproject.toml` and `uv.lock`; never commit `.venv/`. If you only use Node-RED and the shell, you can skip this section - but do not mix a global `pip install` into the lab instructions.
 
 <a id="pre-class-videos-by-module"></a>
 ## 🎥 Pre-Class Videos by Module
 
 > [!NOTE]
-> **Videos are external and temporary.** YouTube links get renamed, region-locked, or taken down without notice, so an entry that worked when this table was written may already be gone. Each row carries the date it was last verified (see the *Checked* column). The **guiding question**, not the exact video, is the part that matters: if a link is dead, search for the topic yourself and post a working replacement in the class channel. The written pointers and LLM prompts inside the modules are the authoritative path — a video is only ever a second opinion. Rows checked on 2026-12-01 carry two questions on purpose: answer them in `## Study log`, or the video was entertainment.
+> **Videos are external and temporary.** YouTube links get renamed, region-locked, or taken down without notice, so an entry that worked when this table was written may already be gone. Each row carries the date it was last verified (see the *Checked* column). The **guiding question**, not the exact video, is the part that matters: if a link is dead, search for the topic yourself and post a working replacement in the class channel. The written pointers and LLM prompts inside the modules are the authoritative path - a video is only ever a second opinion. Rows checked on 2026-12-01 carry two questions on purpose: answer them in `## Study log`, or the video was entertainment.
 
 | Module | Topic | Video | Guiding Question | Checked |
 |---|---|---|---|---|
-| 1 | OSI Model Critique | [OSI Model: A Practical Perspective (Practical Networking)](https://www.youtube.com/watch?v=LkolbURrtTs) | How does layering help — or hinder — debugging an MQTT broker crash? | 2026-11-02 |
-| 1 | OSI vs TCP/IP | [OSI and TCP/IP Models — Best Explanation](https://www.youtube.com/watch?v=3b_TAYtzuho) | What benefit does TCP/IP’s flexible layering bring to real-time IoT? | 2026-11-02 |
+| 1 | OSI Model Critique | [OSI Model: A Practical Perspective (Practical Networking)](https://www.youtube.com/watch?v=LkolbURrtTs) | How does layering help - or hinder - debugging an MQTT broker crash? | 2026-11-02 |
+| 1 | OSI vs TCP/IP | [OSI and TCP/IP Models - Best Explanation](https://www.youtube.com/watch?v=3b_TAYtzuho) | What benefit does TCP/IP’s flexible layering bring to real-time IoT? | 2026-11-02 |
 | 4 | MQTT in IoT | [What is MQTT and How It Works (Rui Santos)](https://www.youtube.com/watch?v=EIxdz-2rhLs) | How does MQTT’s pub/sub reduce integration friction compared to REST? | 2026-11-02 |
 | 4 | Replacing a mock with real hardware | [Getting Started with ESP32 & MQTT](https://www.youtube.com/watch?v=OAoM5IV393o) | What’s the benefit of swapping a Python mock for an ESP32 with *no other changes*? | 2026-11-02 |
 | 5 | LoRaWAN Architecture | [LoRaWAN Explained: Basics, Devices, Architecture](https://www.youtube.com/watch?v=EAby2vOeLpc) | What’s the trade-off between WiFi’s throughput and LoRaWAN’s range? | 2026-11-02 |
@@ -117,11 +117,11 @@ uv run python iot_bridge.py
 | 6 (optional) | OPC-UA for Beginners | [The ABCs of OPC UA (RealPars)](https://www.youtube.com/watch?v=_rQHcKwvRJw) | How is an OPC-UA node different from a Modbus register? | 2026-11-02 |
 | 6 (optional) | Modbus for Beginners | [What is Modbus and How does it Work? (RealPars)](https://www.youtube.com/watch?v=txi2p5_OjKU) | What happens when 100 Modbus devices share a single RS-485 line? | 2026-11-02 |
 | 7 | Raspberry Pi Gateway | [Raspberry Pi IoT Server: InfluxDB, MQTT, Grafana, Node-RED & Docker](https://www.youtube.com/watch?v=_DO2wHI6JWQ) | What job does the gateway perform that neither the sensor nor the cloud can do alone? | 2026-11-02 |
-| 3 | Overlay: how it works (Tailscale) | [How Tailscale Actually Works](https://www.youtube.com/watch?v=b2Im4vGpXn8) | Which part is the control plane, which is the data plane? · When hole punching fails, where does the packet go — and who can read it there? | 2026-12-01 |
+| 3 | Overlay: how it works (Tailscale) | [How Tailscale Actually Works](https://www.youtube.com/watch?v=b2Im4vGpXn8) | Which part is the control plane, which is the data plane? · When hole punching fails, where does the packet go - and who can read it there? | 2026-12-01 |
 | 3 | Overlay: the basics (NetBird) | [What is an Overlay Network?](https://www.youtube.com/watch?v=PNMnqoiF0ck) | What does the overlay add that the physical network lacks? · Why does it need a coordination service at all? | 2026-12-01 |
 | 3 | Overlay: architecture (NetBird) | [NetBird Explained](https://www.youtube.com/watch?v=CFa7SY4Up9k) | Which of the four components would you run yourself if you self-hosted? · What is the difference between the signal service and the relay? | 2026-12-01 |
 | 3 | Overlay: comparison | [Tailscale and ZeroTier explained](https://www.youtube.com/watch?v=wKaMnfPYDos) | Which control plane would you trust, and why? · What changes when the relay belongs to someone else? | 2026-12-01 |
-| 4 | MQTT essentials (video series) | [HiveMQ — MQTT Essentials](https://www.hivemq.com/blog/mqtt-essentials-video-series) | Which QoS for a doorbell, and which for a billing event? · What does retain do for a late subscriber — and what does it not do? | 2026-12-01 |
+| 4 | MQTT essentials (video series) | [HiveMQ - MQTT Essentials](https://www.hivemq.com/blog/mqtt-essentials-video-series) | Which QoS for a doorbell, and which for a billing event? · What does retain do for a late subscriber - and what does it not do? | 2026-12-01 |
 | 5 | ESP-NOW getting started | [Getting Started with ESP-NOW (Random Nerd Tutorials)](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) | Which steps does ESP-NOW skip compared with joining Wi-Fi? · Why must both boards sit on the same channel? | 2026-12-01 |
 | 7 | IoTempower in practice | [Teaching the IoTempower Way](https://video.iotempower.us) | Which parts does the framework generate, and which does the student still decide? · What would you have to write yourself in a raw PlatformIO project? | 2026-12-01 |
 
@@ -210,7 +210,7 @@ PermitOpen 192.168.14.1:1883
 
 Restart the SSH service after editing `/etc/ssh/sshd_config` and keep a second session open until the new one works.
 
-> **Telnet is the warning, not the tool.** Telnet sends everything — including passwords — in plaintext. Use SSH. A local forward binds to `localhost` by default; `-g` or `GatewayPorts` opens it to other machines, which is usually the opposite of what you want.
+> **Telnet is the warning, not the tool.** Telnet sends everything - including passwords - in plaintext. Use SSH. A local forward binds to `localhost` by default; `-g` or `GatewayPorts` opens it to other machines, which is usually the opposite of what you want.
 
 <a id="packet-capture-without-a-second-wifi-card"></a>
 ### 📌 Packet capture without a second Wi-Fi card
@@ -221,9 +221,9 @@ Restart the SSH service after editing `/etc/ssh/sshd_config` and keep a second s
 |---|---|---|
 | **The OpenWrt router** (default) | `ssh root@<router>`, `tcpdump -i br-lan -w /tmp/x.pcap '<filter>'`, then `scp` the file | Everything that crosses the router: ARP, DHCP, DNS, NAT, MQTT |
 | **An ESP32 as a transparent tap** | [`martin-ger/esp32_eth_wifi_bridge`](https://github.com/martin-ger/esp32_eth_wifi_bridge) sits in the path as an L2 bridge and streams pcap over TCP. On its console: `pcap start`; from the collector: `nc <bridge-ip> 19000 \| wireshark -k -i -` (or save to a file) | Watching all traffic without installing anything on the router. [`martin-ger/esp32_nat_router`](https://github.com/martin-ger/esp32_nat_router) has the same PCAP feature |
-| **Your own laptop** | Wireshark / `tcpdump` on your normal interface | Only *your* traffic — see the caveat below |
+| **Your own laptop** | Wireshark / `tcpdump` on your normal interface | Only *your* traffic - see the caveat below |
 
-**Why sniffing from the laptop does not work.** On managed Wi-Fi your adapter receives frames addressed to *you* (plus broadcast and multicast). Another station's unicast traffic never reaches your card — promiscuous mode cannot help, because the access point does not forward it to you. Seeing it requires **monitor mode**, which on Windows means a specific adapter *and* driver, and usually a second radio anyway. This course does not assume either.
+**Why sniffing from the laptop does not work.** On managed Wi-Fi your adapter receives frames addressed to *you* (plus broadcast and multicast). Another station's unicast traffic never reaches your card - promiscuous mode cannot help, because the access point does not forward it to you. Seeing it requires **monitor mode**, which on Windows means a specific adapter *and* driver, and usually a second radio anyway. This course does not assume either.
 
 **Always two steps:** capture on the device → copy the file → open it. Do not build a lab step around streaming into a GUI, especially not on Windows.
 
@@ -236,7 +236,7 @@ scp root@192.168.14.1:/tmp/lan.pcap .
 wireshark lan.pcap            # or: tshark -r lan.pcap -V | less
 ```
 
-**If Wireshark is not installed** (or you cannot install software), `tcpdump -A` prints the packets as text — enough to prove a DORA exchange or an ARP request/reply, in any SSH client:
+**If Wireshark is not installed** (or you cannot install software), `tcpdump -A` prints the packets as text - enough to prove a DORA exchange or an ARP request/reply, in any SSH client:
 
 ```bash
 ssh root@192.168.14.1 "tcpdump -i br-lan -A -c 20 'arp'"
@@ -251,9 +251,9 @@ ssh root@192.168.14.1 "tcpdump -r /tmp/lan.pcap -A 'udp port 67 or udp port 68'"
 ssh root@192.168.14.1 tcpdump -i br-lan -U -s0 -w - 'not port 22' | wireshark -k -i -
 ```
 
-It needs Wireshark on the laptop and a stable link; the two-step — capture, copy, read — is what survives Windows and flaky Wi-Fi.
+It needs Wireshark on the laptop and a stable link; the two-step - capture, copy, read - is what survives Windows and flaky Wi-Fi.
 
-**ESP-NOW is its own case.** Unencrypted ESP-NOW frames *can* be captured by an ESP32 in promiscuous mode: [`sp4rkie/ultra-espnow-sniff`](https://github.com/sp4rkie/ultra-espnow-sniff) streams them as ordinary pcap over UART or Ethernet. Expect a few percent of frames to be missed depending on where the observer sits — one sniffer cannot tell a broken link from a badly placed observer (Module 5).
+**ESP-NOW is its own case.** Unencrypted ESP-NOW frames *can* be captured by an ESP32 in promiscuous mode: [`sp4rkie/ultra-espnow-sniff`](https://github.com/sp4rkie/ultra-espnow-sniff) streams them as ordinary pcap over UART or Ethernet. Expect a few percent of frames to be missed depending on where the observer sits - one sniffer cannot tell a broken link from a badly placed observer (Module 5).
 
 **What to capture for which module**
 
@@ -268,7 +268,7 @@ It needs Wireshark on the laptop and a stable link; the two-step — capture, co
 <a id="extroot-on-the-pod-router"></a>
 ### 📌 Extroot: put the root filesystem on the USB stick
 
-**Storage: 16 MB of flash.** `tcpdump` and Mosquitto fit as small package installs (Module 2 installs both). For anything bigger — Nebula, MicroPython — move the root filesystem to a **USB stick** (the routers have one USB 2.0 port). The class hands out a **> 4 GB stick and a mini USB hub**, so the stick and a USB-tethered phone can share that one port. Label the stick with the router ID; it is part of the router, not a spare.
+**Storage: 16 MB of flash.** `tcpdump` and Mosquitto fit as small package installs (Module 2 installs both). For anything bigger - Nebula, MicroPython - move the root filesystem to a **USB stick** (the routers have one USB 2.0 port). The class hands out a **> 4 GB stick and a mini USB hub**, so the stick and a USB-tethered phone can share that one port. Label the stick with the router ID; it is part of the router, not a spare.
 
 **Class path.** Run [`openwrt-extroot-setup.sh`](../resources/openwrt-extroot-setup.sh) on the router: it partitions and formats the stick, copies the overlay, writes the fstab entry, and reboots. The manual sequence below is the equivalent, for reading or recovery; do not pre-format the stick if you use the script.
 
@@ -294,19 +294,19 @@ reboot
 
 > **If the router does not come back after the extroot reboot, remove the stick and boot from the internal overlay.** Inspect `/etc/config/fstab`; OpenWrt failsafe can repair the config. Never delete the internal overlay before the first successful boot from the stick. The stick is not a backup: it is the live root filesystem.
 
-> **Never commit the contents of a USB stick, and do not commit a router backup you did not read.** Document *what* you installed and *how* instead — that is the reproducible part.
+> **Never commit the contents of a USB stick, and do not commit a router backup you did not read.** Document *what* you installed and *how* instead - that is the reproducible part.
 
 <a id="nebula-bundles--the-class-ca"></a>
 ### 📌 Nebula bundles & the class CA
 
-A **bundle** is the deployment unit: certificate, private key, `ca.crt`, `config.yml`, `install.sh`, `install.ps1`, `README.txt`. The installers are self-contained — a client does **not** need nebula-manager. Treat every archive and every `.key` as a credential.
+A **bundle** is the deployment unit: certificate, private key, `ca.crt`, `config.yml`, `install.sh`, `install.ps1`, `README.txt`. The installers are self-contained - a client does **not** need nebula-manager. Treat every archive and every `.key` as a credential.
 
 ```bash
 # client, Linux/macOS: unpack and install (needs the nebula package)
 unzip <name>-nebula-bundle.zip -d nb && sudo bash nb/install.sh
 sudo bash nb/install.sh --certs-only     # after a re-sign: refresh cert/key, keep config
 
-# client, Windows (elevated PowerShell — see the binary note below)
+# client, Windows (elevated PowerShell - see the binary note below)
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -CertsOnly
 
@@ -314,7 +314,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -CertsOnly
 nebula-cert print -path /etc/nebula/<name>.crt
 ```
 
-**Windows: where `nebula.exe` comes from.** There is no winget or Chocolatey package. Download `nebula-windows-amd64.zip` from the [Nebula releases](https://github.com/slackhq/nebula/releases) — it contains `nebula.exe` and `nebula-cert.exe` — and put `nebula.exe` on `PATH` or in `C:\Program Files\Nebula\`; the bundle's `install.ps1` searches exactly those two places. It installs into `C:\ProgramData\nebula`, rewrites the `/etc/nebula` paths in `config.yml` to that directory, runs `nebula -test`, and registers the service. Manual equivalent, if you want to see each step:
+**Windows: where `nebula.exe` comes from.** There is no winget or Chocolatey package. Download `nebula-windows-amd64.zip` from the [Nebula releases](https://github.com/slackhq/nebula/releases) - it contains `nebula.exe` and `nebula-cert.exe` - and put `nebula.exe` on `PATH` or in `C:\Program Files\Nebula\`; the bundle's `install.ps1` searches exactly those two places. It installs into `C:\ProgramData\nebula`, rewrites the `/etc/nebula` paths in `config.yml` to that directory, runs `nebula -test`, and registers the service. Manual equivalent, if you want to see each step:
 
 ```powershell
 nebula.exe -test -config C:\ProgramData\nebula\config.yml
@@ -322,9 +322,9 @@ nebula.exe -service install -config C:\ProgramData\nebula\config.yml
 nebula.exe -service start
 ```
 
-`-config` must be an **absolute** path, and so must every path inside `config.yml` — the Linux bundle copied unchanged will not work, which is exactly what `install.ps1` is for.
+`-config` must be an **absolute** path, and so must every path inside `config.yml` - the Linux bundle copied unchanged will not work, which is exactly what `install.ps1` is for.
 
-On **OpenWrt** the installer does not apply (no systemd): `mkdir -p /etc/nebula` first (no package creates it), copy `<name>.crt`, `<name>.key`, `ca.crt` and `config.yml` into it, `chmod 600` the key, and run the static binary — the full recipe is in [Module 3](./03-overlay-and-mesh-networks.md).
+On **OpenWrt** the installer does not apply (no systemd): `mkdir -p /etc/nebula` first (no package creates it), copy `<name>.crt`, `<name>.key`, `ca.crt` and `config.yml` into it, `chmod 600` the key, and run the static binary - the full recipe is in [Module 3](./03-overlay-and-mesh-networks.md).
 
 **The instructor side (the class CA).** All of this runs as a normal user; only the lighthouse's `/etc/nebula` needs sudo. The class uses an instructor-owned CA workspace outside Git; the concrete paths and names stay with the CA.
 
@@ -338,7 +338,7 @@ On **OpenWrt** the installer does not apply (no systemd): `mkdir -p /etc/nebula`
 ./nebula-manager cert resign-all --yes                    # after a CA rotation
 ```
 
-The CA **key** never leaves the instructor's machine; only `ca.crt` and the signed node certificates travel. Back up the CA workspace — losing the CA key means re-issuing the whole mesh.
+The CA **key** never leaves the instructor's machine; only `ca.crt` and the signed node certificates travel. Back up the CA workspace - losing the CA key means re-issuing the whole mesh.
 
 **Class overlay layout (proposal).** The exact address is in each bundle. This is a proposal to confirm against the class CA, not a second address authority.
 
@@ -377,7 +377,7 @@ The full list, including the legacy protocols the module handbook names. The lab
 | HTTP | 80 TCP | 7 | plaintext |
 | HTTPS | 443 TCP | 7 | TLS |
 | SSH | 22 TCP | 7 (5/6 via encryption) | encrypted; also your tunnel tool (Module 2) |
-| Telnet | 23 TCP | 7 | plaintext — do not use |
+| Telnet | 23 TCP | 7 | plaintext - do not use |
 | MQTT | 1883 TCP / 8883 TLS | 7 | TLS optional; **the class broker is 1883 without TLS** |
 | CoAP | 5683 UDP / 5684 DTLS | 7 | DTLS/OSCORE |
 | Modbus TCP | 502 TCP | 7 | no security |
@@ -444,9 +444,9 @@ Every one of these is a TCP/IP **Application**-layer protocol; the transport col
 - **Capturing on `any`:** `tcpdump -i any` can show the same packet twice (ingress and egress). Note the interface when you interpret a capture.
 - **Nebula has no `nebula1`:** run it in the foreground first (`/etc/nebula/nebula -config …`) instead of with `nohup`; the error is almost always a wrong `pki.*` path, a missing lighthouse in `static_host_map`, or a key with the wrong permissions.
 - **`certificate is not yet valid` / `expired`:** the node clock is wrong. Check `date` on the router (NTP) before touching certificates.
-- **Overlay ping works one way:** the receiving node's firewall is blocking the Nebula UDP port (default `4242`) — outbound UDP is open by default, inbound is not.
+- **Overlay ping works one way:** the receiving node's firewall is blocking the Nebula UDP port (default `4242`) - outbound UDP is open by default, inbound is not.
 - **Windows installer fails silently:** `install.ps1` needs an **elevated** PowerShell and `nebula.exe` on `PATH` (or in `C:\Program Files\Nebula\`). `-NoStart` isolates install problems from service problems.
-- **After a re-sign:** refresh only the credentials (`install.sh --certs-only` / `install.ps1 -CertsOnly` / copy the `.crt` on the router) — do not overwrite a working config just because the certificate changed.
+- **After a re-sign:** refresh only the credentials (`install.sh --certs-only` / `install.ps1 -CertsOnly` / copy the `.crt` on the router) - do not overwrite a working config just because the certificate changed.
 - **Retained MQTT messages:** a “live” test may show an old retained value. Clear retained state or publish a fresh value before you draw conclusions.
 - **Throughput/latency measurements:** note the payload size, protocol, channel, and load. A single ping is not a benchmark; use `iperf3` and repeat.
 - **Clock skew:** timestamps from different devices disagree. Compare durations, not absolute times, unless the clocks are synced.
@@ -475,35 +475,35 @@ Use these as portfolio prompts or in-class hook.
 - *"What’s more painful: hunting for 1 µA leaks or waiting for firmware flashes? What’s the bigger impact on time schedule?"*
 
 ### Gateway Design
-- *"Your gateway lost WiFi every 30 mins—switch to *USB WiFi dongle* or move router? What’s the lowest-effort fix?"*
+- *"Your gateway lost WiFi every 30 mins - switch to *USB WiFi dongle* or move router? What’s the lowest-effort fix?"*
 
 ### Industrial Protocols (Module 6, optional)
 - *"Would you rewrite factory code if OPC-UA adds 10 JSON fields? How does JSON compare to Tag encoded as 32-bit int?"*
 
 ## 💡 Tips from Students & Instructors (Pull-Requests Welcome)
 
-- From CS Student #23: "I added `setCpuFrequencyMhz(80)` to `setup()` in sleep-heavy firmware—dropped active current 60 mA → 25 mA. Portfolio entry: *‘Power hack cheatsheet’* guide."
+- From CS Student #23: "I added `setCpuFrequencyMhz(80)` to `setup()` in sleep-heavy firmware - dropped active current 60 mA → 25 mA. Portfolio entry: *‘Power hack cheatsheet’* guide."
 
-- From Prof #3: "Keep 2 *batteries* per lab: fresh coin cell and reused 2000 mAh LiPo for comparison. Lesson: students never touch the LiPo due to fear of fire— bring a 5 V USB power probe instead."
+- From Prof #3: "Keep 2 *batteries* per lab: fresh coin cell and reused 2000 mAh LiPo for comparison. Lesson: students never touch the LiPo due to fear of fire - bring a 5 V USB power probe instead."
 
 <a id="instructor-hints"></a>
 ## 🧑‍🏫 Instructor hints
 
 **Before the first studio.** Label every router and node, record which router is the lab uplink, and keep one known-good Ethernet cable and one known-good M5Stack. Test the local Mosquitto broker on the gateway and the `classroom-nodered.sh` fleet for the Master Class; from Module 3, students use the Node-RED containers on the Optiplex cluster, with a laptop fallback. Node-RED does not run on the router. If you run the optional B.A.T.M.A.N. showcase, pre-check that the routers have `kmod-batman-adv` and a common Wi-Fi channel.
 
-**Nebula in one session — bundles, not ceremonies.** Use the instructor-owned CA workspace outside Git and sign **one certificate per pod** for its router, with the pod's own group, plus laptop certs for the students who have admin rights on their own machine. The per-pod group is the firewall selector: the service host allows only that pod group on the pod's port. Generate the bundles with the shared pod policy and hand out **one croc code per pod**, with the lighthouse already in `static_host_map`; the [bundles chapter](https://github.com/iotempire/nebula-manager/blob/main/docs/bundles.md) is the reference. Two things to prepare: (1) the router path needs a **static `nebula` binary** matching MIPS/ARM — pre-download the right release and keep it on a USB stick or an HTTP folder, because 16 MB of flash will not take a package install; (2) a **re-sign drill** for the pod that loses its key (`cert resign-all` or a single `sign`, then `--certs-only`) — it is a five-minute lesson in why the key *is* the credential. Never put the CA key on a shared drive, and delete the student bundles from the instructor host at the end of the day.
+**Nebula in one session - bundles, not ceremonies.** Use the instructor-owned CA workspace outside Git and sign **one certificate per pod** for its router, with the pod's own group, plus laptop certs for the students who have admin rights on their own machine. The per-pod group is the firewall selector: the service host allows only that pod group on the pod's port. Generate the bundles with the shared pod policy and hand out **one croc code per pod**, with the lighthouse already in `static_host_map`; the [bundles chapter](https://github.com/iotempire/nebula-manager/blob/main/docs/bundles.md) is the reference. Two things to prepare: (1) the router path needs a **static `nebula` binary** matching MIPS/ARM - pre-download the right release and keep it on a USB stick or an HTTP folder, because 16 MB of flash will not take a package install; (2) a **re-sign drill** for the pod that loses its key (`cert resign-all` or a single `sign`, then `--certs-only`) - it is a five-minute lesson in why the key *is* the credential. Never put the CA key on a shared drive, and delete the student bundles from the instructor host at the end of the day.
 
 **Pods and checkpoints.** Form Task Pods of two or three on Day 1 (three is the default for a large cohort). The checkpoint schedule, the 2-pod practice round, and the video alternative are defined in the [syllabus](../syllabus.md#how-module-points-are-earned-portfolio-evidence-and-checkpoints); run the slots from there. Treat checkpoints as feedback on the portfolio evidence, not as task-completion audits, and keep them a short conversation rather than a presentation rehearsal.
 
-**Studio rhythm.** Open with the challenge brief, then the rounds. Fold the theory into the work: each round has a short **Theory you need** box read only when the task needs it, and ends with a short **discussion** with one person at the nearest pod. Call it a discussion, not a gate: the round table names the learning goal and theory box it checks, and the question asks for understanding, not task completion. There is no separate pod-study block and no scheduled whole-pod hand-off; the exchange is ad hoc and one-to-one. If a box is not enough, allow a **study break**: read the source, then explain it to one person. Protect the break, and close with the optional short **harvest** if it fits — never a quiz. Resist the urge to lecture the concept a second time; let the task surface the gap. Module 2 was the first module in this class with the new rhythm; Modules 2–7 now use it. Module 1 remains the exception because its Master Class opening is the course introduction, not a pod-study block to migrate mechanically.
+**Studio rhythm.** Open with the challenge brief, then the rounds. Fold the theory into the work: each round has a short **Theory you need** box read only when the task needs it, and ends with a short **discussion** with one person at the nearest pod. Call it a discussion, not a gate: the round table names the learning goal and theory box it checks, and the question asks for understanding, not task completion. There is no separate pod-study block and no scheduled whole-pod hand-off; the exchange is ad hoc and one-to-one. If a box is not enough, allow a **study break**: read the source, then explain it to one person. Protect the break, and close with the optional short **harvest** if it fits - never a quiz. Resist the urge to lecture the concept a second time; let the task surface the gap. Module 2 was the first module in this class with the new rhythm; Modules 2–7 now use it. Module 1 remains the exception because its Master Class opening is the course introduction, not a pod-study block to migrate mechanically.
 
 **Network safety.** Keep every experiment inside the isolated lab router network. Never plug a rogue DHCP server into the campus network. Before any mesh/overlay lab, agree on team IDs, channels, and address ranges; write them on the board.
 
-**Packet capture in the room.** Assume **one Wi-Fi adapter per laptop and no monitor mode**: a laptop cannot see another station's unicast traffic, and Windows rarely supports monitor mode at all. Prepare capture *points*, not sniffers: (a) `tcpdump` on the router — install it from the OpenWrt package feed (Module 2 does), and `br-lan` covers the LAN; (b) one ESP32 running [`martin-ger/esp32_eth_wifi_bridge`](https://github.com/martin-ger/esp32_eth_wifi_bridge) as a transparent tap that streams pcap over TCP port 19000 (`pcap start`); and (c) one recorded dump per module (`module01.pcap`, `module02.pcap`, …) for pods whose hardware or laptop cannot capture that day. Open every dump yourself before handing it out, and say out loud that analysing a provided dump is full evidence. Hand out the **USB sticks and mini hubs for extroot** in Module 2 — Nebula does not fit into 16 MB of flash — and walk through the [extroot recipe](#extroot-on-the-pod-router) with the first pod that hits it; Module 3 then verifies `/overlay` instead of discovering the problem.
+**Packet capture in the room.** Assume **one Wi-Fi adapter per laptop and no monitor mode**: a laptop cannot see another station's unicast traffic, and Windows rarely supports monitor mode at all. Prepare capture *points*, not sniffers: (a) `tcpdump` on the router - install it from the OpenWrt package feed (Module 2 does), and `br-lan` covers the LAN; (b) one ESP32 running [`martin-ger/esp32_eth_wifi_bridge`](https://github.com/martin-ger/esp32_eth_wifi_bridge) as a transparent tap that streams pcap over TCP port 19000 (`pcap start`); and (c) one recorded dump per module (`module01.pcap`, `module02.pcap`, …) for pods whose hardware or laptop cannot capture that day. Open every dump yourself before handing it out, and say out loud that analysing a provided dump is full evidence. Hand out the **USB sticks and mini hubs for extroot** in Module 2 - Nebula does not fit into 16 MB of flash - and walk through the [extroot recipe](#extroot-on-the-pod-router) with the first pod that hits it; Module 3 then verifies `/overlay` instead of discovering the problem.
 
 **Bus and fieldbus coverage.** Low-level buses (UART, I²C, SPI, OneWire) belong to the Sensors & Actuators and Microcontroller Programming courses. Industrial fieldbuses (RS-485/Modbus, CAN, Profinet, TSN) are covered in [Module 6](../modules/06-industrial-protocols-and-bridging.md), including the ISO/OSI mapping and the bus comparison table. Do not duplicate the bus survey in Module 2; revisit it in Module 7/8 only if the project wiring needs it.
 
-**Module 6 (fieldbuses) — keep it short.** One video, one discussion, the RS-485/Modbus demo if the hardware is there, and the EtherCAT guest slot. The OSI/bus tables are reference; do not turn this into an industrial lab. A guest lecturer with the test device upstairs is a strong optional slot, not a dependency.
+**Module 6 (fieldbuses) - keep it short.** One video, one discussion, the RS-485/Modbus demo if the hardware is there, and the EtherCAT guest slot. The OSI/bus tables are reference; do not turn this into an industrial lab. A guest lecturer with the test device upstairs is a strong optional slot, not a dependency.
 
 **Stories.** The stories in the modules are deliberately separate case studies. Keep new examples consistent with the [story canon](#story-canon-the-recurring-cast), and make a story concrete enough to pitch in a minute: one named person, one place, one moment of pain, something at stake.
 
@@ -514,21 +514,21 @@ Use these as portfolio prompts or in-class hook.
 <a id="story-craft-is-it-concrete-enough"></a>
 ## ✍️ Story craft: is it concrete enough?
 
-Hitting the right level of abstraction is genuinely difficult. The balance between *too abstract* ("a network for a factory") and *too precise* (an already-finished specification) **is** the skill. The test: a story is concrete enough when it is **pitchable** (you can pitch it in a minute) and/or **playable** (it could carry a short film or a stage scene) — one named person, one place, one moment of pain, and something at stake.
+Hitting the right level of abstraction is genuinely difficult. The balance between *too abstract* ("a network for a factory") and *too precise* (an already-finished specification) **is** the skill. The test: a story is concrete enough when it is **pitchable** (you can pitch it in a minute) and/or **playable** (it could carry a short film or a stage scene) - one named person, one place, one moment of pain, and something at stake.
 
 <a id="story-canon-the-recurring-cast"></a>
 ## 📖 Story canon: the recurring cast
 
-The module stories share a small cast of named (fictional) organizations and people. New material should stay consistent with them — the stories are deliberately kept as separate case studies.
+The module stories share a small cast of named (fictional) organizations and people. New material should stay consistent with them - the stories are deliberately kept as separate case studies.
 
 | Module(s) | Organization | People | Place |
 |---|---|---|---|
-| 1, 2, 7, 8, 9 | **Stadtwerke Gütersloh** — municipal utility / district heating | **Petra Sommer** (network operations), **Malik Yilmaz** (field engineer) | Gütersloh |
-| 3, 5, 8 | **Lumenwerk Gütersloh GmbH** — interactive light installations | **Mara Voss** (creative director), **Jonas Feld** (embedded technician) | Gütersloh |
-| 4, 8 | **Frachtflow** — logistics startup / warehouse | **Nils Bergmann** (lead developer), **Rosa Klein** (operations) | Gütersloh |
-| 5, 8 | **Klimapark GmbH** — greenhouse / urban-farming startup | **Dr. Elif Kaya** (agronomist), **Tobias Kern** (operations) | Gütersloh |
-| 6 | **Brinkmann Maschinenbau GmbH** — special-purpose machines | **Hendrik Brinkmann** (workshop lead), **Sofia Roth** (automation engineer) | Bielefeld / Gütersloh |
-| 1 | **Cirrus Cloud Systems** — the vendor pitching a cloud-only stack | — | — |
+| 1, 2, 7, 8, 9 | **Stadtwerke Gütersloh** - municipal utility / district heating | **Petra Sommer** (network operations), **Malik Yilmaz** (field engineer) | Gütersloh |
+| 3, 5, 8 | **Lumenwerk Gütersloh GmbH** - interactive light installations | **Mara Voss** (creative director), **Jonas Feld** (embedded technician) | Gütersloh |
+| 4, 8 | **Frachtflow** - logistics startup / warehouse | **Nils Bergmann** (lead developer), **Rosa Klein** (operations) | Gütersloh |
+| 5, 8 | **Klimapark GmbH** - greenhouse / urban-farming startup | **Dr. Elif Kaya** (agronomist), **Tobias Kern** (operations) | Gütersloh |
+| 6 | **Brinkmann Maschinenbau GmbH** - special-purpose machines | **Hendrik Brinkmann** (workshop lead), **Sofia Roth** (automation engineer) | Bielefeld / Gütersloh |
+| 1 | **Cirrus Cloud Systems** - the vendor pitching a cloud-only stack | n/a | n/a |
 
 > Cross-course consistency: Wittkamp, Frachtflow, and the local-first theme also appear in the Databases and Sensors/Actuators courses. Reuse the names, but keep each course's story self-contained.
 
@@ -538,8 +538,8 @@ The module stories share a small cast of named (fictional) organizations and peo
 - **Architecture and layering:** [RFC 1958](https://www.rfc-editor.org/rfc/rfc1958) · [RFC 3439 §3](https://www.rfc-editor.org/rfc/rfc3439#section-3) · [Wikipedia: OSI model](https://en.wikipedia.org/wiki/OSI_model)
 - **TCP/IP and routing:** [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) · [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131) · [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022) · [Practical Networking](https://www.practicalnetworking.net/)
 - **Overlay and services:** [Nebula](https://nebula.defined.net/docs/) · [Node-RED](https://nodered.org/docs/) · [OpenWrt firewall](https://openwrt.org/docs/guide-user/firewall/firewall_configuration). Yggdrasil is deferred to a later class; [OpenWrt batman-adv](https://openwrt.org/docs/guide-user/network/wifi/mesh/batman) is an optional showcase.
-- **Overlay, lecture style:** [Tailscale — How it works](https://tailscale.com/blog/how-tailscale-works) · [NetBird — Networks](https://docs.netbird.io/manage/networks) · [WireGuard paper](https://www.wireguard.com/papers/wireguard.pdf) · [MIT 6.857 — Security analysis of WireGuard](https://courses.csail.mit.edu/6.857/2018/project/He-Xu-Xu-WireGuard.pdf). Verified 2026-12-01; read the Tailscale text first.
-- **Visual explainers:** [How DNS Works](https://howdns.works/) (comic) · [Julia Evans' zines](https://wizardzines.com/) — short, visual, and honest about what is hard.
+- **Overlay, lecture style:** [Tailscale - How it works](https://tailscale.com/blog/how-tailscale-works) · [NetBird - Networks](https://docs.netbird.io/manage/networks) · [WireGuard paper](https://www.wireguard.com/papers/wireguard.pdf) · [MIT 6.857 - Security analysis of WireGuard](https://courses.csail.mit.edu/6.857/2018/project/He-Xu-Xu-WireGuard.pdf). Verified 2026-12-01; read the Tailscale text first.
+- **Visual explainers:** [How DNS Works](https://howdns.works/) (comic) · [Julia Evans' zines](https://wizardzines.com/) - short, visual, and honest about what is hard.
 - **Messaging:** [MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html) · [HiveMQ: MQTT essentials](https://www.hivemq.com/mqtt-essentials/) · [Node-RED](https://nodered.org/docs/) · [paho-mqtt](https://eclipse.dev/paho/files/paho.mqtt.python/html/index.html)
 - **Wireless:** [ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html) · [LoRa Alliance](https://lora-alliance.org/) · [Bluetooth LE](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy)
 - **Industrial:** [Modbus](https://modbus.org/) · [OPC-UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) · [TSN](https://en.wikipedia.org/wiki/Time-Sensitive_Networking)
@@ -548,6 +548,6 @@ The module stories share a small cast of named (fictional) organizations and peo
 ## 📌 Next Steps
 - Add your tricks to this page via Pull Request into your class folder.
 - Contribute dataset screenshots, CSV logs, or fixed typos to the portfolio repositories.
-- *Tip: Use this bank as your session ‘go-to’ sheet—annotate margins with sticky notes!*
+- *Tip: Use this bank as your session ‘go-to’ sheet - annotate margins with sticky notes!*
 
 *[Back to Workbook](../README.md)*

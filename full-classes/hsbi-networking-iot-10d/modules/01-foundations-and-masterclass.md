@@ -327,7 +327,7 @@ Why bother: network faults hide in the odd bits — a stale ARP entry, a route t
 
 ## 📚 If you want to go deeper
 
-Verified 2026-12-01. **Optional for this run** — added after the session; nothing here is required or assessed. Next run it becomes part of the normal path.
+Verified 2026-12-01. **Optional for this run** - added after the session; nothing here is required or assessed. Next run it becomes part of the normal path.
 
 - [RFC 1958](https://www.rfc-editor.org/rfc/rfc1958) — the architectural principles of the Internet.
 - [RFC 3439 §3](https://www.rfc-editor.org/rfc/rfc3439#section-3) — “Layering Considered Harmful.”

@@ -1,4 +1,4 @@
-# Module 4 CoAP reference — one state, two interfaces
+# Module 4 CoAP reference - one state, two interfaces
 
 Tracked instructor material for [Module 4 Task 3](../../modules/04-mqtt-and-integration.md#-task-3--a-little-bit-of-coap).
 Students may read it as a worked example; it is not an answer key to hide.
@@ -24,7 +24,7 @@ CoAP listening on coap://<this host>:5683/warehouse/temp
 
 ## Test it in three steps, cheapest first
 
-1. **Inside the pod LAN — no rules, no router.** From a second terminal (or the
+1. **Inside the pod LAN - no rules, no router.** From a second terminal (or the
    second laptop):
 
    ```bash
@@ -61,17 +61,17 @@ CoAP listening on coap://<this host>:5683/warehouse/temp
 
 ## Validated
 
-Run on `ulno-oldplex01`, 2026-11-25, against a local Mosquitto — Python 3.13.5,
+Run on `ulno-oldplex01`, 2026-11-25, against a local Mosquitto - Python 3.13.5,
 `aiocoap` 0.4.17, `paho-mqtt` 2.2.0, both from PyPI:
 
 - `GET /warehouse/temp` → `{"temp": 26.8, "hvac": "OFF"}`
 - `POST /warehouse/set {"power":"ON"}` → `2.04 Changed`, and the next `GET` reports
-  `"hvac": "ON"` — the two interfaces really do share one state
+  `"hvac": "ON"` - the two interfaces really do share one state
 - `POST` with the payload `nonsense` → `4.00 Bad Request`
 - MQTT `cold/ac/env` arrives every tick; `cold/ac/status` reads `online`, then
   `offline` about 10–18 s after a `kill -9`, so the will is registered correctly
 
-Not tested there: a real pod router, the LuCI forward, and `node-red-contrib-coap` —
+Not tested there: a real pod router, the LuCI forward, and `node-red-contrib-coap` -
 those need the classroom hardware.
 
 ## Traps
@@ -82,7 +82,7 @@ those need the classroom hardware.
   this lab does not do. Two servers on one router need two forward entries.
 - **aiocoap API.** Written against the 0.4.x layout (`aiocoap.numbers.codes.Code`,
   `Context.create_server_context(root, bind=…)`). If a newer release moves these,
-  fix the imports first — the logic is four methods.
+  fix the imports first - the logic is four methods.
 - **Do not run the telemetry loop as a `while True`.** It blocks the asyncio
   thread and the CoAP server goes silent while MQTT keeps working, which looks
   like a network fault and is not.

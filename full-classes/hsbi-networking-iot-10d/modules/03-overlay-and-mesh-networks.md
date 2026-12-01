@@ -207,7 +207,7 @@ Treat every answer as a claim to test against your own mesh.
 
 ## 📚 Resources
 
-Verified 2026-12-01. **Optional for this run** — the list was rebuilt after the session; the tasks and their per-round sources are the required path. Two habits: watch with the questions in hand, and if a link rots, say so in `## Study log`. If an AI summary left you with nothing, that is the signal: watch one video, answer its two questions, and write down what you still cannot explain.
+Verified 2026-12-01. **Optional for this run** - the list was rebuilt after the session; the tasks and their per-round sources are the required path. Two habits: watch with the questions in hand, and if a link rots, say so in `## Study log`. If an AI summary left you with nothing, that is the signal: watch one video, answer its two questions, and write down what you still cannot explain.
 
 **Watch one, then answer its questions in your log.** Pick by how you think — not all three.
 

@@ -1,4 +1,4 @@
-# Raspberry Pi pod servers — image and roll-out plan
+# Raspberry Pi pod servers - image and roll-out plan
 
 > Instructor note for the 15× Pi 4 fleet. **Status: plan; items marked "verify" have not been
 > run on a Pi yet.** Verified on 2026-11-30: the DietPi keys in §3 came from the current
@@ -9,7 +9,7 @@
 > never started; every Pi is identical (`192.168.14.50`, one hostname), installed one at a time
 > behind the test router.
 
-## 1. What the Pi is for — and what it is not for
+## 1. What the Pi is for - and what it is not for
 
 **Not for Modules 5–7.** Every simulator in those days is Python (`pymodbus`, `aiocoap`,
 `paho-mqtt`, ESP-NOW sketches), and Module 7's one-node deployment runs from a laptop. Do not
@@ -18,7 +18,7 @@ they work without a lab.
 
 **For the final project.** There the Pi earns its place:
 
-- an always-on IoTempower host (PlatformIO, `system.conf`, node folders, OTA) — the pod stops
+- an always-on IoTempower host (PlatformIO, `system.conf`, node folders, OTA) - the pod stops
   depending on a laptop that leaves the room;
 - Node-RED on the pod's own LAN, so the shared Optiplex cluster stops being the only home for
   dashboards;
@@ -36,7 +36,7 @@ selected" is a supported workflow (`dietpi.txt` + `Automation_Custom_Script.sh` 
 the supported bases (the prebuilt Pi image is deprecated upstream). Note in the image README that
 DietPi is Debian underneath: `apt`, `systemctl`, `/etc` and the course's vocabulary still apply.
 
-## 3. One image, truly — no per-card identity
+## 3. One image, truly - no per-card identity
 
 All pod routers run the class LAN `192.168.14.0/24` with the router at `.1` (Module 2). A Pi
 therefore sees the same network in every pod, and because you install them **one at a time**
@@ -46,7 +46,7 @@ behind the test router, they can all be the same machine:
 |---|---|
 | Address | `192.168.14.50/24`, gateway `192.168.14.1` |
 | DNS | `192.168.14.1`, fallback `1.1.1.1` |
-| Hostname | `podpi` (or `iot`) — the same everywhere |
+| Hostname | `podpi` (or `iot`) - the same everywhere |
 | Broker | `_gateway` → `192.168.14.1` |
 
 `.50` is outside the default DHCP pool (`100`–`249`), so it cannot collide inside a pod. There is
@@ -55,12 +55,12 @@ behind the test router, they can all be the same machine:
 Two consequences to accept knowingly:
 
 - **Two Pis on one network collide** (same IP and hostname). That is fine one-at-a-time and fine
-  in class because pods are isolated — but label each SD card physically, and never put two pod
+  in class because pods are isolated - but label each SD card physically, and never put two pod
   PIs on the same switch for a joint session.
 - **The image is only valid behind the class LAN.** On your home network or on a different
   subnet the Pi is unreachable. Recovery in §8.
 
-If you later want per-pod names (`pod07.local`), it is a `podid` file plus a oneshot — but it
+If you later want per-pod names (`pod07.local`), it is a `podid` file plus a oneshot - but it
 buys nothing for the class, and it costs you 15 edits.
 
 ## 4. What to bake
@@ -76,7 +76,7 @@ su - iot -c 'curl -L https://now.iotempower.us | bash -s -- --default'
 
 What `--default` brings, from the installer source:
 
-- **PlatformIO** plus the `espressif32` and `espressif8266` platforms — the reason to bake it;
+- **PlatformIO** plus the `espressif32` and `espressif8266` platforms - the reason to bake it;
 - **Node-RED** via npm into `~/iot/nodejs`, with dashboard 2 and the InfluxDB connector,
   served at **`/nodered`**;
 - **Mosquitto** installed as a package, and the gateway services started from IoTempower's tmux
@@ -92,7 +92,7 @@ Four things to get right:
    `/mnt/dietpi_userdata/node-red` fights for port 1880.
 3. **Never start Mosquitto or the access point.** IoTempower launches services from its tmux
    menu; simply do not start those two. The router is the broker and the AP. **Verify once** that
-   the Debian package did not enable a system unit anyway: `systemctl is-enabled mosquitto` — if
+   the Debian package did not enable a system unit anyway: `systemctl is-enabled mosquitto` - if
    it says `enabled`, `systemctl disable --now mosquitto`.
 4. **The tmux service manager is right for a development host, wrong for an unattended pod
    server.** If Node-RED only exists inside the `iot` tmux session, it dies at reboot and takes
@@ -114,7 +114,7 @@ everywhere.
 
 ## 5. Build the golden master
 
-1. Flash one card, boot it on the test router (static `.50` — the test router must be on
+1. Flash one card, boot it on the test router (static `.50` - the test router must be on
    `192.168.14.0/24`, which is the point of the test router).
 2. Run the IoTempower install as `iot`.
 3. Resolve the four items in §4: keep `/nodered`, no second Node-RED, no Mosquitto/AP start, and
@@ -146,7 +146,7 @@ Per card, five minutes:
 - `vcgencmd measure_temp`, `free -h`, `df -h /`.
 
 Burn-in until Friday: leave them running, then **power-cycle each three times** and repeat the
-list — the point is that a brownout in class does not need a technician. Check
+list - the point is that a brownout in class does not need a technician. Check
 `dmesg | grep -i mmc` for SD errors; a card logging I/O errors is a card to replace now.
 
 ## 8. Recovery
@@ -156,7 +156,7 @@ list — the point is that a brownout in class does not need a technician. Check
   is unchanged.
 - **Two Pis on one network:** unplug one; the duplicate address is the symptom, not the disease.
 - **SD card dead:** re-clone. That is the whole point of the identical image.
-- **Node-RED missing after reboot:** check the systemd unit, not the install — the binaries live
+- **Node-RED missing after reboot:** check the systemd unit, not the install - the binaries live
   in the `iot` home, so only the service can be wrong.
 
 ## 9. Open items
@@ -165,6 +165,6 @@ list — the point is that a brownout in class does not need a technician. Check
   `pio platform list` against one known-good flash before cloning.
 - **`iot` on the PATH for non-interactive shells:** the installer adds a shell function; confirm
   `su - iot -c iot` works, otherwise add a wrapper in `/usr/local/bin`.
-- **Whether pods actually get a Pi this run** — Module 7 is the earliest sensible date, and the
+- **Whether pods actually get a Pi this run** - Module 7 is the earliest sensible date, and the
   module currently names "laptop or class host". Add "or the pod's Pi" only if the hand-out
   happens before 2026-12-14.

@@ -110,6 +110,19 @@ Rationale: Sensors [D21](full-classes/hsbi-sensors-actuators-10d/instructor-note
 - Apply this to every workbook under `full-classes/`, not only `hsbi-*`.
 - Existing marker clusters are legacy. Do not add new ones; do not mass-remove single navigation emoji without an explicit request.
 
+## Typography: a spaced hyphen, not an em dash
+
+- **Use a spaced hyphen: `text - text`.** It is the instructor's voice and what the existing
+  student material uses. It reads as a person typing, not as a machine generating.
+- **Do not use the em dash (`—`) or en dash (`–`) as a sentence connector.** The instructor treats
+  the long dash as a tell of generated text; in student-facing material it is close to an insult
+  to the reader.
+- `--` is allowed **sparsely** in Markdown where a single hyphen would read as a compound word or
+  a minus sign.
+- Applies to new and rewritten material. Existing text is migrated as it is next touched; do not
+  mass-rewrite a workbook just for punctuation.
+- Decided 2026-12-01; recorded here because it applies to every workbook.
+
 ## One fact, one home
 
 - Assessment → syllabus. Design rationale → class ADR. Technical reference → `modules/Z-resources-bank.md`. Teaching hints and answer keys → `instructor-notes/`. Student text → module. Cross-class patterns and the new-class checklist → [`instructor-notes/`](./instructor-notes/README.md).

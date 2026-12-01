@@ -538,7 +538,7 @@ This is a **suggestion, not a checklist** — the learning goals are the contrac
 
 ## 📚 If you want to go deeper
 
-Verified 2026-12-01. **Optional for this run** — added after the session; nothing here is required or assessed. Next run it becomes part of the normal path.
+Verified 2026-12-01. **Optional for this run** - added after the session; nothing here is required or assessed. Next run it becomes part of the normal path.
 
 - [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) — private address space.
 - [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131) — DHCP.

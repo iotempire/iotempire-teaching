@@ -1,8 +1,8 @@
-# Module 6 fieldbus lab — KickCAT without hardware
+# Module 6 fieldbus lab - KickCAT without hardware
 
-> Instructor reference for the `◇ Stretch — EtherCAT contrast` slot in
+> Instructor reference for the `◇ Stretch - EtherCAT contrast` slot in
 > [Module 6](../../modules/06-industrial-protocols-and-bridging.md). Verified on 2026-11-30
-> on `oldplex01` (Debian 13, x86_64) inside a throwaway container — the host was left
+> on `oldplex01` (Debian 13, x86_64) inside a throwaway container - the host was left
 > unchanged. A Raspberry Pi 4 on Raspberry Pi OS Bookworm is expected to behave the same;
 > the build requirements are the ones verified below.
 
@@ -11,7 +11,7 @@
 A master and a simulated EtherCAT slave in **one process**, no root, no NIC, no hardware.
 The master scans, configures and reaches `OPERATIONAL`; the process prints the PDO sizes.
 That is a 10-second demonstration of the EtherCAT state machine and the CoE object
-dictionary — not of microsecond determinism (see §6).
+dictionary - not of microsecond determinism (see §6).
 
 Verified output:
 
@@ -59,13 +59,13 @@ cmake --build build -j2 --target simulated_bus
 `-f` is required: the ESI XML describes the slave (identity, SyncManagers, PDO mapping,
 object dictionary). Optional flags:
 
-- `-t <type>` — pick a device type from a multi-device ESI
-- `--dc` — run Distributed Clocks initialisation at a 1 ms cycle before going to OP
+- `-t <type>` - pick a device type from a multi-device ESI
+- `--dc` - run Distributed Clocks initialisation at a 1 ms cycle before going to OP
 
 ## 4. Two traps found on 2026-11-30
 
 1. **Not every bundled ESI reaches OP.** `unit/kickcat_esi_test_basic.xml` stops at
-   `Could not reach OPERATIONAL (slave state 0x02): CoE.cc:56: Error while reading SDO —
+   `Could not reach OPERATIONAL (slave state 0x02): CoE.cc:56: Error while reading SDO -
    emulated complete access`. Use `simulation/slave_configs/ecat402-drive.xml`, which
    reaches OP.
 2. **`simulated_bus`, not `network_simulator`.** The latter puts the slave behind a TAP
@@ -76,7 +76,7 @@ object dictionary). Optional flags:
 
 1. Run it once. Point at the line `Process data: 11 input byte(s), 11 output byte(s)`.
 2. Open the ESI and change one PDO entry (add one object, or change its bit length).
-3. Run again. The byte counts change — the PDO mapping is a **contract**, and the master
+3. Run again. The byte counts change - the PDO mapping is a **contract**, and the master
    reads it from the slave, not from its own code.
 4. Ask: what would happen on a real bus if the master's expected size were wrong?
    (Answer: the frame layout silently shifts; that is the class's recurring failure mode.)
@@ -113,12 +113,12 @@ chmod 755 /usr/local/bin/kickcat-demo
 
 ## 7. Alternatives not taken
 
-- **ec-sim** (`archerding/ec-sim`) — presents a virtual slave to unmodified SOEM/IgH
+- **ec-sim** (`archerding/ec-sim`) - presents a virtual slave to unmodified SOEM/IgH
   masters over a TAP; pre-alpha, no binaries, Linux-only, needs TAP/root. Revisit when it
   has a release.
-- **acontis EC-Simulator** — commercial, based on the Beckhoff ET9300 stack; fine for a
+- **acontis EC-Simulator** - commercial, based on the Beckhoff ET9300 stack; fine for a
   company, wrong for a class budget.
-- **A used EK1100 + EL1008** (~€100–200) — the most honest demo of the wire. Buy it only
+- **A used EK1100 + EL1008** (~€100–200) - the most honest demo of the wire. Buy it only
   if you want students to touch a real bus; KickCAT covers the state machine without it.
 
 ## 8. Cleanup

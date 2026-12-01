@@ -6,11 +6,11 @@ Two slides, meant to be dropped into any deck (no title slide).
 -->
 
 - Campus: every connection leaves through **one public IPv4**; no IPv6; eduroam isolates clients.
-- Home connections: **CGNAT** — no usable inbound port.
+- Home connections: **CGNAT** - no usable inbound port.
 - 15 pods: each behind its own router and NAT, on whatever uplink the pod has that day.
 - What the class needed: every pod reachable, **no port forwards**, no public broker, no account per student, data stays ours.
 - Nebula: a **certificate per node** and one lighthouse; one binary; open source.
-- Result: one address space — `10.100.0.0/16` — over networks that cannot reach each other.
+- Result: one address space - `10.100.0.0/16` - over networks that cannot reach each other.
 
 <!--
 Note: 60 seconds. Draw the three boxes (campus, home, VPS) on the board if there is one.
@@ -22,11 +22,11 @@ This is also the exercise the students get: draw your own path with real address
 
 # Why Nebula, and not something else
 
-- Port forward per device — impossible behind CGNAT and campus NAT, and it is a per-site decision.
-- Public broker or cloud — cost, data ownership, and nothing left to learn.
-- WireGuard per student — still needs a reachable endpoint, accounts and key handling: a VPN, not a network.
-- Tailscale / NetBird — a SaaS dependency and an account per head; Headscale is self-hosted but more moving parts than one semester needs.
-- B.A.T.M.A.N. — layer 2, one room; the city is layer 3.
+- Port forward per device - impossible behind CGNAT and campus NAT, and it is a per-site decision.
+- Public broker or cloud - cost, data ownership, and nothing left to learn.
+- WireGuard per student - still needs a reachable endpoint, accounts and key handling: a VPN, not a network.
+- Tailscale / NetBird - a SaaS dependency and an account per head; Headscale is self-hosted but more moving parts than one semester needs.
+- B.A.T.M.A.N. - layer 2, one room; the city is layer 3.
 
 What a new professor needed: **no procurement, no ticket to central IT, one VPS I administer**, reproducible next semester, and a stack students can read, fork and own.
 

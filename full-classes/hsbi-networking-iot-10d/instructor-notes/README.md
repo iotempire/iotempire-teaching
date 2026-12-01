@@ -1,4 +1,4 @@
-# Instructor Notes — Networking and IoT Solutions
+# Instructor Notes - Networking and IoT Solutions
 
 Operational notes for teaching the class. They are kept in the open on purpose:
 students can see how the course is run, and co-teachers can reuse the setup. The
@@ -19,7 +19,7 @@ Prüfungsausschuss.
 | [Module 6 KickCAT lab](./module6-kickcat-lab/README.md) | EtherCAT without hardware: the verified build and run of KickCAT's `simulated_bus` (master reaches OPERATIONAL), the ESI and TAP traps, the 10-minute exercise, and the Raspberry Pi recipe |
 | [Pi lab](./pi-lab/README.md) | The 15× Pi 4 fleet: DietPi image, one baked golden master, per-card identity, the IoTempower/Node-RED/Mosquitto traps, and the Mon–Fri burn-in checklist |
 | [Ask the prof](./ask-the-prof.md) | The blackboard hour behind the student-facing opener: format, the four questions, the Feynman reference and its warning, and what not to do |
-| [Announcement — Ask the prof](./announcement-ask-the-prof.md) | The week-of email/LMS post that invites the questions and names the learning-goals-are-the-contract rule |
+| [Announcement - Ask the prof](./announcement-ask-the-prof.md) | The week-of email/LMS post that invites the questions and names the learning-goals-are-the-contract rule |
 | [Collecting portfolios](./portfolios.md) | The one-click template link, the invite rule, bulk-accepting invitations and cloning repositories |
 
 Technical hints that are useful to students (capture points, router quirks,

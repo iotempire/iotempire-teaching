@@ -1,8 +1,8 @@
-# Future work — TODOs for the next run
+# Future work - TODOs for the next run
 
 > Working list, written during the first run (WS 2026/27). Nothing here is a promise; it is the
 > memory of what we noticed and did not have time to fix. Tick items as they land, and add the
-> observation that motivated them — a TODO without a reason gets dropped.
+> observation that motivated them - a TODO without a reason gets dropped.
 >
 > **Decisions are not made here.** The reasoning belongs in the
 > [architecture log](./00-architecture-decisions.md). If an item turns out to be a design choice,
@@ -18,7 +18,7 @@
 
       **Do not fix Module 2 during this run.** Use the observation as the design constraint for
       everything that follows, starting with Module 3 (Nebula). After the run, audit Module 2 and
-      the other modules against it. **First module written in that tone: Module 4** — see
+      the other modules against it. **First module written in that tone: Module 4** - see
       [D26](./00-architecture-decisions.md#d26--tasks-state-the-goal-and-the-question-not-the-keystrokes-the-day-may-be-experimental);
       it is the template to audit the others against.
 
@@ -37,12 +37,12 @@
 - [ ] **Audit Module 2 after the run.** Count the prescribed steps against the actual student
       decisions. For each step ask: *does this prevent damage, or does it prevent thought?* Keep
       the former; rewrite the latter as a decision, a source, or a failure to investigate. Keep the
-      story, the discussion map, and the portfolio structure — the problem is the bloat, not the
+      story, the discussion map, and the portfolio structure - the problem is the bloat, not the
       studio pattern.
 
 - [ ] **One verified source per task, study in the appendix.** [D27](./00-architecture-decisions.md#d27)
       records the rule and Module 5 is the worked example: four rounds, four dated primary sources,
-      theory in Appendix B. Module 4 exposed the failure mode in the room — students could not tell
+      theory in Appendix B. Module 4 exposed the failure mode in the room - students could not tell
       a maintained reference from an abandoned tutorial, and PubSubClient was already unmaintained
       when it was recommended. Sweep Modules 6–9 before they are taught again.
 
@@ -69,18 +69,18 @@
 - [ ] **The resource list is a teaching artefact, not a bibliography.** Keep the *Watch / Read /
       Compare* structure from Module 3: one or two videos, each with two questions to answer in the
       log, lecture-style reading in order, and a date on the section. Students said the overlay
-      material was unfindable and that AI summaries did not help — a curated path with a question
+      material was unfindable and that AI summaries did not help - a curated path with a question
       per video is the answer. Videos rot faster than docs: re-check the YouTube links before each
       run (all overlay, MQTT and ESP-NOW links returned 200 on 2026-12-01).
 
 - [ ] **Next run, the 2026-12-01 resource additions become the normal path.** Modules 1–4 carry them
       as *optional for this run* because those sessions had already happened. Next run: the Watch
       list (with its two questions) is expected preparation, the module text points at it from the
-      task that needs it, and the section stops being labelled optional. Keep the two-question rule —
+      task that needs it, and the section stops being labelled optional. Keep the two-question rule -
       a video without a question is entertainment.
 
 - [ ] **Name after the observation.** New or rewritten material lets students do it and see it before
-      it gives them the word; explanation follows the step. Sensors Module 7 is the worked example —
+      it gives them the word; explanation follows the step. Sensors Module 7 is the worked example -
       wire and run the servo sweep before “pulse width”, watch the chatter before “hysteresis”.
       Audited Modules 5–9 on 2026-12-01 and fixed three places: Module 6 now reads a register in a
       warm-up before the protocol map (and “holding register” lands after the read), Module 7 marks
@@ -90,13 +90,13 @@
       titles (“The pod as a system”, “Fleet drill”) and the briefing sections of Modules 6 and 8.
       Rule: [AGENTS.md](../../../AGENTS.md#writing-the-action-before-the-name).
 
-## Module 2 — after the first run
+## Module 2 - after the first run
 
 - [ ] **Unify the pod SSID naming next run.** Module 2 allows both `pod<NN>` (this workbook) and
       `iotempire<NN>` (the German OpenWrt guide distributed in class, e.g. `iotempire07`). The split
       caused confusion in the room; the damage is done for WS 2026/27, so keep the dual naming for
-      now. Next run, pick one scheme before the routers are handed out — likely `iotempire<NN>` to
-      match the German guide — and update the module, the resource bank, and the slides together.
+      now. Next run, pick one scheme before the routers are handed out - likely `iotempire<NN>` to
+      match the German guide - and update the module, the resource bank, and the slides together.
       Do not confuse either with the class uplink `iotempire-b1300-5g`.
 - [ ] **Revisit the extroot/uplink order.** This run extroots before the uplink (Round 2 before
       Round 3), which works because the class image already contains the extroot packages. The
@@ -105,14 +105,14 @@
       Round 3) or switch to uplink-first (works on a plain upstream image and matches the German
       guide). If you switch, update Round 2 and the resource-bank recipe.
 
-## Module 3 — before the session
+## Module 3 - before the session
 
 - [ ] **Re-sign the class certificates onto one wide prefix.** The `/24` split made the service
       hosts unreachable from routers and laptops: in Nebula the certificate mask *is* the
       reachability boundary ([D22](./00-architecture-decisions.md#d22)). Re-sign every class
       certificate with the class prefix (same addresses), rebuild the bundles, and check `ip route`
       on one router and one service host. Re-signing writes a **new private key**, so every
-      installed node needs a fresh bundle — including the instructor's own host, which drops its
+      installed node needs a fresh bundle - including the instructor's own host, which drops its
       overlay connection for the moment it takes the new cert. The test certificate in the CA
       workspace (same host, address inside the infrastructure range) proves the cause first.
 - [x] **Confirm the pod group naming.** Pod groups are `hsbi-netiotNN`; routers are
@@ -129,7 +129,7 @@
       `firewall explain` on each host must show `inbound_action: drop`, the admin rule, and only
       that host's pod groups on the assigned ports. The admin host must allow only the admin group.
 
-## Module 3 — overlay policy watch items
+## Module 3 - overlay policy watch items
 
 - [ ] **Decide whether Task 5 may use `iperf3` to the service hosts.** The service policies open only the
       Node-RED ports (`18080`–`18083`) per pod group; `5201` is closed. Either add a `5201` rule per pod
@@ -141,22 +141,22 @@
       by range, not by pod. That is an accepted convenience, not an oversight. If a pod reaches
       another pod's router and it disturbs the class, or if the routers start holding credentials or
       data, cut per-pod blocks inside the student range and re-sign the student certificates. It is an
-      addressing change, not a group change — no role groups come back.
+      addressing change, not a group change - no role groups come back.
 - [ ] **Check whether the wide student range was actually used for repairs.** Cross-pod SSH exists so
       that a pod whose own laptop is not set up can still help another pod, and so the instructor has
       one rule instead of fifteen. If nobody ever used it, the justification is weaker than the record
-      claims — say so in the record rather than keeping a rule for a scenario that did not happen.
+      claims - say so in the record rather than keeping a rule for a scenario that did not happen.
 
-## Module 4 — before the session
+## Module 4 - before the session
 
-- [x] **Deploy Chatto before Friday.** Installed and running on `oldplex01`: `https://10.100.1.1:4000` (TLS is mandatory — the web client needs a secure context for `crypto.randomUUID`), systemd units `chatto` (loopback `4001`) and `chatto-tls` (stunnel on `4000`), firewall `4000/tcp` from the class prefix, owner account `ulno` claimed 2026-11-25. Self-signed certificate, reasoned in [D25](./00-architecture-decisions.md#d25--the-chat-is-served-over-self-signed-tls-inside-the-overlay-a-public-name-is-the-recorded-upgrade-path). Manual: [`chatto-session.md`](./chatto-session.md).
+- [x] **Deploy Chatto before Friday.** Installed and running on `oldplex01`: `https://10.100.1.1:4000` (TLS is mandatory - the web client needs a secure context for `crypto.randomUUID`), systemd units `chatto` (loopback `4001`) and `chatto-tls` (stunnel on `4000`), firewall `4000/tcp` from the class prefix, owner account `ulno` claimed 2026-11-25. Self-signed certificate, reasoned in [D25](./00-architecture-decisions.md#d25--the-chat-is-served-over-self-signed-tls-inside-the-overlay-a-public-name-is-the-recorded-upgrade-path). Manual: [`chatto-session.md`](./chatto-session.md).
 - [x] **Create the accounts.** `ulno` (owner) plus `pod01`…`pod15` (password `iotempire`) created
       2026-11-25 through the operator socket. One student on the spot is a single
       `chatto operator user create --login … --password iotempire` as root on `oldplex01`
       ([`chatto-session.md`](./chatto-session.md) §4).
 - [x] **Create the rooms.** `announcements` and `general` were seeded; `pod01`…`pod14` and
       `curiosities` created 2026-11-25 via `operator room create`. `pod15` has an account but no room
-      (14 room names were requested) — add it if the fifteenth pod is real. Then the URL **and** the
+      (14 room names were requested) - add it if the fifteenth pod is real. Then the URL **and** the
       credentials on the board, plus one sentence about accepting the certificate warning.
 - [ ] **Decide the bridge credentials for Task 4.** One incoming webhook per pod room (create in the
       UI; not available from the operator CLI) is enough for MQTT → chat; a single `bridge` bot
@@ -167,25 +167,25 @@
       `cert`/`key`, `webserver.url` and `allowed_origins` change
       ([D25](./00-architecture-decisions.md#d25--the-chat-is-served-over-self-signed-tls-inside-the-overlay-a-public-name-is-the-recorded-upgrade-path)).
 - [ ] **Decide the M5StickC hand-out.** Flash IoTempower onto each stick and set its pod's Wi-Fi
-      credentials *before* the session — at the end of Module 4 or the start of Module 5, not during
+      credentials *before* the session - at the end of Module 4 or the start of Module 5, not during
       it. Module 4 no longer depends on the sticks, because the AC unit is a simulation; the stick
       is an optional second publisher for the mock-to-real swap, so a pod without one is not
       blocked.
-- [x] **IoTknit** — retired from every document
+- [x] **IoTknit** - retired from every document
       ([D24](./00-architecture-decisions.md#d24)). No MicroPython port to chase: the laptop runs
       `paho-mqtt` (pinned `>=2,<3`) and the router runs `umqtt.simple`.
-- [x] **MicroPython + MQTT stretcher** — landed as Module 3's `◇ Task 6 — The router as a node`.
+- [x] **MicroPython + MQTT stretcher** - landed as Module 3's `◇ Task 6 - The router as a node`.
       Module 4's Task 6 now builds the threshold service on top of it instead of repeating the
       client.
 - [ ] **Module 4: move the four short "Theory you need" boxes into an appendix.** They are the
-      good version of the pattern — short, and raised by the task rather than before it — but
+      good version of the pattern - short, and raised by the task rather than before it - but
       [D27](./00-architecture-decisions.md#d27) puts study in an appendix. Deferred on 2026-11-30
       because the day works as it is; do it in the next revision, together with combining the
       stretchers that still make the day too long.
 
-## Module 5 — after the session
+## Module 5 - after the session
 
-- [ ] **Decide demo-only vs one hands-on OTA in Module 7 — after Module 5 (and Module 6).**
+- [ ] **Decide demo-only vs one hands-on OTA in Module 7 - after Module 5 (and Module 6).**
       Module 7 currently keeps one declared node and one OTA per pod; the alternative is a
       demonstration only, with the fleet deployment entirely in the project must-have. Judge it on
       how the pace and the breakage feel in Modules 5 and 6: if the room runs slower than planned,
@@ -194,7 +194,7 @@
 
 - [ ] **Decide whether the blackboard opener repeats in Module 7.** [D28](./00-architecture-decisions.md#d28) keeps it in Module 5 only for WS 2026/27, because repeating it in every module is the duplication [D26](./00-architecture-decisions.md#d26) forbids. If the session lands, Module 7 is the candidate (fleet day, same experimental character); if not, it stays a one-off. Either way, Modules 6 and 9 do not get it.
 
-## Module 6 — next run
+## Module 6 - next run
 
 - [ ] **Decide the last fieldbus bridge: simulate EtherCAT or CANopen.** Module 6 ends with Modbus
       and a contrast to EtherCAT. Simulation is possible without industrial hardware: **KickCAT**
@@ -204,10 +204,10 @@
       CANopen → CoE object dictionary is the cheapest conceptual bridge, EtherCAT the more honest
       picture of the wire.
 
-## Raspberry Pi lab (15× Pi 4) — next run
+## Raspberry Pi lab (15× Pi 4) - next run
 
 - [ ] **Image the 15 Pis with DietPi.** Plan and decisions: [`pi-lab/README.md`](./pi-lab/README.md).
-      From the 2026-11-30 discussion: **identical image, no per-card config** — static
+      From the 2026-11-30 discussion: **identical image, no per-card config** - static
       `192.168.14.50/24`, hostname `podpi`, installed one at a time behind the test router. DietPi
       wins for 15 cards because `dietpi.txt` + `Automation_Custom_Script.sh` do the unattended
       install and `dietpi-software` has Node-RED and Mosquitto in its catalogue. IoTempower's docs
@@ -219,12 +219,12 @@
       of living in the tmux service session.
       **Not a dependency of Modules 5–7:** every simulator there is Python and runs from `uv` on a
       laptop, and Module 7's one-node deployment needs no Pi. The Pis are **handed out in Module 8**
-      as project hosts. D11 is unchanged — the cluster stays the course default for Node-RED; the Pi
+      as project hosts. D11 is unchanged - the cluster stays the course default for Node-RED; the Pi
       is a project option.
 - [ ] **One Pi per pod as the pod server (next run).** Wired to the router's LAN, not eduroam
       (client isolation makes a wireless Pi useless): Node-RED, the Python bridges, the CoAP mock and
       the IoTempower host on the pod's own machine. This would remove the shared Optiplex cluster
-      from daily work and cut relay traffic, but it overrides D11 — write the ADR before changing
+      from daily work and cut relay traffic, but it overrides D11 - write the ADR before changing
       anything. **Do not re-architect during this run.**
 - [ ] **Two Pis as KickCAT fieldbus stations.** The verified recipe is in
       [`module6-kickcat-lab/`](./module6-kickcat-lab/README.md); the demo is a 770 KB binary, no root,
@@ -254,7 +254,7 @@
       aligned. Remaining debt: Module 4's four "Theory you need" boxes (below).
 
 - [ ] **Pack the hardware box for the stretcher.** ESP32/M5Stack boards and the sensors students will
-      ask for (temperature, light, distance). Task 5 is optional and on demand — bring a few of each,
+      ask for (temperature, light, distance). Task 5 is optional and on demand - bring a few of each,
       and keep a note of what went out and came back.
 - [ ] **Watch the timing of the four new tasks.** Module 4 is now HTTP baseline → MQTT deep dive → a
       little CoAP → bridges (at least three, one reverse). If the day runs short, Task 3 (CoAP) is the
@@ -289,7 +289,7 @@
       (14–15 = 4.0, 16–17 = 3.0, 18–19 = 2.0, 20 = 1.0) and never awards 1.3, 1.7, or 2.3. The
       Sensors class uses the fine 20-point table (20 = 1.0, 19 = 1.3, 18 = 1.7, 17 = 2.0,
       16 = 2.3, 15 = 3.0, 14 = 4.0, below 14 = 5.0) plus a documented 2.7 case for an overall 3.0
-      with an exceptionally shaped portfolio. Change the syllabus only — assessment is
+      with an exceptionally shaped portfolio. Change the syllabus only - assessment is
       examination-law territory (D4).
       **Done 2026-11-17:** the fine table, the 2.7 case, and the “orientation, assessed as a whole”
       note are in the syllabus. Keep the tone descriptive; do not turn the table into a task-point
@@ -313,7 +313,7 @@
 - [ ] **Adopt Task → Subtask → Evidence when the modules are next revised.** The Sensors workbook
       settled the student-facing naming in
       [ADR D21](../../hsbi-sensors-actuators-10d/instructor-notes/00-architecture-decisions.md#d21):
-      every main divider is `Task N — <outcome>` with `Proves:`/`Produces:`, subtasks are short
+      every main divider is `Task N - <outcome>` with `Proves:`/`Produces:`, subtasks are short
       unnumbered moves (max four), every task ends with a standing `Log it`, and the module
       closes with an exchange/evidence task. “Stage”, “Round”, and “Studio” retire as activity
       names. Do not rename by hand mid-run; fold it into the next module revision so students meet
