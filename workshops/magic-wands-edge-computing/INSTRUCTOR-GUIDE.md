@@ -40,7 +40,7 @@ the voice path fast; see §2.3.
 
 ### 2.2 Node-RED
 
-Install Node-RED through IoTempower (preferred):
+Install Node-RED through IoTempower (probably already happened - this is preferred):
 
 ```bash
 iot x iot_install --node-red
