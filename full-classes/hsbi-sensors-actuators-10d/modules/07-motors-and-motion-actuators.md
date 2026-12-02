@@ -73,20 +73,20 @@ Join a sensor to a motor with real control logic:
 
 ## ★ Task 3 - The drawer lock: on/off actuation and its thermal limit
 
-**Proves:** Goal 1 - placing an actuator in the taxonomy and choosing it deliberately - and it rehearses the safe state behind Goal 6. **Produces:** the pull and holding currents, a temperature curve, and a bounded-open rule.
+**Proves:** Goal 1 - placing an actuator in the taxonomy and choosing it deliberately - and it rehearses the safe state behind Goal 6. **Produces:** the current it draws, a temperature curve, and a bounded-open rule.
 
 **Do this one.** It is the most interesting actuator in the room - and the rule you write for it is the one your project needs for an actuator limit. If you are waiting for a DC-motor slot, start here instead of idling.
 
 The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are binary, not proportional, and they get hot fast because they are not meant to stay energized.
 
 1. **Wire it safely.** A 12 V supply and a **relay module** is enough - the contact arcs briefly and clamps the coil's switch-off spike itself, which is why a 12 V solenoid on a relay survives without extra parts. Put a diode across the coil, stripe toward the + side, if you switch with a **MOSFET** instead: a transistor turns off in microseconds and has no arc to absorb the spike, so the diode is not optional there. Never drive the lock from a GPIO pin, and never rewire it while it is energized.
-2. **Measure the pull.** The current while the bolt throws, and the holding current while it stays energized. Compare them with what the label says.
-3. **Measure the heat.** Tape the DS18B20 from Module 3 to the body, energize the lock, and record the temperature at 30 s, 1 min, and 2 min. Estimate how long it can stay on before it is too hot to touch.
+2. **Measure the current it draws.** There is no label on these locks, and the current jumps to its running value as soon as the bolt moves, so do not chase a pull-versus-holding difference - take one number while it is energized. Leave the meter on for a minute and it drifts down a little as the coil warms; note that, nothing is broken.
+3. **Measure the heat.** Tape the DS18B20 from Module 3 to the body, energize the lock, and record the temperature at 30 s and 60 s. **Stop at 60 seconds** - do not hold it energized longer for the test, and stop sooner if you can smell hot insulation. The smell is the limit here, not a number: if it stinks, that is your result. From the two points, estimate how long you would allow it to stay on before it is too hot to touch.
 4. **Close the loop.** Write a rule that energizes the lock for a bounded time with a cooldown, and refuses a second open while the cooldown runs. That is a safe state and an actuator limit - the same test the final project asks for.
 
-**Why this works.** A solenoid turns current into force directly: the coil's magnetic field pulls a plunger and the bolt moves. There is **no position control** - fully out or fully in - which is why a lock is a binary actuator and a servo is not. The heat is `I²R`: every ampere through the winding's resistance becomes heat, and a small coil has very little surface to shed it, so the temperature climbs with a time constant you just measured. That is why the label says *intermittent duty*, and why a lock left energized cooks its own insulation. It is the same thermal argument as the Peltier in [Appendix A](#appendix-a), applied to a device you can hold.
+**Why this works.** A solenoid turns current into force directly: the coil's magnetic field pulls a plunger and the bolt moves. There is **no position control** - fully out or fully in - which is why a lock is a binary actuator and a servo is not. The heat is `I²R`: every ampere through the winding's resistance becomes heat, and a small coil has very little surface to shed it, so the temperature climbs with a time constant you just measured. That is what *intermittent duty* means, and why a lock left energized cooks its own insulation. It also explains the drift you saw on the meter: copper's resistance rises with temperature (about 0.4 % per °C), so the same 12 V pushes slightly less current through a warm winding. It is the same thermal argument as the Peltier in [Appendix A](#appendix-a), applied to a device you can hold.
 
-**Log it.** The pull and holding currents, the temperature at 30 s / 1 min / 2 min, your maximum on-time, and the rule you wrote.
+**Log it.** The current while energized and how it drifted, the temperature at 30 s and 60 s, what the smell test said, your maximum on-time, and the rule you wrote.
 
 **Fallbacks.** If the locks are all taken: a relay switching a lamp or a power resistor with the DS18B20 is a genuine resistive heater; a relay and an LED is a stand-in for the control logic. Say which one you used.
 
