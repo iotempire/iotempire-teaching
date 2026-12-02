@@ -81,6 +81,11 @@ Proposals, not decisions. Prototype them as outlines before touching the module 
 - [ ] **Move the Module 6 `DRAFT BOUNDARY`** after the first run, once the two-controller default and the play task have produced evidence.
 - [ ] **Check the StickS3 PlatformIO recipe.** `board = esp32-s3-devkitc-1`, USB CDC flags, M5Unified; the board is not officially supported (M5 docs).
 
+## Module 7 - motors and connectivity
+
+- [ ] **Try the white-cane distance tactor as the Task 2 challenge.** Seen in class 2026-12-02: pods sweeping an ultrasonic ranger on a servo and having a good time with it. A student in a makerspace (GMU, Techshop) built exactly this loop as a cane add-on with one SG90, one ultrasonic ranger, and an Arduino - the servo moves a small lever under the user's finger, so the hand feels how far the next obstacle is. It is the module's whole sensor -> actuator loop in a form students recognise, it needs only kit the room already has, and it keeps the same evidence (control rule, hysteresis, safety interlock). Build it as the front rig's story before the next run; if it lands, it can replace the gate example in Task 2 or become the open end of the day.
+- [ ] **Decide the cane tactor's control shape before the rig is built - and ask it again at the rerun.** Does the lever track the absolute distance, or only cross into three zones (far / mid / near)? Absolute tracking is the better demo, but it needs the servo to settle faster than the ranger sweeps, and it deletes the hysteresis Task 2 is meant to teach. Three zones keep the hysteresis and run on a slow servo. If the pods are to answer it themselves, write the zone question into Task 2 and keep both answers as valid designs.
+
 ## Module 3 carry-over
 
 - [ ] **Keep the NTC in the story, not the kit.** The failed prototype explains the problem; the LDR, DS18B20 sealed probe, and potentiometer are the bench (D7).
