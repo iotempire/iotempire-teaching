@@ -2,7 +2,7 @@
 
 [← Back to Module 4](./04-mqtt-and-integration.md) | [Quick module index](./00-index.md) | [Next: Module 6 →](./06-industrial-protocols-and-bridging.md)
 
-**Course placement:** Fri 2026-12-04 - the wireless day. You choose a radio from the published numbers, then measure one difference yourself by bridging ESP-NOW into MQTT. Four rounds, **one source each**. Everything to *study* is in the [appendix](#-appendix-b---the-study).
+**Course placement:** Fri 2026-12-04 - the wireless day. We screen two videos on LoRa, compute one link budget, then build the ESP-NOW chain that makes the answer testable. One task, four moves, **one source each**. Everything to *study* is in the [appendix](#-appendix-b---the-study).
 
 ## 🧑‍🏫 Ask the prof
 
@@ -27,84 +27,110 @@ And remember what the goals are: you have to prove the **learning goals**, not f
 
 Operations manager **Tobias Kern** asks the question the module is built on: *"Which radio fits each job - and what does it cost in range, latency, power and payload?"*
 
-**Done when you can show:** a trade-off matrix with one justified choice per job · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them.
+**Done when you can show:** one short answer per job, in your own words · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them. ◇ A LoRa range walk, if the boards are out.
 
 **Constraints.** 2 nodes + 1 router per pod. ESP-NOW and Wi-Fi share the radio: same channel, or the bridge hears nothing. Payload ≤ 250 bytes. No association, no DHCP, no TCP on the ESP-NOW path. Coordinate channels with the other pods.
 
 ## 🧭 How it runs
 
-TODO: instead of confusing rounds and studio - just the questions they need to answer
+One task, in one go: **watch and compute, answer, send and bridge, measure**. The moves are in order; if something breaks, fix that move before moving on - a channel mismatch is the usual cause. `◇ Task 2` is the LoRa walk, only when the boards are out.
 
-| # | Round | You produce | Discuss |
-|---|---|---|---|
-| 1 | **Choose the radio** | Matrix + one sentence per job | "Which radio for the gate, which for the button?" |
-| 2 | **Send a raw frame** | Two MACs, serial output both sides | "What did ESP-NOW skip?" |
-| 3 | **Bridge to MQTT** | A frame arriving as an MQTT message | "Where does the frame become an MQTT message?" |
-| 4 | **Measure the difference** | Two measured numbers + method | "What did you measure, and what did it cost?" |
-| ◇ | **Capture the air** | One ESP-NOW frame as pcap | "Where did reliability go?" | TODO: why as pcap - just capture it - why does that need anything special - just another esp?
+## The Build - **Challenging**
 
-The order is a suggestion. If the bridge node refuses the channel, fix the channel before the code. TODO: which channel? - maybe this comment can be completely deleted
+### ★ Task 1 - Answer the challenge
 
-## The Studio TODO: just task 1?
+**Proves:** Goals 1–4 · **Produces:** one computed link budget, four written answers in `## Study log` - a list, not a table - and a working chain that makes two of them measurable.
 
-### ★ Round 1 - Choose the radio
+**Watch together, then compute one link budget.** We screen both at 1.25x with German auto-subtitles. Three questions, answered in `## Study log` while the video runs - they are the notes for the next move.
 
-- Four jobs: soil moisture in a tunnel, the far gate, the coin-cell button, an indoor temperature node. TODO: that is nice - but coudl maybe be easier structured
-- Fill the matrix, then write **one sentence per job** naming the constraint that decided it. TODO: maybe merge in the four jobs?
-- Mark the numbers you could not verify - that column is worth more than a confident table. TODO: rephrase "that column is worth more than a confident table."
+- **The intro** - [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) (2017). He builds the link budget out loud: transmit power, antenna gain, receiver sensitivity, and why the arithmetic lands at about 155 dB - kilometres of reach on a fifth of a watt, paid for with seconds of airtime.
+- **The critique** - [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) (2017). Same radios on the bench, and the verdict that matters here: LoRa reaches far, ESP-NOW costs five minutes of setup and answers in under two milliseconds.
 
-| Technology | Band | Typical range | Payload | Latency | Power |
-|---|---|---|---|---|---|
-| Wi-Fi | 2.4 / 5 GHz | 30–50 m | 1500 B | 5–50 ms | 100–300 mA |
-| BLE | 2.4 GHz | 10–30 m | 20–250 B | 10–100 ms | 10–20 mA |
-| LoRaWAN | 868 MHz (EU) | 2–15 km | 51–222 B | 1–10 s | 30–50 mA |
-| ESP-NOW | 2.4 GHz | 50–100 m | 250 B | < 2 ms | ~100 mA, µs-long |
+*Answer while watching:*
+
+1. What does LoRa buy with its link budget, and what does it pay for it?
+2. Which problem does ESP-NOW simply not have - and which one does it hand you instead?
+3. Where does the 155 dB go? Name the terms, not the number.
+
+This is the tension of the whole module: LoRa is the exciting answer, ESP-NOW is the easy one, and the greenhouse needs both, in different places.
+
+Then spend question 3 on one job, with your numbers:
+
+```text
+P_tx      : 14 dBm     the usual ceiling in EU868; check your board and sub-band
+G_tx      : 2 dBi      a quarter-wave antenna
+G_rx      : 2 dBi
+L_cable   : 1 dB       pigtail and connectors, both ends together
+S         : -137 dBm   receiver sensitivity, SF12 at 125 kHz
+margin    : P_tx + G_tx + G_rx - L_cable - S
+```
+
+Free space at 868 MHz costs `32.44 + 20·log10(868) + 20·log10(d_km)` dB: about 91 dB for the first kilometre and 6 dB more for every doubling. Subtract the first kilometre from your margin and count the doublings you can still afford.
+
+**If that gives you hundreds of kilometres, you have found the model's blind spot, not the range.** Write one sentence: which term does free space leave out, and why does your answer list say 2–15 km?
+
+**Source (verified 2026-12-02):** the two videos; the path-loss formula is standard RF arithmetic, and [Appendix D](#-appendix-d---further-watching) has the long version.
+
+**Answer the four jobs as a list.** Two lines that matter: the radio you pick, and the constraint that decided it. The template adds two more for the honest part.
+
+- soil moisture in a tunnel
+- the gate at the far end
+- the coin-cell button for the night crew
+- an indoor temperature node in the packing shed, next to the router
+
+Write it like this in `## Study log`, one block per job:
+
+```text
+job       : far gate
+radio     : ...
+because   : ...            <- the constraint, not the datasheet
+confident : yes / no, and what I could not check
+```
+
+Use the numbers from the two videos. If you need one more, look it up and say where you got it - the sources under [Resources](#-resources) are the ones we trust.
+
+**Numbers you may argue with** (from the videos and the duty-cycle source): Wi-Fi 30–50 m at 100–300 mA · BLE 10–30 m at 10–20 mA · LoRaWAN at 868 MHz, 2–15 km, 51–222 B per message, seconds of airtime and 1 % duty cycle · ESP-NOW 50–100 m, 250 B per frame, under 2 ms, transmitting for microseconds.
 
 **Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - the ETSI sub-band limits that make sub-GHz a rationed resource (sub-band M, 868.0–868.6 MHz, is 1 %).
 
-**Discuss:** show the matrix. *"Which radio for the gate, and which for the button?"*
+**Send a frame, then bridge it to MQTT.** Two boards, no router in the path yet. First light is the frame; the bridge is the same callback with a broker behind it.
 
-### ★ Round 2 - Send a raw frame
+- Print both MACs - snippet in [Appendix A](#-appendix-a---reference-sketches).
+- Sender: `esp_now_init` → add the peer → send a struct. Receiver: `esp_now_register_recv_cb` → print the payload.
+- Break that link three ways and note the exact error each time: forget `add_peer`, put the two boards on different channels, send 300 bytes. *Optional:* see the frame you just sent in the air - [Appendix C](#-appendix-c---sniffer-recipe).
+- Now the bridge: that board joins the pod Wi-Fi, prints its channel, copies each frame into a global, and publishes from `loop()` - the radio callback is not the place to wait for a broker.
+- Verify: `mosquitto_sub -h 192.168.14.1 -v -t 'espnow/#'`. Then break it once: change the router's channel and watch both sides.
 
-- Print both MACs (snippet in [Appendix A](#-appendix-a---reference-sketches)).
-- Sender: `esp_now_init` → add the peer → send a struct.
-- Receiver: `esp_now_register_recv_cb` → print the payload.
-- Then break it three ways: forget `add_peer`, put the two nodes on different channels, send 300 bytes. Note the error you get each time.
+**Sources (verified 2026-11-30):** [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - the frame format, the peer list, `ESP_ERR_ESPNOW_CHAN` (the error you meet when the channel is wrong), and the rule that the receive callback runs in the Wi-Fi task and must not block. [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client; PubSubClient, still in most tutorials, is unmaintained since 2026 and caps a packet at 256 B, about one ESP-NOW payload including the topic.
 
-**Source (verified 2026-11-30):** [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - the frame format, the peer list, `ESP_ERR_ESPNOW_CHAN` (the error you will meet in Round 3), and the rule that the receive callback runs in the Wi-Fi task and must not block.
-
-**Discuss:** *"What did ESP-NOW skip?"*
-
-### ★ Round 3 - Bridge to MQTT
-
-- Bridge node joins the pod Wi-Fi; read its channel.
-- On receive: copy the frame to a global and publish from `loop()` - the radio callback is not the place to wait for a broker.
-- Verify: `mosquitto_sub -h 192.168.14.1 -v -t 'espnow/#'`.
-- Try to break it: change the router's channel, or move the sender to another one. What do you see on each side?
-
-**Source (verified 2026-11-30):** [arduino-mqtt (lwmqtt) - ESP32 example](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client. PubSubClient, the older default in tutorials, is unmaintained since 2026 and caps a packet at 256 B - about one ESP-NOW payload including the topic.
-
-**Discuss:** *"Where does the frame become an MQTT message?"*
-
-### ★ Round 4 - Measure the difference
+**Measure the difference.**
 
 - Button on A drives an LED on B over ESP-NOW. Measure press → light (phone slow-motion, logic analyser, or serial timestamps - **state the method**).
 - Same action over Wi-Fi/MQTT: button → broker → bridge/dashboard → LED.
 - Repeat with the class traffic on. Two numbers, one sentence on what the Wi-Fi path added.
-- What you just measured is **latency** - physical press to physical reaction. The number is only as good as the method behind it.
+- What you just measured is **latency** - physical press to physical reaction, not ping. The number is only as good as the method behind it.
 
 **Source (verified 2026-11-30):** [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - why the channel you share is the variable you are measuring (page updated 2025-08, now under Oscium).
 
-**Discuss:** *"What did you measure, and what did it cost?"*
+**Log it.** Everything from the four moves in `## Study log`, in your own words: the four answers, the two errors you produced on purpose, and the numbers with their method.
 
-### ◇ Stretch - Capture the air
+### ◇ Task 2 (Stretcher) - Walk the LoRa boards out of the building
 
-Flash a sniffer to a third ESP32, capture while Round 2 sends, find your frame. Answer: where did reliability go? Recipe: [Appendix C](#-appendix-c---sniffer-recipe).
+**Proves:** Goal 1, with a measured number instead of a datasheet. **Produces:** a range log with distance, RSSI, SNR and antenna per position.
+
+Your instructor brings 2-4 LoRa evaluation boards. Do the boring part first: one board sends a counter, the other receives it, three metres apart, indoors. When that works, take them outside and walk until the packets stop.
+
+Log per position: distance, RSSI, SNR, antenna in use. Then answer in one sentence each: where did it stop, and what was in the way?
+
+Keep the send rate low. The band is rationed to 1 % airtime, so a tight send loop is a duty-cycle violation, not a range test. Any point-to-point example works ([sandeepmistry/arduino-LoRa](https://github.com/sandeepmistry/arduino-LoRa), or RadioHead `RH_RF95`); keep it to a counter plus RSSI.
+
+**Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle), the same 1 % you quoted in the answer list. It applies to you now.
 
 ## Ask an LLM - then verify
 
 Treat every answer as a claim to test against your radios.
 
+- "Why does LoRa reach ten kilometres on 20 dBm while Wi-Fi reaches fifty metres on the same power? Give the two terms that carry the difference."
 - "Compare ESP-NOW, BLE and LoRaWAN for a coin-cell button that must work for a year. Which numbers change if it reports every 15 minutes?"
 - "What exactly does a Wi-Fi station do between power-on and its first sensor byte - and which of those steps does ESP-NOW skip?"
 - "My ESP-NOW bridge publishes nothing although the receiver prints frames. What are the three most likely causes?"
@@ -117,26 +143,39 @@ No ritual. Collect the odd bits in `## Study log` and say them out loud - a fram
 
 ## ✅ Evidence
 
-1. The matrix and the four sentences. 2. Both MACs and the serial output. 3. The bridge flow and the MQTT message. 4. Two latency numbers, the method, one sentence on the difference. 5. *Optional:* the pcap and the reliability answer.
+1. The three answers from the screening and your computed link budget, with the term free space leaves out named.
+2. The four answers from the answer move, in your own words, with the unverified number marked.
+3. Both MACs and the serial output from the frame move.
+4. The bridge flow and the MQTT message.
+5. Two latency numbers, the method, and one sentence on the difference.
+6. *Optional:* the pcap (Appendix C) or the LoRa walk log (Task 2).
 
 ## 📚 Resources
 
-One verified primary source per round, checked 2026-11-30. If a link rots, say so in `## Study log` - that is a finding, not an excuse.
+One verified primary source per move, checked 2026-11-30 unless dated otherwise. If a link rots, say so in `## Study log` - that is a finding, not an excuse.
 
-**Watch - two questions in your log.** [Getting Started with ESP-NOW (Random Nerd Tutorials)](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) - written tutorial with a video; the sender/receiver pair is the same shape as Appendix A. *While watching:* (1) Which steps does ESP-NOW skip compared with joining Wi-Fi? (2) Why must both boards sit on the same channel?
+**Start here - two videos** (screened in class at 1.25x with German auto-subtitles; questions in the first move).
 
-- [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - frames, peers, channel rules, v1.0/v2.0 sizes, callback rules (Rounds 2–3).
-- [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client, ESP32 example included (Round 3).
-- [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - ETSI sub-bands, 1 % at 868.0–868.6 MHz (Round 1).
-- [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - 2.4 GHz overlap; page updated 2025-08 (Round 4).
+- [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) - 2017, link budget and why sub-GHz is rationed.
+- [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) - 2017, the honest comparison.
+
+Then, one per move:
+
+- [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - ETSI sub-bands, 1 % at 868.0–868.6 MHz (the answer list, and Task 2).
+- [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - frames, peers, channel rules, v1.0/v2.0 sizes, callback rules (frame and bridge).
+- [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client, ESP32 example included (bridge).
+- [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - 2.4 GHz overlap; page updated 2025-08 (measure).
+- [sandeepmistry/arduino-LoRa](https://github.com/sandeepmistry/arduino-LoRa) - the smallest point-to-point LoRa sketch (Task 2).
 - [Arduino-ESP32 - ESP-NOW class API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/espnow.html) - the newer `ESP32_NOW.h` wrapper; the sketches here use the C API instead (Appendix A).
+- [Getting Started with ESP-NOW (Random Nerd Tutorials)](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) - written tutorial with a video; the sender/receiver pair is the same shape as Appendix A. *While reading:* which steps does ESP-NOW skip, and why must both boards sit on the same channel?
+- [Appendix D](#-appendix-d---further-watching) - five more videos on LoRa, antennas and range, for after the session.
 - The [resource bank](./Z-resources-bank.md) - capture recipes, MQTT cheat sheet.
 
 ---
 
 ## 📎 Appendix A - Reference sketches
 
-Check the receive-callback signature against your core: **arduino-esp32 3.x** uses `esp_now_recv_info_t *`, **2.x** uses `const uint8_t *mac`. The C functions used below are documented in ESP-IDF (Round 2 source). arduino-esp32 3.x also ships a newer class API (`ESP32_NOW.h`, `ESP_NOW.begin()`); pick one and do not mix the two.
+Check the receive-callback signature against your core: **arduino-esp32 3.x** uses `esp_now_recv_info_t *`, **2.x** uses `const uint8_t *mac`. The C functions used below are documented in ESP-IDF (the ESP-NOW source). arduino-esp32 3.x also ships a newer class API (`ESP32_NOW.h`, `ESP_NOW.begin()`); pick one and do not mix the two.
 
 **MAC printer**
 
@@ -247,13 +286,13 @@ void loop() {
 
 ## 📎 Appendix B - the study
 
-Read this **when a round makes you want it**, not before.
+Read this **when a move makes you want it**, not before.
 
 **Bands.** IoT radios live in unlicensed ISM bands. 2.4 GHz is worldwide and fast, but absorbed by water and walls, and shared with Wi-Fi, BLE, Zigbee and microwave ovens. Sub-GHz (868 MHz in the EU) penetrates better and reaches further at lower power, but regulators ration it: 1 % duty cycle on the main LoRaWAN channels means 864 seconds of airtime per day. Range and power are not properties of a chip; they are properties of antenna, wall, duty cycle and neighbouring traffic.
 
 **The physics in one paragraph.** Free-space path loss grows with the square of distance and the square of frequency - every doubling of distance or frequency costs about 6 dB. Walls, glass and people add absorption, and 2.4 GHz water (leaves, bodies, rain) is the worst case. Lower frequency also *bends* better around obstacles, which is why sub-GHz reaches through a polytunnel that 2.4 GHz cannot. Spreading: Wi-Fi uses OFDM, BLE GFSK, LoRa a chirp spread spectrum - three ways to put bits on a carrier. You are not asked to derive them, only to know the name and the consequence (bandwidth vs. range vs. robustness).
 
-**The medium is shared.** Radio has no switch: everyone on the channel contends. 802.11 uses CSMA/CA - listen, wait a random backoff, transmit, wait for an ACK, retransmit if none. Two nodes that cannot hear each other still collide (hidden node). ESP-NOW skips association but not the contention: your frame still waits behind whatever else is in the air, which is exactly what Round 4 measures.
+**The medium is shared.** Radio has no switch: everyone on the channel contends. 802.11 uses CSMA/CA - listen, wait a random backoff, transmit, wait for an ACK, retransmit if none. Two nodes that cannot hear each other still collide (hidden node). ESP-NOW skips association but not the contention: your frame still waits behind whatever else is in the air, which is exactly what the measurement move measures.
 
 **Why a Wi-Fi join is expensive.** Scan → authenticate → associate → WPA handshake → DHCP → DNS → TCP. Seconds of radio-on time before the first payload, repeated after every roam. ESP-NOW replaces that with one vendor-specific action frame addressed to a MAC.
 
@@ -270,5 +309,17 @@ Read this **when a round makes you want it**, not before.
 ## 📎 Appendix C - sniffer recipe
 
 1. Flash [`sp4rkie/ultra-espnow-sniff`](https://github.com/sp4rkie/ultra-espnow-sniff) to a third ESP32; it puts the radio in promiscuous mode on your channel.
-2. Capture during Round 2, open the pcap, find one vendor action frame: source/destination MAC, the vendor header, your payload.
+2. Capture while you send frames, open the pcap, find one vendor action frame: source/destination MAC, the vendor header, your payload.
 3. A single observer proves presence, never absence - it misses frames depending on where it sits. Say so in your answer.
+
+## 📎 Appendix D - further watching
+
+Not required. These are for the evening when LoRa or the antennas got interesting, or for the stretcher walk in Task 2. All from Andreas Spiess, all still online (checked 2026-12-02).
+
+- [#296 LoRa propagation, range, antennas and link budget](https://www.youtube.com/watch?v=BOc3N3Yl38o) - a recorded stage talk; the slow version of the arithmetic from #112, with propagation and antennas on top.
+- [#182 ESP32 LoRa boards: what you need to know before you buy](https://www.youtube.com/watch?v=CJNq2I_PDHQ) (2018) - the ESP32, the transceiver, the antenna and the power management, judged as a buyer.
+- [#188 Antenna tutorial incl. a cheap DIY antenna tester](https://www.youtube.com/watch?v=J3PBL9oLPX8) (2018) - what antennas actually do, and how to measure one without a lab.
+- [#120 LoRa/LoRaWAN range world record attempt](https://www.youtube.com/watch?v=adhWIo-7gr4) (2017) - how far it really goes when someone takes it seriously.
+- [#257 Sigfox vs. LoRaWAN](https://www.youtube.com/watch?v=_Pj0nGPgN3s) (2019) - the other LPWAN, and why link budget and message size move together.
+
+*Two questions to carry into the stretcher walk:* (1) In #182, which three parts of a board decide what its radio can do? (2) In #120, the expensive antennas did not win by the margin you would expect - what does that say about the link budget from #112?

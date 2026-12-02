@@ -41,10 +41,19 @@
       studio pattern.
 
 - [ ] **One verified source per task, study in the appendix.** [D27](./00-architecture-decisions.md#d27)
-      records the rule and Module 5 is the worked example: four rounds, four dated primary sources,
-      theory in Appendix B. Module 4 exposed the failure mode in the room - students could not tell
+      records the rule and Module 5 is the worked example: one linear task, four dated primary
+      sources, theory in Appendix B. Module 4 exposed the failure mode in the room - students could not tell
       a maintained reference from an abandoned tutorial, and PubSubClient was already unmaintained
       when it was recommended. Sweep Modules 6–9 before they are taught again.
+
+- [ ] **Mark the Module 5 screening points.** [D30](./00-architecture-decisions.md#d30): the two Andreas Spiess
+      videos (#112, 2017, link budget; #172, 2017, the ESP-NOW comparison) are screened in class at
+      1.25x with German auto-subtitles, and both are longer than the block needs. Watch each once and
+      write the minutes to skip and the two or three to replay here - the link-budget arithmetic in
+      #112, the ESP-NOW measurements in #172. Verified 2026-12-02; the physics has not moved.
+
+- [ ] **Count the LoRa evaluation boards before the session.** The range walk in Task 2 is written
+      for 2-4 boards; the whole stretcher depends on them being in the room.
 
 ## How to recognise the same problem in another module
 
