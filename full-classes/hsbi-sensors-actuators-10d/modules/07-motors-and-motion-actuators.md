@@ -79,7 +79,7 @@ Join a sensor to a motor with real control logic:
 
 The class has drawer locks: 12 V solenoids that throw a bolt when powered. They are binary, not proportional, and they get hot fast because they are not meant to stay energized.
 
-1. **Wire it safely.** A 12 V supply, a **relay module** (the easy route) or a MOSFET switch, and a diode across the coil with the stripe toward the + side. A solenoid is an inductor, exactly like a motor: switch it off and the coil throws a voltage spike back at whatever switched it. Never drive it from a GPIO pin, and never rewire it while it is energized.
+1. **Wire it safely.** A 12 V supply and a **relay module** is enough - the contact arcs briefly and clamps the coil's switch-off spike itself, which is why a 12 V solenoid on a relay survives without extra parts. Put a diode across the coil, stripe toward the + side, if you switch with a **MOSFET** instead: a transistor turns off in microseconds and has no arc to absorb the spike, so the diode is not optional there. Never drive the lock from a GPIO pin, and never rewire it while it is energized.
 2. **Measure the pull.** The current while the bolt throws, and the holding current while it stays energized. Compare them with what the label says.
 3. **Measure the heat.** Tape the DS18B20 from Module 3 to the body, energize the lock, and record the temperature at 30 s, 1 min, and 2 min. Estimate how long it can stay on before it is too hot to touch.
 4. **Close the loop.** Write a rule that energizes the lock for a bounded time with a cooldown, and refuses a second open while the cooldown runs. That is a safe state and an actuator limit - the same test the final project asks for.
