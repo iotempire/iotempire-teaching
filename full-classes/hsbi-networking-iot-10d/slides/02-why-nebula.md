@@ -2,7 +2,7 @@
 
 <!--
 Render: ./render-slides.sh 02-why-nebula.md
-Two slides, meant to be dropped into any deck (no title slide).
+Three slides, meant to be dropped into any deck (no title slide).
 -->
 
 - Campus: every connection leaves through **one public IPv4**; no IPv6; eduroam isolates clients.
@@ -46,4 +46,26 @@ would hide exactly the part we teach.
 Caveat to say out loud: this is an experiment (D28), not a polished product. The relay costs VPS
 traffic; the chat needed self-signed TLS; there is one more component that can break. We chose
 that trade because the alternative was a class that cannot leave the room.
+-->
+
+---
+
+# Why the packet takes a detour
+
+- Two nodes behind the **same NAT** cannot reach each other through its public address: that is **hairpinning**, and the campus edge does not do it.
+- eduroam isolates clients, so the LAN shortcut is closed as well.
+- Both nodes keep an **outbound** session to the lighthouse; the NAT opens a mapping for each.
+- The lighthouse **relays** between the two mappings. It sees addresses, not payload: encryption is end to end.
+- Independent NATs (a pod at home) still connect directly - the lighthouse only introduces them.
+
+<!--
+Note: 90 seconds. This is the answer to Sebastian's question, and it is the same picture as the
+board exercise in Module 3.
+
+Draw two boxes inside one NAT outline and the VPS outside. Draw the direct arrow between the two
+boxes and cross it out: the NAT would have to hairpin. Then draw both nodes' outbound arrows to
+the VPS and the two relay arrows back.
+
+Say the cost out loud: relayed traffic is VPS traffic, and the latency is two trips to the VPS.
+Say what the relay cannot do: read the payload.
 -->

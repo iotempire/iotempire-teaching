@@ -39,22 +39,14 @@ One task, in one go: **watch and compute, answer, send and bridge, measure**. Th
 
 ### ★ Task 1 - Answer the challenge
 
-**Proves:** Goals 1–4 · **Produces:** one computed link budget, four written answers in `## Study log` - a list, not a table - and a working chain that makes two of them measurable.
+**Proves:** Goals 1–4 · **Produces:** one computed link budget, four answers from the screening, four job answers in `## Study log` - a list, not a table - and a working chain that makes two of them measurable.
 
-**Watch together, then compute one link budget.** We screen both at 1.25x with German auto-subtitles. Three questions, answered in `## Study log` while the video runs - they are the notes for the next move.
+1. Watch together [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) at 1.5x with German subtitles, and take keywords for two questions: *what does LoRa buy with its link budget, and what does it pay for it?* and *what is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?*
+2. One minute, no video: answer both from your keywords in `## Study log`.
+3. Watch together [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) at 1.5x, with two more questions: *which problem does ESP-NOW simply not have, and which one does it hand you instead?* and *the budget is about 155 dB - what does the signal spend it on between the transmitter and the receiver? Name the losses and the gains.*
+4. One minute, no video: answer both new questions from your keywords in `## Study log`.
 
-- **The intro** - [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) (2017). He builds the link budget out loud: transmit power, antenna gain, receiver sensitivity, and why the arithmetic lands at about 155 dB - kilometres of reach on a fifth of a watt, paid for with seconds of airtime.
-- **The critique** - [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) (2017). Same radios on the bench, and the verdict that matters here: LoRa reaches far, ESP-NOW costs five minutes of setup and answers in under two milliseconds.
-
-*Answer while watching:*
-
-1. What does LoRa buy with its link budget, and what does it pay for it?
-2. Which problem does ESP-NOW simply not have - and which one does it hand you instead?
-3. Where does the 155 dB go? Name the terms, not the number.
-
-This is the tension of the whole module: LoRa is the exciting answer, ESP-NOW is the easy one, and the greenhouse needs both, in different places.
-
-Then spend question 3 on one job, with your numbers:
+**Compute one link budget.** #112 gave you the terms and #172 the comparison; the tension is the point - LoRa is the exciting answer, ESP-NOW is the easy one, and the greenhouse needs both. Now use the terms on one job:
 
 ```text
 P_tx      : 14 dBm     the usual ceiling in EU868; check your board and sub-band
@@ -65,11 +57,11 @@ S         : -137 dBm   receiver sensitivity, SF12 at 125 kHz
 margin    : P_tx + G_tx + G_rx - L_cable - S
 ```
 
-Free space at 868 MHz costs `32.44 + 20·log10(868) + 20·log10(d_km)` dB: about 91 dB for the first kilometre and 6 dB more for every doubling. Subtract the first kilometre from your margin and count the doublings you can still afford.
+Free space at 868 MHz costs about 91 dB for the first kilometre and 6 dB more for every doubling. The formula is in [Appendix B](#-appendix-b---the-study), together with what the model leaves out. Subtract the first kilometre from your margin and count the doublings you can still afford.
 
-**If that gives you hundreds of kilometres, you have found the model's blind spot, not the range.** Write one sentence: which term does free space leave out, and why does your answer list say 2–15 km?
+Write one sentence: if that comes out in the hundreds of kilometres, you have found the model's blind spot, not the range. Which term does free space leave out, and why does your answer list say 2–15 km?
 
-**Source (verified 2026-12-02):** the two videos; the path-loss formula is standard RF arithmetic, and [Appendix D](#-appendix-d---further-watching) has the long version.
+**Source (verified 2026-12-02):** the two videos; the path-loss formula is standard RF arithmetic (worked through in [Appendix B](#-appendix-b---the-study)), and [Appendix D](#-appendix-d---further-watching) has the long version.
 
 **Answer the four jobs as a list.** Two lines that matter: the radio you pick, and the constraint that decided it. The template adds two more for the honest part.
 
@@ -143,7 +135,7 @@ No ritual. Collect the odd bits in `## Study log` and say them out loud - a fram
 
 ## ✅ Evidence
 
-1. The three answers from the screening and your computed link budget, with the term free space leaves out named.
+1. The four answers from the screening and your computed link budget, with the term free space leaves out named.
 2. The four answers from the answer move, in your own words, with the unverified number marked.
 3. Both MACs and the serial output from the frame move.
 4. The bridge flow and the MQTT message.
@@ -154,7 +146,7 @@ No ritual. Collect the odd bits in `## Study log` and say them out loud - a fram
 
 One verified primary source per move, checked 2026-11-30 unless dated otherwise. If a link rots, say so in `## Study log` - that is a finding, not an excuse.
 
-**Start here - two videos** (screened in class at 1.25x with German auto-subtitles; questions in the first move).
+**Start here - two videos** (screened in class at 1.5x with German auto-subtitles; questions in the first move).
 
 - [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) - 2017, link budget and why sub-GHz is rationed.
 - [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) - 2017, the honest comparison.
@@ -291,6 +283,8 @@ Read this **when a move makes you want it**, not before.
 **Bands.** IoT radios live in unlicensed ISM bands. 2.4 GHz is worldwide and fast, but absorbed by water and walls, and shared with Wi-Fi, BLE, Zigbee and microwave ovens. Sub-GHz (868 MHz in the EU) penetrates better and reaches further at lower power, but regulators ration it: 1 % duty cycle on the main LoRaWAN channels means 864 seconds of airtime per day. Range and power are not properties of a chip; they are properties of antenna, wall, duty cycle and neighbouring traffic.
 
 **The physics in one paragraph.** Free-space path loss grows with the square of distance and the square of frequency - every doubling of distance or frequency costs about 6 dB. Walls, glass and people add absorption, and 2.4 GHz water (leaves, bodies, rain) is the worst case. Lower frequency also *bends* better around obstacles, which is why sub-GHz reaches through a polytunnel that 2.4 GHz cannot. Spreading: Wi-Fi uses OFDM, BLE GFSK, LoRa a chirp spread spectrum - three ways to put bits on a carrier. You are not asked to derive them, only to know the name and the consequence (bandwidth vs. range vs. robustness).
+
+**Link budget by hand.** Received power = transmit power + both antenna gains - cable losses - path loss. Subtract the receiver sensitivity (mind the sign) and you have the margin. Free-space path loss at 868 MHz is `32.44 + 20·log10(868) + 20·log10(d_km)` dB: 91 dB at 1 km, 6 dB more per doubling. Note the name - *free space*. Everything the model leaves out is what makes the real answer smaller.
 
 **The medium is shared.** Radio has no switch: everyone on the channel contends. 802.11 uses CSMA/CA - listen, wait a random backoff, transmit, wait for an ACK, retransmit if none. Two nodes that cannot hear each other still collide (hidden node). ESP-NOW skips association but not the contention: your frame still waits behind whatever else is in the air, which is exactly what the measurement move measures.
 

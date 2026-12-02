@@ -48,7 +48,7 @@
 
 - [ ] **Mark the Module 5 screening points.** [D30](./00-architecture-decisions.md#d30): the two Andreas Spiess
       videos (#112, 2017, link budget; #172, 2017, the ESP-NOW comparison) are screened in class at
-      1.25x with German auto-subtitles, and both are longer than the block needs. Watch each once and
+      1.5x with German auto-subtitles, and both are longer than the block needs. Watch each once and
       write the minutes to skip and the two or three to replay here - the link-budget arithmetic in
       #112, the ESP-NOW measurements in #172. Verified 2026-12-02; the physics has not moved.
 
