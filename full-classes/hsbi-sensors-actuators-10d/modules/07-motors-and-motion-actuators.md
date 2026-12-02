@@ -71,7 +71,7 @@ Join a sensor to a motor with real control logic:
 
 **Log it.** The control rule, the hysteresis width, the interlock condition, and one observed failure.
 
-## ◇ Task 3 - The drawer lock: on/off actuation and its thermal limit
+## ★ Task 3 - The drawer lock: on/off actuation and its thermal limit
 
 **Proves:** Goal 1 - placing an actuator in the taxonomy and choosing it deliberately - and it rehearses the safe state behind Goal 6. **Produces:** the pull and holding currents, a temperature curve, and a bounded-open rule.
 
