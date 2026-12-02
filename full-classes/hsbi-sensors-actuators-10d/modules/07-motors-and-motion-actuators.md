@@ -37,13 +37,13 @@ Three families you will not drive today - fluid power, thermal, unconventional -
 
 ## ★ Task 1 - The motor bench: servo, stepper, and the shared DC motor
 
-**Proves:** Goals 2, 3, 4, and 5 · **Produces:** a servo at a commanded angle, a stepper that steps a known count, the DC motor's truth table and stall current, and every current reading you took.
+**Proves:** Goals 2, 3, 4, and 5 · **Produces:** a servo at a commanded angle, a stepper that steps a known count, a DC motor that turns both ways and slows under PWM, its stall current, and every current reading you took.
 
 Your pod has a servo and a stepper; the room shares **two DC motors**. Work through the list in order.
 
 1. **Servo: wire it, run the example, then change the pulse.** Take the servo example that ships with your library - the sweep - wire the signal to a PWM-capable pin and the power to the separate 5 V supply (common ground), and run it. Watch: does the arm go to a position and hold it, or does the shaft keep turning and only pause near the middle of the sweep? That is how you find out which kind you have; do not open the case. Now replace the sweep with three fixed values - `write(0)`, `write(90)`, `write(180)` - and watch again. Standard servo: three angles, and you can check them with a protractor. Modified: full reverse, stop, full forward - a geared motor with its driver built in, and the cheapest thing in the room that moves. Use it while the DC motors are busy.
 2. **Stepper: first light, no AI.** Run the stepper example that ships with your library or driver board. Command exactly one revolution and check it against a protractor. Then find the half-step setting in the example, run the same revolution again, and compare: more and smaller steps, smoother motion, less force per step.
-3. **DC motor: book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the pin that gates the output - labelled `ENA` or `PWMA` on the board. Block the shaft and record the stall current. While you wait, start the drawer lock (Task 3); if the queue never clears, the front rig's demonstration plus your truth table is enough evidence.
+3. **DC motor: book a slot.** Two units for six pods. Wire the H-bridge, drive `HIGH`/`LOW` forward and reverse, then add PWM on the pin that gates the output - labelled `ENA` or `PWMA` on the board. Block the shaft and record the stall current. While you wait, start the drawer lock (Task 3); if the queue never clears, the front rig's demonstration plus your stall-current reading is enough evidence.
 4. **Measure and compare.** Servo current idle/sweeping/blocked, the stepper's warmth while holding, the DC motor's running and stall current. One sentence each on precision, speed, and control complexity.
 
 **Why this works - the servo.** A hobby servo is a complete closed loop in a plastic case: a DC motor, a gearbox, a potentiometer on the output shaft, and a small controller. The pulse width is a **setpoint, not a power level** - the controller compares the measured angle with the commanded one and drives the motor until the error is zero. That explains all three current readings: it draws a little to hold a position, more to move, and as much as the stall current when you block it. It also explains the buzz and the heat when you command an angle past the mechanical stop: the controller keeps correcting an error it can never remove.
@@ -54,7 +54,7 @@ Your pod has a servo and a stepper; the room shares **two DC motors**. Work thro
 
 **Why this works - the stepper.** A stepper has **no feedback and does not need one to move**: the driver energizes the coils in a fixed sequence and the rotor's magnets snap to the field, one increment at a time. Full-step energizes two coils at once for more torque; half-step alternates one and two for finer resolution. Holding torque is simply current in the coils with no motion - that is where the warmth comes from. And because there is no sensor, a load that exceeds the field's torque makes the rotor slip **silently**: the steps you commanded and the steps that happened diverge, and nothing tells you. That is the gate jamming in the story.
 
-**Log it.** Which kind of servo you had and how you told; the servo wiring and its three currents; the stepper's step sequence and measured rotation; the DC motor's truth table and stall current; and one sentence each on precision, speed, and control complexity.
+**Log it.** Which kind of servo you had and how you told; the servo wiring and its three currents; the stepper's step sequence and measured rotation; which inputs turned the DC motor each way and what the PWM duty did to its speed, plus its stall current; and one sentence each on precision, speed, and control complexity.
 
 ## ★ Task 2 - Sensor in the loop
 
@@ -122,7 +122,7 @@ Then the last block belongs to [Module 8 - Final Project](./08-final-project.md)
 ## ✅ Suggested portfolio evidence (proofs of the learning goals)
 
 1. Servo evidence: wiring, angle sweep, measured current (idle/sweep/stall), and whether yours was standard or continuous-rotation.
-2. H-bridge notes: your truth table for direction + PWM, and the measured stall current.
+2. H-bridge notes: which input turned the motor each way, what the PWM duty did to its speed, and the measured stall current.
 3. Stepper evidence: full/half-step sequence, commanded versus measured rotation.
 4. Sensor→motor logic: the control rule, the hysteresis, and the safety interlock.
 5. Actuator choice table: for three tasks (pointer gauge, wheel, precise dial), pick servo/DC/stepper and justify by torque, precision, and control complexity.

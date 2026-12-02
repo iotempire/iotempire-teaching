@@ -33,7 +33,7 @@ Operations manager **Tobias Kern** asks the question the module is built on: *"W
 
 ## 🧭 How it runs
 
-Pod check-in: one artefact from Module 4, one open question. Rotate roles each round - sender, receiver/bridge, notes. Every round: **do** → **one source** → **one discussion**.
+TODO: instead of confusing rounds and studio - just the questions they need to answer
 
 | # | Round | You produce | Discuss |
 |---|---|---|---|
@@ -41,17 +41,17 @@ Pod check-in: one artefact from Module 4, one open question. Rotate roles each r
 | 2 | **Send a raw frame** | Two MACs, serial output both sides | "What did ESP-NOW skip?" |
 | 3 | **Bridge to MQTT** | A frame arriving as an MQTT message | "Where does the frame become an MQTT message?" |
 | 4 | **Measure the difference** | Two measured numbers + method | "What did you measure, and what did it cost?" |
-| ◇ | **Capture the air** | One ESP-NOW frame as pcap | "Where did reliability go?" |
+| ◇ | **Capture the air** | One ESP-NOW frame as pcap | "Where did reliability go?" | TODO: why as pcap - just capture it - why does that need anything special - just another esp?
 
-The order is a suggestion. If the bridge node refuses the channel, fix the channel before the code.
+The order is a suggestion. If the bridge node refuses the channel, fix the channel before the code. TODO: which channel? - maybe this comment can be completely deleted
 
-## The Studio
+## The Studio TODO: just task 1?
 
 ### ★ Round 1 - Choose the radio
 
-- Four jobs: soil moisture in a tunnel, the far gate, the coin-cell button, an indoor temperature node.
-- Fill the matrix, then write **one sentence per job** naming the constraint that decided it.
-- Mark the numbers you could not verify - that column is worth more than a confident table.
+- Four jobs: soil moisture in a tunnel, the far gate, the coin-cell button, an indoor temperature node. TODO: that is nice - but coudl maybe be easier structured
+- Fill the matrix, then write **one sentence per job** naming the constraint that decided it. TODO: maybe merge in the four jobs?
+- Mark the numbers you could not verify - that column is worth more than a confident table. TODO: rephrase "that column is worth more than a confident table."
 
 | Technology | Band | Typical range | Payload | Latency | Power |
 |---|---|---|---|---|---|

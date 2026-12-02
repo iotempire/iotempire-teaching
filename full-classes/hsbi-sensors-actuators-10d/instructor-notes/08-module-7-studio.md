@@ -8,7 +8,7 @@
 |---|---|
 | **Prepare** | Servo and stepper per pod, multimeters, the three reference sketches flashed; **two DC motors and two driver boards for the whole room**; 12 V drawer locks, flyback diodes, and a 12 V supply. About half the servos are **modified for continuous rotation** - sort them, or let the sweep example find them |
 | **Practice** | Measure the stall current of one DC motor yourself before the day - know the number |
-| **Students leave with** | A servo at three angles, a stepper that steps a known count, the DC motor's truth table and stall current (if the rotation reached them), one value off the bench, a lock that opens on a bounded rule, and a project story with a first prototype |
+| **Students leave with** | A servo at three angles, a stepper that steps a known count, a DC motor turning both ways and slowing under PWM plus its stall current (if the rotation reached them), one value off the bench, a lock that opens on a bounded rule, and a project story with a first prototype |
 | **Must run** | Servo, stepper, one current measurement, the DC-motor rotation, one connectivity route, the project block |
 | **Cut first** | A second connectivity route, then the lock - never the current measurement, never block 4 |
 
