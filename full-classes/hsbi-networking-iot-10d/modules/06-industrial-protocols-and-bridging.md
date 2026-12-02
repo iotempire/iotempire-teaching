@@ -9,7 +9,7 @@
 1. Place fieldbus protocols (Modbus RTU/TCP, OPC-UA, CAN, EtherCAT, TSN) on the layers and justify one choice per job.
 2. Explain determinism: why a motion-control loop cannot run over ordinary Wi-Fi/TCP, and what EtherCAT and TSN change.
 3. Explain the wrapper as three translations - register → named field, polling → publish, device → topic - and say what it loses.
-4. *(Optional)* Build a Modbus → MQTT bridge against a simulated meter.
+4. Build a Modbus → MQTT bridge against a simulated meter.
 
 ## 📖 The Challenge - The Meter That Speaks 1979
 
@@ -17,29 +17,21 @@
 
 Automation engineer **Sofia Roth** needs a non-invasive bridge: read the meter's registers, give them names and units, publish them into the local IoT fabric. She also has to explain why a microsecond motion loop cannot run over ordinary Wi-Fi.
 
-**Done when you can show:** a bus map with one justified choice for the meter and one for the motion axis · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · optionally the simulated bridge running.
+**Done when you can show:** a bus map with one justified choice for the meter and one for the motion axis · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
 
-**Constraints.** No PLC changes, no plant data, no hardware dependency. One video, one demo if the adapter is there, one bridge.
+**Constraints.** No PLC changes, no plant data, no hardware dependency. One video in the briefing, one demo if the adapter is there, one bridge.
 
 ## 🧭 How it runs
 
-Pod check-in: one artefact from Module 5, one open question. Rotate roles: driver, demo, notes. Every round: **do** → **one source** → **one discussion**.
+Pod check-in: one artefact from Module 5, one open question. Rotate roles: driver, demo, notes. Every task: **do** → **one source** → **one discussion**.
 
-| # | Round | You produce | Discuss |
-|---|---|---|---|
-| 1 | **Place the protocols** | Bus map + one sentence per job | "Which layers does Modbus RTU own, and which does Modbus TCP borrow?" |
-| 2 | **Watch and argue the seam** | Three one-line answers | "What does Modbus add on top of RS-485?" |
-| 3 | **Touch the bus** | One register read, or the map | "What does the wrapper add?" |
-| 4 | **Simulate the bridge** | A register arriving as an MQTT message | "What is lost in the translation?" |
-| ◇ | **EtherCAT contrast** | Notes from the guest/video | "Why can EtherCAT be deterministic when Modbus TCP is not?" |
-
-The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the register map. If the guest is not there, use the video.
+Four tasks, in order: place the protocols, argue the seam, touch the bus, simulate the bridge. The `◇` stretch adds EtherCAT. The order is a suggestion - if the RS-485 adapter is missing, do Task 3 on the register map instead.
 
 ## The Briefing
 
 **Warm-up - before the map.** Start the simulated meter from [Appendix B](#-appendix-b---the-simulated-bridge) and read its first three values with the two-line client next to it. Run it twice; the numbers move. You have just used Modbus TCP without knowing it; the table below tells you what you did.
 
-### ★ Round 1 - Place the protocols
+### ★ Task 1 - Place the protocols
 
 - Fill the map for two jobs: the energy meter (Modbus RTU over RS-485) and a microsecond motion axis.
 - One sentence per choice, naming the constraint that decided it.
@@ -59,18 +51,18 @@ The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the r
 
 **Discuss:** *"Which layers does Modbus RTU own, and which does Modbus TCP borrow?"*
 
-### ★ Round 2 - Watch and argue the seam
+### ★ Task 2 - Argue the seam
 
-- Watch one video: [RealPars - What is Modbus?](https://www.youtube.com/watch?v=txi2p5_OjKU) (register model, RTU) or [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) (the deterministic contrast).
+- Watch [RealPars - What is Modbus?](https://www.youtube.com/watch?v=txi2p5_OjKU) - the register model and RTU. One video is enough for the seam; EtherCAT gets its own short animation in the stretch.
 - While watching, hold two questions: (1) What travels on the wire that the video never draws? (2) Who decides the meaning of a bit - the device or the reader?
-- Answer in one line each: what does Modbus add on top of RS-485? Why does EtherCAT process frames differently? Where does the wrapper sit?
+- Answer in one line each: what does Modbus add on top of RS-485? Where does the wrapper sit?
 - Then argue: the PLC team refuses code changes and the IT team wants JSON. What does each side actually own?
 
 **Source (verified 2026-11-30):** [OPC Foundation - OPC UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) - what a *named, typed, timestamped* information model buys over a register table, and the certificate-based security a bare Modbus link does not have.
 
 **Discuss:** *"What does Modbus add on top of RS-485?"*
 
-### ★ Round 3 - Touch the bus
+### ★ Task 3 - Touch the bus
 
 - Wire A, B and GND on the RS-485 adapter; common ground, termination only if the bus needs it.
 - Read the values from the warm-up again, now with the register map or the vendor tool in front of you; note the address, the function code, the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
@@ -81,7 +73,7 @@ The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the r
 
 **Discuss:** *"What does the wrapper add?"*
 
-### ★ Round 4 - Simulate the bridge
+### ★ Task 4 - Simulate the bridge
 
 - Run the simulated meter, then the bridge: [Appendix B](#-appendix-b---the-simulated-bridge) has both scripts.
 - Watch the values appear on `mosquitto_sub -v -t 'factory/#'`.
@@ -91,11 +83,18 @@ The order is a suggestion. If the RS-485 adapter is missing, do Round 3 on the r
 
 **Discuss:** *"What is lost in the translation?"*
 
-### ◇ Stretch - EtherCAT contrast
+### ◇ Stretch - EtherCAT: the frame that never stops
 
-If a guest brings a test device, ask for the demo and the topology. Otherwise use the EtherCAT video and answer: what does "process on the fly" mean, and why does it remove the queueing that makes TCP non-deterministic? Simulation recipe in the [instructor notes](../instructor-notes/module6-kickcat-lab/README.md); not required here.
+No hardware needed. Two steps, then one answer.
 
-**Source (verified 2026-11-30):** [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology and the cycle.
+1. Watch the official ETG animation, [EtherCAT Functional Principle (3D)](https://www.youtube.com/watch?v=N2HJq62qP9M). Follow one station: the frame does not stop, the data is swapped in as it passes. If the auto-dubbed audio is rough, mute it - the animation is the argument.
+2. Run the simulated slave: the [instructor note](../instructor-notes/module6-kickcat-lab/README.md) has the verified KickCAT recipe. `simulated_bus` builds on one machine, reaches `OPERATIONAL` and reports `Process data: 11 input byte(s), 11 output byte(s)`. That is the state machine and the cyclic data, without a wire.
+
+Then answer: what does "on the fly" remove that TCP adds, and what does the simulation not prove?
+
+If a guest brings a test device, take the demo and the topology instead of step 2.
+
+**Sources (verified 2026-12-02):** [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology and the cycle; [KickCAT](https://github.com/leducp/KickCAT) - the open stack behind the simulated slave.
 
 ## 🤖 Ask an LLM - then verify
 
@@ -111,24 +110,26 @@ No ritual. Note the odd bits as you go - a register that was signed and read as 
 
 ## ✅ Evidence
 
-One paragraph plus artefacts: the bus map with two justified choices · one register read (or the read you would issue) · the register-to-topic translation with what it loses · optionally the bridge scripts and the MQTT stream.
+One paragraph plus artefacts: the bus map with two justified choices · one register read (or the read you would issue) · the register-to-topic translation with what it loses · the bridge scripts and the MQTT stream.
 
 ## 📚 Resources
 
-One verified primary source per round, checked 2026-11-30.
+One verified primary source per task, checked 2026-11-30.
 
-- [Modbus Application Protocol V1.1b3](https://modbus.org/file/secure/modbusprotocolspecification.pdf) - the specification (Round 1).
-- [OPC Foundation - OPC UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) - the information model (Round 2).
-- [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Rounds 3–4).
-- [Eclipse Paho - Python client](https://eclipse.dev/paho/) - the MQTT client (Round 4).
-- [EtherCAT Technology Group](https://www.ethercat.org/en/technology.html) - the deterministic Ethernet fieldbus (stretch).
+- [Modbus Application Protocol V1.1b3](https://modbus.org/file/secure/modbusprotocolspecification.pdf) - the specification (Task 1).
+- [OPC Foundation - OPC UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) - the information model (Task 2).
+- [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 3–4).
+- [Eclipse Paho - Python client](https://eclipse.dev/paho/) - the MQTT client (Task 4).
+- [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology, the cycle (stretch).
+- [EtherCAT Functional Principle (3D)](https://www.youtube.com/watch?v=N2HJq62qP9M) - the official ETG animation: process on the fly in one pass (stretch).
+- [KickCAT](https://github.com/leducp/KickCAT) - the open EtherCAT stack; `simulated_bus` is the slave without hardware (stretch).
 - The [resource bank](./Z-resources-bank.md) - OPC-UA quick nodes, MQTT cheat sheet.
 
 ---
 
 ## 📎 Appendix A - the study
 
-Read when a round makes you want it.
+Read when a task makes you want it.
 
 **Modbus (1979).** An application-layer protocol at OSI layer 7: master/slave (client/server) polling over a register-based data model - coils and discrete inputs are bits, input and holding registers are 16-bit words. **Modbus RTU** runs over RS-485 with a CRC16 and a slave address; **Modbus TCP** keeps the same PDU and wraps it in TCP/502 with a transaction ID. A register has no name, unit, timestamp or quality - that is the gap every wrapper fills.
 

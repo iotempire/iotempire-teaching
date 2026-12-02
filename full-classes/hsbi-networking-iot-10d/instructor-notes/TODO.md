@@ -327,6 +327,8 @@
       closes with an exchange/evidence task. “Stage”, “Round”, and “Studio” retire as activity
       names. Do not rename by hand mid-run; fold it into the next module revision so students meet
       one vocabulary across the three workbooks.
+      **Status 2026-12-02:** Modules 1, 3–9 use Task (5 and 6 renamed this run); Module 2 is the
+      last one to migrate.
 
 ## Deliberately not in this TODO
 

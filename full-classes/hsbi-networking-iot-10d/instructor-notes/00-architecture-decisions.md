@@ -709,15 +709,15 @@ Module 3 is the pilot. The other modules keep their current labels until they ar
 next revised; do not mass-rename mid-run. D6's challenge → practice → theory →
 discussion rhythm is unchanged — only the label of the work unit changes.
 
-**Consequences.** Module 3 reads differently from Modules 1–2 and 4–7 until they are
-migrated. That is visible and intentional; a glossary is better than a mass rename
+**Consequences.** Module 2 still carries the old labels until it is revised; everything else
+uses Task. That is visible and intentional; a glossary is better than a mass rename
 that hides the work. The syllabus already says “task”, so the student-facing
 vocabulary and the assessment language agree.
 
 **Alternatives rejected.** Keeping Stage/Round/Studio with a glossary; renaming all
 modules by hand mid-run; one flat task list without subtasks.
 
-**Evidence.** [`AGENTS.md`](../../../AGENTS.md); Sensors D21; Module 3; Module 5 (one linear task, four unnumbered moves, 2026-12-02).
+**Evidence.** [`AGENTS.md`](../../../AGENTS.md); Sensors D21; Module 3; Module 5 (one linear task, four unnumbered moves, 2026-12-02); Module 6 (four tasks, 2026-12-02).
 
 <a id="d20"></a>
 ### D20 — Timetable in school hours; every slot is studio time
