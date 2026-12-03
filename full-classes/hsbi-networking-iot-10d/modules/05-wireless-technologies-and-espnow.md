@@ -117,10 +117,7 @@ Use the numbers from the two videos. If you need one more, look it up and say wh
 
 You can try this on your own, based on the example source linked below. However, the sketch is already written. It subscribes to `<NODE_NAME>/led/set` and fills the screen with the color named in the message; button A is published to `<NODE_NAME>/button` and you find it in `module5-lab/screen-mqtt/`. Again, feel free to design it yourself, prompt it yourself, or make your own directory somewhere and copy its content from screen-mqtt.
 
-1. In `module5-lab/screen-mqtt/` (next to this module in the workbook - the [lab card](./module5-lab/README.md) has the full setup), copy `include/secrets.h.example` to `include/secrets.h` and replace the example values: `pod14` with your pod, `wifipassword` with the one on your router, `192.168.14.1` with its address, and `stick-a` with your node name. If you just copy the code, take a look at it and try to understand - explain it to each other in the pod. Consider trying to prompt it. For example:
-
-   > *"Here is a working M5StickS3 sketch for PlatformIO [paste `module5-lab/screen-mqtt/src/main.cpp`]. Explain it in five sentences: which lines join the Wi-Fi, which connect to the broker, what runs when a message arrives, and where the screen color is set. Then name the lines I would change to make it listen on `lab/led/set` instead of `<NODE_NAME>/led/set`."*
-
+1. In `module5-lab/screen-mqtt/` (next to this module in the workbook - the [lab card](./module5-lab/README.md) has the full setup), copy `include/secrets.h.example` to `include/secrets.h` and replace the example values: `pod14` with your pod, `wifipassword` with the one on your router, `192.168.14.1` with its address, and `stick-a` with your node name. If you just copy the code, take a look at it and try to understand - explain it to each other in the pod.
 2. `pio run -t upload`, from that folder. If the upload cannot find the board, hold the side reset about 2 s until the green status LED blinks, then retry. Still running M5's factory demo? `pio run -t erase` first.
 3. From the laptop: `mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green`. The message arrives and the sketch fills the screen green. Try `blue`, `white`, `off`.
 4. Press button A and watch `mosquitto_sub -h 192.168.14.1 -v -t 'stick-a/#'`.
