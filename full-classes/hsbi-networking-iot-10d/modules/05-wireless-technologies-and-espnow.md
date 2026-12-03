@@ -130,7 +130,7 @@ You can try this on your own, based on the example source linked below. However,
 <a id="task-2-prompt"></a>
 
 <details>
-<summary>Task 2 prompt - build the screen sketch from scratch</summary>
+<summary>Task 2 prompt - if you like to use an agent to build the screen sketch from scratch</summary>
 
 ```text
 Set up a PlatformIO Arduino project in this empty folder for an M5StickS3 (ESP32-S3). Use platform = espressif32@6.12.0, board = esp32-s3-devkitc-1, framework = arduino, board_build.partitions = default_8MB.csv, board_build.arduino.memory_type = qio_opi, and the build flags -DESP32S3 -DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue -DARDUINO_USB_CDC_ON_BOOT=1 -DARDUINO_USB_MODE=1. Add lib_deps = m5stack/M5Unified, m5stack/M5PM1, 256dpi/MQTT and monitor_speed = 115200. Read Wi-Fi SSID, password, broker host, port and node name from include/secrets.h; also create include/secrets.h.example and a .gitignore for .pio/ and secrets.h.
@@ -177,7 +177,7 @@ Both boards join the pod Wi-Fi on purpose: ESP-NOW and Wi-Fi share one radio, so
 <a id="task-3-prompt"></a>
 
 <details>
-<summary>Task 3 prompt - build the pair from scratch</summary>
+<summary>Task 3 prompt - if you like to use an agent to build the pair from scratch</summary>
 
 ```text
 Add two PlatformIO Arduino projects for the M5StickS3 in this folder: espnow-sender and espnow-receiver. Use the same board configuration as the screen sketch (platform = espressif32@6.12.0, board = esp32-s3-devkitc-1, board_build.partitions = default_8MB.csv, board_build.arduino.memory_type = qio_opi, USB CDC on boot, m5stack/M5Unified and m5stack/M5PM1). Keep Wi-Fi, broker and node name in include/secrets.h, and add PEER_MAC to the sender.
@@ -252,7 +252,7 @@ Your instructor solders DS18B20 probes to Grove protoboards with a 4.7 kOhm pull
 <a id="task-6-prompt"></a>
 
 <details>
-<summary>Task 6 prompt - build the temperature sketch from scratch</summary>
+<summary>Task 6 prompt - if you like to use an agent to build the temperature sketch from scratch</summary>
 
 ```text
 Create a PlatformIO Arduino project in this folder for the M5StickS3 that reads a DS18B20 on GPIO9 (the Grove yellow line) with paulstoffregen/OneWire and milesburton/DallasTemperature. Use the same board configuration as the other projects in this lab (espressif32@6.12.0, esp32-s3-devkitc-1, 8 MB partitions, qio_opi, USB CDC, m5stack/M5Unified, m5stack/M5PM1, 256dpi/MQTT).
@@ -287,7 +287,7 @@ Wrong, vague or over-confident answers go into `## Study log`.
 
 ## 🔁 Curiosities
 
-No ritual. Collect the odd bits in `## Study log` and say them out loud - a frame that arrived twice, a channel that moved by itself, a latency number that was a timer artefact.
+Collect the odd bits in `## Study log` and say them out loud - a frame that arrived twice, a channel that moved by itself, a latency number that was a timer artefact.
 
 ## ✅ Evidence
 
