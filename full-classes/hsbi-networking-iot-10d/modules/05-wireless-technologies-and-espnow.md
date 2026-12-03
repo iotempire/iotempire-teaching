@@ -127,6 +127,36 @@ You can try this on your own, based on the example source linked below. However,
 
 **Log it.** The command that turned the screen green, the button message, and the error you produced.
 
+<a id="task-2-prompt"></a>
+
+<details>
+<summary>Task 2 prompt - build the screen sketch from scratch</summary>
+
+```text
+Set up a PlatformIO Arduino project in this empty folder for an M5StickS3 (ESP32-S3). Use platform = espressif32@6.12.0, board = esp32-s3-devkitc-1, framework = arduino, board_build.partitions = default_8MB.csv, board_build.arduino.memory_type = qio_opi, and the build flags -DESP32S3 -DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue -DARDUINO_USB_CDC_ON_BOOT=1 -DARDUINO_USB_MODE=1. Add lib_deps = m5stack/M5Unified, m5stack/M5PM1, 256dpi/MQTT and monitor_speed = 115200. Read Wi-Fi SSID, password, broker host, port and node name from include/secrets.h; also create include/secrets.h.example and a .gitignore for .pio/ and secrets.h.
+
+In src/main.cpp, use M5Unified: connect to Wi-Fi, show the IP on screen, connect to the broker, subscribe to <node>/led/set, and fill the screen with the color in the payload (red, green, blue, yellow, white; "off" is black). Publish <node>/button = "pressed" when button A is pressed, and show the connection state and the last command on screen. Reconnect if Wi-Fi or MQTT drops.
+
+Verify with pio run. Then tell me how to upload (pio run -t upload), how to enter download mode on the M5StickS3 if no port appears, and how to erase old firmware.
+```
+
+</details>
+
+<a id="recovery-prompt"></a>
+
+<details>
+<summary>If the prepared sketch fails - recovery prompt</summary>
+
+```text
+This is my PlatformIO project for an M5StickS3: platformio.ini, src/main.cpp and include/secrets.h.example are below, and this is the exact error: [paste]. Find the cause and give me the corrected files in full, plus a list of what you changed. Do not simplify the behavior; keep Wi-Fi, MQTT, ESP-NOW and the pins as they are. If the error is about the port or the upload, give me the download-mode steps for the M5StickS3 and the pio run -t erase command.
+
+[platformio.ini]
+[src/main.cpp]
+[include/secrets.h.example]
+```
+
+</details>
+
 ### ★ Task 3 - Two boards, one frame
 
 **Proves:** Goal 3 · **Produces:** both MACs, a counter arriving on the second screen, and three errors you produced on purpose.
@@ -144,6 +174,26 @@ Both boards join the pod Wi-Fi on purpose: ESP-NOW and Wi-Fi share one radio, so
 
 **Log it.** Both MACs, the serial output of both boards, and the three errors.
 
+<a id="task-3-prompt"></a>
+
+<details>
+<summary>Task 3 prompt - build the pair from scratch</summary>
+
+```text
+Add two PlatformIO Arduino projects for the M5StickS3 in this folder: espnow-sender and espnow-receiver. Use the same board configuration as the screen sketch (platform = espressif32@6.12.0, board = esp32-s3-devkitc-1, board_build.partitions = default_8MB.csv, board_build.arduino.memory_type = qio_opi, USB CDC on boot, m5stack/M5Unified and m5stack/M5PM1). Keep Wi-Fi, broker and node name in include/secrets.h, and add PEER_MAC to the sender.
+
+Both boards join the same Wi-Fi access point, because ESP-NOW and Wi-Fi share one radio and the AP fixes the channel.
+
+Sender: every second send a struct { uint32_t seq; uint8_t pressed; float celsius; } with esp_now_send to PEER_MAC; add the peer with esp_now_add_peer and peer.channel = 0; button A sends immediately.
+Receiver: register the receive callback with the arduino-esp32 2.x signature void onRecv(const uint8_t *mac, const uint8_t *data, int len), print its own MAC at boot, and show the counter and the pressed flag on screen.
+
+Verify both with pio run. Tell me how to flash them, and what to check if the receiver shows nothing: same channel, correct PEER_MAC, and the download-mode steps.
+```
+
+</details>
+
+If it fails, the [recovery prompt](#recovery-prompt) applies the same way.
+
 ### ★ Task 4 - Bridge and measure
 
 **Proves:** Goal 4 · **Produces:** the frame as MQTT and two latency numbers.
@@ -156,6 +206,21 @@ Both boards join the pod Wi-Fi on purpose: ESP-NOW and Wi-Fi share one radio, so
 **Source (verified 2026-11-30):** [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - why the channel you share is the variable behind the ESP-NOW half of the measurement (page updated 2025-08, now under Oscium).
 
 **Log it.** The bridge message, the two numbers, and the method behind them.
+
+<a id="task-4-prompt"></a>
+
+<details>
+<summary>Task 4 prompt - add the bridge from scratch</summary>
+
+```text
+Start from the working espnow-receiver project in this folder and add MQTT to it. Connect to the broker from include/secrets.h, publish every received ESP-NOW frame as JSON to <node>/espnow, and subscribe to espnow/button. When a frame arrives over ESP-NOW the screen turns green; when a message arrives on espnow/button it turns blue. Keep network calls out of the radio callback: copy the frame into a global and publish from loop(). Reconnect if the broker drops.
+
+Verify with pio run, then give me the two mosquitto_sub commands to watch both paths.
+```
+
+</details>
+
+If it fails, the [recovery prompt](#recovery-prompt) applies the same way.
 
 ### ◇ Task 5 (Stretcher) - Walk the LoRa boards out of the building
 
@@ -183,6 +248,23 @@ Your instructor solders DS18B20 probes to Grove protoboards with a 4.7 kOhm pull
 **Source (verified 2026-12-02):** [DS18B20 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf) - 9 to 12 bit resolution, the 4.7 kOhm bus pull-up, and the conversion time that sets your sampling interval.
 
 **Log it.** The reading, the time to react to your hand, and the interval you chose.
+
+<a id="task-6-prompt"></a>
+
+<details>
+<summary>Task 6 prompt - build the temperature sketch from scratch</summary>
+
+```text
+Create a PlatformIO Arduino project in this folder for the M5StickS3 that reads a DS18B20 on GPIO9 (the Grove yellow line) with paulstoffregen/OneWire and milesburton/DallasTemperature. Use the same board configuration as the other projects in this lab (espressif32@6.12.0, esp32-s3-devkitc-1, 8 MB partitions, qio_opi, USB CDC, m5stack/M5Unified, m5stack/M5PM1, 256dpi/MQTT).
+
+Read the sensor every 2 seconds, show the temperature and the MQTT state on screen, and publish the value as a plain number with two decimals to <node>/temp. Read Wi-Fi, broker and node name from include/secrets.h. Handle a missing sensor (reading -127) without crashing.
+
+Verify with pio run, and give me the wiring check: data, GND, 3.3 V, and the 4.7 kOhm pull-up.
+```
+
+</details>
+
+If it fails, the [recovery prompt](#recovery-prompt) applies the same way.
 
 ## Ask an LLM - then verify
 
