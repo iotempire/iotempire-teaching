@@ -21,15 +21,17 @@ the two paths: green = the ESP-NOW frame, blue = the same press through the brok
 
 Start this before the lecture, it downloads in the background.
 
+Install the CLI once per laptop - skip this if `pio --version` already works:
+
 ```sh
-uv venv --python 3.14
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-uv pip install platformio
+uv tool install --with pip platformio
+uv tool update-shell          # then restart the shell
+pio --version                 # an existing pio on PATH is also fine
 cd screen-mqtt
-pio run                          # compile only - pulls the ESP32-S3 toolchain
+pio run                       # compile only - pulls the ESP32-S3 toolchain
 ```
 
-`pio run` needs no board. Python 3.14 is fine: current PlatformIO Core has no upper bound, and 6.1.18 was verified on 3.14.10 when these sketches were compiled (2026-12-02). Older forum posts still say 3.13 - that advice predates the fix.
+`pio run` needs no board. Python 3.14 is fine: current PlatformIO Core (6.2.0) has no upper bound, and these sketches were compiled with it on 3.14.10 (2026-12-02). Older forum posts still say 3.13 - that advice predates the fix.
 
 On Linux you may see a `99-platformio-udev.rules` warning; if the board is not found later,
 install the rules once:

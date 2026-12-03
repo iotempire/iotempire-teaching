@@ -10,15 +10,17 @@
 
 Before the lecture, and while it runs: one laptop per pod installs the toolchain. The download is the long pole of the day, so start it now.
 
+Install the CLI once per laptop - skip it if `pio --version` already works:
+
 ```sh
-uv venv --python 3.14
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-uv pip install platformio
+uv tool install --with pip platformio
+uv tool update-shell          # then restart the shell
+pio --version                 # an existing pio on PATH is also fine
 cd module5-lab/screen-mqtt
-pio run                          # compile only - pulls the ESP32-S3 toolchain
+pio run                       # compile only - pulls the ESP32-S3 toolchain
 ```
 
-`pio run` needs no board. The [lab's flash card](./module5-lab/README.md) carries the udev rule for Linux, the download-mode trick and the troubleshooting table.
+No `uv`? [Install it first](./Z-resources-bank.md#python-environment-with-uv-optional). No serial port? The [PlatformIO section](./Z-resources-bank.md#platformio-cli-and-the-sticks3) has udev, `dialout` and the download-mode trick; the [lab's flash card](./module5-lab/README.md) has the troubleshooting table.
 
 ## 🧑‍🏫 Ask the prof
 

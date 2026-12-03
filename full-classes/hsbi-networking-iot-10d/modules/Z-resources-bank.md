@@ -98,6 +98,31 @@ uv run python iot_bridge.py
 
 > Commit `pyproject.toml` and `uv.lock`; never commit `.venv/`. If you only use Node-RED and the shell, you can skip this section - but do not mix a global `pip install` into the lab instructions.
 
+<a id="platformio-cli-and-the-sticks3"></a>
+## 🔧 PlatformIO CLI and the StickS3
+
+Module 5 needs the PlatformIO CLI. Install it **once per laptop**, not per project - skip this if `pio --version` already works:
+
+```sh
+uv tool install --with pip platformio
+uv tool update-shell          # then restart the shell
+pio --version                 # an existing pio on PATH is also fine
+```
+
+No `uv`? [Install it first](#python-environment-with-uv-optional). Python 3.14 is fine: current PlatformIO Core (6.2.0) has no upper bound, and the Module 5 sketches were compiled with 6.2.0 on 3.14.10 (2026-12-02). The old `ModuleNotFoundError: No module named 'cgi'` came from PlatformIO's vendored bottle; the current stack resolves bottle 0.13.5 and does not hit it.
+
+**The board is an M5StickS3.** It is not an official PlatformIO board: the lab ships `platform = espressif32@6.12.0` with `board = esp32-s3-devkitc-1`, 8 MB partitions, `qio_opi` and M5Unified. Do not change the platform line - the ESP-NOW callback in the lab uses the arduino-esp32 2.x signature.
+
+**Serial port.**
+
+| System | What to do |
+|---|---|
+| Linux | Your user in `dialout`, plus the PlatformIO udev rules (one `curl` in the [Module 5 lab](./module5-lab/README.md#1-one-laptop-per-pod-the-toolchain)) |
+| Windows 10/11 | Nothing for the S3 - it is native USB CDC. A Plus/Plus2 needs the CP210x or CH9102 driver |
+| macOS | Nothing for the S3; if the port stays invisible, `admin`/`wheel` membership |
+
+`pio device list` shows what the OS sees. **Download mode:** hold the side reset about 2 s until the green status LED blinks, then upload. If the board still runs M5's factory demo, `pio run -t erase` first.
+
 <a id="pre-class-videos-by-module"></a>
 ## 🎥 Pre-Class Videos by Module
 
