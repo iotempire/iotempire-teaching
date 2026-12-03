@@ -55,9 +55,13 @@ Theory first, then hardware: **watch and compute, answer** (Task 1), then **flas
 
 **Proves:** Goals 1–2 · **Produces:** two things in `## Study log`: one computed link budget, then the four job answers.
 
-1. Watch together [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) at 1.5x with German subtitles, and take keywords for two questions: *what does LoRa buy with its link budget, and what does it pay for it?* and *what is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?*
+1. Watch together [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) at 1.5x with German subtitles, and take keywords for two questions: 
+    - *What does LoRa buy with its link budget, and what does it pay for it?*
+    - *What is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?*
 2. One minute, no video: answer both from your keywords in `## Study log`.
-3. Watch together [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) at 1.5x, with two more questions: *which problem does ESP-NOW simply not have, and which one does it hand you instead?* and *the budget is about 155 dB - what does the signal spend it on between the transmitter and the receiver? Name the losses and the gains.*
+3. Watch together [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) at 1.5x, with two more questions: 
+    - *Which problem does ESP-NOW simply not have, and which one does it hand you instead?*
+    - *The budget is about 155 dB - what does the signal spend it on between the transmitter and the receiver? Name the losses and the gains.*
 4. One minute, no video: answer both new questions from your keywords in `## Study log`.
 
 **Compute one link budget.** #112 gave you the terms and #172 the comparison: LoRa is the exciting answer, ESP-NOW is the easy one, and the greenhouse needs both. Now use the terms on one job:
@@ -105,7 +109,7 @@ Use the numbers from the two videos. If you need one more, look it up and say wh
 
 **⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
 
-> **Actually, highly experimental.** Even more than usual. The hands-on half is a first run: bugs and errors are expected and they are part of the fun. When something breaks, read the error, try the prompts under [Ask an LLM](#ask-an-llm---then-verify), and log it. A second pre-flashed board and an M5StickC Plus are the fallbacks.
+> **Actually, highly experimental.** Even more than usual. The hands-on half is a first run: bugs and errors are expected and they are part of the fun. When something breaks, read the error, try the prompts under [Ask an LLM](#ask-an-llm---then-verify), and log it. (Some M5StickC Plus are available for fallback).
 
 ### ★ Task 2 - First contact: the screen obeys MQTT
 
