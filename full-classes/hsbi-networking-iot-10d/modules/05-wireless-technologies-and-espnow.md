@@ -115,11 +115,11 @@ Use the numbers from the two videos. If you need one more, look it up and say wh
 
 **Proves:** Goals 2 and 4, first half · **Produces:** a board that turns green from `mosquitto_pub`, and a button press in the broker.
 
-The StickS3 has no user LED - the screen is the output, and that is enough.
+You can try this on your own if based on teh example source linked below. However, the sketch is already written. It subscribes to `<NODE_NAME>/led/set` and fills the screen with the colour named in the message; button A is published to `<NODE_NAME>/button` and you find it in `module5-lab/screen-mqtt/`. Again, feel free to design it yourself, prompt it yourself, or make yoru own directory somewhere and copy its content from screen-mqtt.
 
-1. Copy `include/secrets.h.example` to `include/secrets.h` in `module5-lab/screen-mqtt/`; set the pod Wi-Fi, the broker and `NODE_NAME` (`stick-a`).
-2. `pio run -t upload`. If the upload cannot find the board, hold the side reset about 2 s until the green status LED blinks, then retry. Still running M5's factory demo? `pio run -t erase` first.
-3. From the laptop: `mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green`. The screen turns green. Try `blue`, `white`, `off`.
+1. In `module5-lab/screen-mqtt/` (next to this module in the workbook - the [lab card](./module5-lab/README.md) has the full setup), copy `include/secrets.h.example` to `include/secrets.h` and replace the example values: `pod14` with your pod, `wifipassword` with the one on your router, `192.168.14.1` with its address, and `stick-a` with your node name.
+2. `pio run -t upload`, from that folder. If the upload cannot find the board, hold the side reset about 2 s until the green status LED blinks, then retry. Still running M5's factory demo? `pio run -t erase` first.
+3. From the laptop: `mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green`. The message arrives and the sketch fills the screen green. Try `blue`, `white`, `off`.
 4. Press button A and watch `mosquitto_sub -h 192.168.14.1 -v -t 'stick-a/#'`.
 5. Break it once: wrong topic, wrong broker IP, or wrong password - note what the board and the laptop each show.
 
