@@ -87,6 +87,7 @@ records short; link to the artefact instead of pasting it.
 | [D28](#d28) | The class says it is an experiment; the blackboard questions live in the instructor note | accepted | Module 5, [`ask-the-prof.md`](./ask-the-prof.md) |
 | [D29](#d29) | IoTempower is one framework, not the curriculum; sustainability is a mention (reuse, not procurement) | accepted | Module 7, Appendix A |
 | [D30](#d30) | Screen the LoRa videos in class; the link budget is the exercise | accepted | Module 5, first move |
+| [D31](#d31) | Module 5 ships the code; students flash and change constants | accepted | Module 5, [`modules/module5-lab/`](../modules/module5-lab/README.md) |
 
 ## 1. Provenance — how this class came to be
 
@@ -1008,6 +1009,23 @@ re-bundle cycle that comes with it.
 
 **Revisit when** a cohort does the pre-work (then flip it back and spend the block on the build), or when the videos go offline.
 
+<a id="d31"></a>
+### D31 - Module 5 ships the code; students flash and change constants
+
+**Decision.** The hands-on half of Module 5 is four prepared PlatformIO projects in [`modules/module5-lab/`](../modules/module5-lab/README.md): `screen-mqtt`, `espnow-sender`, `espnow-receiver` (with the MQTT bridge behind `#define BRIDGE`), and `ds18b20`. Students copy `secrets.h.example` to `secrets.h`, set Wi-Fi, broker and node name (plus the receiver MAC on the sender), and flash. They do not write the ESP-NOW code. The toolchain (uv + PlatformIO) is installed by **one laptop per pod during the lecture**, not as a task of its own. The board is the M5StickS3, built as `esp32-s3-devkitc-1` with `espressif32@6.12.0`, 8 MB partitions, `qio_opi` and M5Unified; the platform pin is deliberate, because the receive callback in the sketch uses the arduino-esp32 2.x signature.
+
+**Why.** The cohort met IoTempower declaratively in Module 1 and has never written C++ or used PlatformIO. Asking for a sender, a callback and an MQTT client in one block was three new disciplines at once, 16 hours before the session. The learning goals (a raw frame, a bridge, a measured difference) survive without the blank-file start; what the students practise instead is flashing, reading an upload error, changing constants and verifying on two screens.
+
+**The StickS3 has no user LED.** Its only LED is the battery-charge indicator behind the PMIC (M5PM1, I2C `0x6e`, `PYG0_CHG_STAT`), not a GPIO. The screen is the output. The M5StickC Plus is the backup board: `board = m5stick-c`, red LED on GPIO10, active low.
+
+**Consequences.** The module now carries an experimental bar above the hands-on half. Writing code from scratch moves to Module 7 (IoTempower) and to the project. The lab is tracked student material, `secrets.h` is git-ignored, and the four sketches compile against the pinned platform (checked 2026-12-02 on a clean toolchain). Appendix A keeps the small reading copies and points at the lab, which is duplication to trim next run.
+
+**Alternatives rejected.** Writing the sketches in class - no time and no prior C++. Only a demo by the instructor - the goals need the students' hands. A different board (ESP32 MiniKit, Wemos D1) - the StickS3 is what the class owns, and the official M5Stack path works.
+
+**Evidence.** [`modules/module5-lab/`](../modules/module5-lab/), four projects compiled 2026-12-02; Module 5 Tasks 2-4 and 6; the flash card in the lab README.
+
+**Revisit when** the next cohort has PlatformIO experience, or when Module 5 gets a second slot and can afford the blank-file version.
+
 ## 3. Deliberately rejected or retired
 
 These are not "bad ideas we never had". They are alternatives that looked
@@ -1194,5 +1212,6 @@ For a re-creator with access to the instructor's workspace:
 | 2026-11-30 | D28 added: the student-facing opener is two paragraphs (experimental character, AI pressure, Feynman-style blackboard); the question list and format live in [`ask-the-prof.md`](./ask-the-prof.md). Modules 6–9 swept against D26/D27: Module 6 rewritten to four rounds with appendices for the study and the bridge code, Module 7 to four tasks with appendices for the fleet study and the commands, Module 8 de-duplicated, Module 9's evidence list aligned. | Ulno + agent |
 | 2026-11-30 | D29 added: IoTempower is one framework, not the curriculum; sustainability is a mention (Termux on a phone, Pi 4 as a lab server, Pis as fieldbus trainers), not a goal. KickCAT verified on `oldplex01`: `simulated_bus` reaches OPERATIONAL with no hardware; runbook in [`module6-kickcat-lab/`](./module6-kickcat-lab/README.md). | Ulno + agent |
 | 2026-12-02 | D30 added: Module 5 opens with a short lecture and screens the two LoRa videos in class at 1.5x with German auto-subtitles, two keyword rounds and a computed link budget; pre-work rejected for this cohort. Module 5 restructured to one linear task with four moves and an answer log instead of a matrix (D19 evidence); the additional videos moved to Appendix D. | Ulno + agent |
+| 2026-12-02 | D31 added after the Module 5 dry run: the hands-on half ships four prepared PlatformIO projects (`modules/module5-lab/`), students change `secrets.h` and flash; one uv + PlatformIO install per pod runs during the lecture; M5StickS3 built as `esp32-s3-devkitc-1` on the pinned `espressif32@6.12.0`; the board has no user LED (charge LED is on the PMIC), the screen is the output, M5StickC Plus is the backup. Four sketches compiled on a clean toolchain. | Ulno + agent |
 | 2026-11-25 | Module 4 restructured to the instructor's final shape: **four core tasks, no stretchers, no pre-work** — (1) an HTTP endpoint in Node-RED fed by `curl` and then Python, with the "who had to know whom" question as the pivot; (2) the MQTT deep dive — tree without a `pod<NN>` prefix (each pod owns its broker, so the prefix confused more than it taught), QoS 0/1/2, retain, the will, and a closing security question; (3) a little CoAP, laptop-to-laptop first and then through one UDP forward; (4) **the bridges, at least three, one in reverse**, as the centrepiece of the day. The day is explicitly framed as experimental, with under-specified steps and a standing invitation to log what breaks. The topic-prefix discussion survives as a one-line design question in Task 2. | Ulno + agent |
 | 2026-11-25 | Vocabulary fixed in Module 4: **`door` keeps its Module 2 meaning** — a deliberate opening in NAT or firewall (Round 7, "One door") — and is no longer used for protocols or for task options. MQTT, CoAP, a webhook and a bot are **interfaces**, a port forward is a **way in**, and a task option is just an option. The CoAP reference lab went from "two doors" to "two interfaces". | Ulno + agent |

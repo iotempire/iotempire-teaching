@@ -1,0 +1,102 @@
+# Module 5 lab - five prepared sketches
+
+> **Highly experimental.** This is the first run of the hands-on half. Bugs and errors are
+> expected and are part of the fun. If something does not work, read the error, try the prompt in
+> the module's [Ask an LLM](../05-wireless-technologies-and-espnow.md#ask-an-llm---then-verify)
+> section, then the backup at the bottom of this page.
+
+Four projects, all the same board configuration, one `src/main.cpp` each:
+
+| Folder | What it does |
+|---|---|
+| `screen-mqtt/` | Subscribes to `<node>/led/set` and fills the screen; button A publishes `<node>/button` |
+| `espnow-sender/` | Sends a counter to the receiver's MAC once a second; button A sends immediately and publishes `espnow/button` |
+| `espnow-receiver/` | Shows the frame (green); with `#define BRIDGE 1` it also publishes `<node>/espnow` and shows `espnow/button` (blue) |
+| `ds18b20/` | Stretcher: reads the Grove temperature probe and publishes `<node>/temp` |
+
+The StickS3 has **no user LED** - the screen is the output. Green and blue on the receiver are
+the two paths: green = the ESP-NOW frame, blue = the same press through the broker.
+
+## 1. One laptop per pod: the toolchain
+
+Start this before the lecture, it downloads in the background.
+
+```sh
+uv venv --python 3.14
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+uv pip install platformio
+cd screen-mqtt
+pio run                          # compile only - pulls the ESP32-S3 toolchain
+```
+
+`pio run` needs no board. Python 3.14 is fine: current PlatformIO Core has no upper bound, and 6.1.18 was verified on 3.14.10 when these sketches were compiled (2026-12-02). Older forum posts still say 3.13 - that advice predates the fix.
+
+On Linux you may see a `99-platformio-udev.rules` warning; if the board is not found later,
+install the rules once:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules \
+  | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+## 2. The board: M5StickS3 is not an official PlatformIO board
+
+The `platformio.ini` in every folder uses the M5Stack-documented workaround: the generic
+`esp32-s3-devkitc-1` target, 8 MB partitions, `qio_opi` PSRAM, USB CDC on boot, and M5Unified.
+Do not "improve" the `platform` line - it is pinned to `6.12.0` because the ESP-NOW callback in
+`espnow-receiver` uses the arduino-esp32 2.x signature.
+
+- **Upload says `No serial data received`:** the board is not in download mode. Hold the side
+  reset button for about two seconds, release when the green status LED blinks, retry.
+- **It still boots the old M5 demo:** `pio run -t erase && pio run -t upload`.
+- **Monitor stays empty:** close the monitor before uploading, then `pio device monitor`. The
+  port is the USB CDC port, `115200`.
+
+## 3. Your values
+
+In each project, copy `include/secrets.h.example` to `include/secrets.h` and fill in:
+
+- `WIFI_SSID` / `WIFI_PASS` - your pod's 2.4 GHz network,
+- `MQTT_HOST` - usually `192.168.14.1`,
+- `NODE_NAME` - unique inside the pod (`stick-a`, `stick-b`, ...),
+- `PEER_MAC` - only in the sender: the receiver prints its MAC on screen and over serial.
+
+`secrets.h` is git-ignored. Never commit a Wi-Fi password.
+
+## 4. Quick commands
+
+```sh
+pio run -t upload                         # flash the current folder
+pio device monitor                        # 115200, watch the serial output
+
+# from the laptop, against the pod broker
+mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green
+mosquitto_sub -h 192.168.14.1 -v -t '#'
+```
+
+## 5. Troubleshooting, in the order it usually bites
+
+| Symptom | First thing to check |
+|---|---|
+| No port at all | USB cable is data, not charge-only; udev rules (Linux); `pio device list` |
+| `Failed to connect ... No serial data received` | download mode (above); hold reset while the upload starts |
+| Upload works, screen black | `pio device monitor` - is Wi-Fi connecting? Wrong SSID/password shows as a retry loop |
+| MQTT never connects | broker IP, port 1883, and that the router's Mosquitto is running |
+| Screen ignores `mosquitto_pub` | topic must be exactly `<NODE_NAME>/led/set`; check with `mosquitto_sub -t '#'` |
+| ESP-NOW silence | both boards on the same AP/channel; `PEER_MAC` copied from the receiver; antenna not shielded by the case |
+| Receiver shows green but nothing in MQTT | `#define BRIDGE 1`, and `MQTT_HOST` in the receiver's `secrets.h` |
+
+## 6. Backup
+
+- **A second pre-flashed board** from the instructor: it still shows the demo while you fix yours.
+- **M5StickC Plus/Plus2** (ESP32, not S3): `board = m5stick-c`, and it has a real red LED on
+  **GPIO10, active low** (`digitalWrite(10, LOW)` lights it). The code above is for the S3; ask
+  before switching boards.
+
+## 7. DS18B20 stretcher wiring
+
+The instructor solders the probe to a Grove protoboard: **yellow = data (GPIO9)**, black = GND,
+and a **4.7 kOhm** resistor from data to the sensor supply. Power the sensor from **3.3 V**
+(HAT2 pin 13) - a data line pulled to 5 V can damage the ESP32-S3. If a board is labelled 5 V,
+ask first.

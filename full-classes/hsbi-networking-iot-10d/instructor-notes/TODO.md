@@ -52,8 +52,15 @@
       write the minutes to skip and the two or three to replay here - the link-budget arithmetic in
       #112, the ESP-NOW measurements in #172. Verified 2026-12-02; the physics has not moved.
 
-- [ ] **Count the LoRa evaluation boards before the session.** The range walk in Task 2 is written
+- [ ] **Count the LoRa evaluation boards before the session.** The range walk in Task 5 is written
       for 2-4 boards; the whole stretcher depends on them being in the room.
+
+- [ ] **Test the Module 5 lab on real boards before the session.** The four sketches compile on a
+      clean toolchain (2026-12-02), but the upload, the download-mode dance, the ESP-NOW pair on one
+      AP and the green/blue measurement have not run on hardware. Bring two already-flashed spares.
+
+- [ ] **Trim Appendix A in Module 5.** It still carries reading copies of the sketches while the
+      lab is the runnable source. Next run: keep the two callback traps and link the files instead.
 
 ## How to recognise the same problem in another module
 

@@ -2,7 +2,23 @@
 
 [← Back to Module 4](./04-mqtt-and-integration.md) | [Quick module index](./00-index.md) | [Next: Module 6 →](./06-industrial-protocols-and-bridging.md)
 
-**Course placement:** Fri 2026-12-04 - the wireless day. We screen two videos on LoRa, compute one link budget, then build the ESP-NOW chain that makes the answer testable. One task, four moves, **one source each**. Everything to *study* is in the [appendix](#-appendix-b---the-study).
+**Course placement:** Fri 2026-12-04 - the wireless day. The toolchain goes on first (one laptop per pod), then the LoRa lecture and one computed link budget, then three prepared sketches that turn the theory into a working ESP-NOW bridge. Everything to *study* is in the [appendix](#-appendix-b---the-study).
+
+> **Highly experimental.** The hands-on half is a first run: bugs and errors are expected and they are part of the fun. When something breaks, read the error, try the prompts under [Ask an LLM](#ask-an-llm---then-verify), and log it. A second pre-flashed board and an M5StickC Plus are the fallbacks.
+
+## ⚙️ Start here - one laptop per pod
+
+Before the lecture, and while it runs: one laptop per pod installs the toolchain. The download is the long pole of the day, so start it now.
+
+```sh
+uv venv --python 3.14
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+uv pip install platformio
+cd module5-lab/screen-mqtt
+pio run                          # compile only - pulls the ESP32-S3 toolchain
+```
+
+`pio run` needs no board. The [lab's flash card](./module5-lab/README.md) carries the udev rule for Linux, the download-mode trick and the troubleshooting table.
 
 ## 🧑‍🏫 Ask the prof
 
@@ -27,19 +43,19 @@ And remember what the goals are: you have to prove the **learning goals**, not f
 
 Operations manager **Tobias Kern** asks the question the module is built on: *"Which radio fits each job - and what does it cost in range, latency, power and payload?"*
 
-**Done when you can show:** one short answer per job, in your own words · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them. ◇ A LoRa range walk, if the boards are out.
+**Done when you can show:** one short answer per job, in your own words · one board turning a colour from `mosquitto_pub` and a button press in the broker · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them. ◇ A LoRa range walk, or a temperature on the Grove port.
 
-**Constraints.** 2 nodes + 1 router per pod. ESP-NOW and Wi-Fi share the radio: same channel, or the bridge hears nothing. Payload ≤ 250 bytes. No association, no DHCP, no TCP on the ESP-NOW path. Coordinate channels with the other pods.
+**Constraints.** 2 StickS3 boards + 1 router per pod, and one laptop per pod for the toolchain. ESP-NOW and Wi-Fi share the radio: same channel, or the bridge hears nothing. Payload ≤ 250 bytes. No association, no DHCP, no TCP on the ESP-NOW path. Coordinate channels with the other pods. The boards have no user LED - the screen is the output.
 
 ## 🧭 How it runs
 
-One task, in one go: **watch and compute, answer, send and bridge, measure**. The moves are in order; if something breaks, fix that move before moving on - a channel mismatch is the usual cause. `◇ Task 2` is the LoRa walk, only when the boards are out.
+Theory first, then hardware: **watch and compute, answer** (Task 1), then **flash, pair, bridge, measure** (Tasks 2-4). Task 1 needs no board. Tasks 2-4 use the prepared sketches in [the lab](./module5-lab/), and you change three values in `secrets.h`, not the program. The `◇` tasks add the LoRa walk and a real sensor. If the toolchain fights back, the flash card and the prompt under [Ask an LLM](#ask-an-llm---then-verify) come first.
 
 ## The Build - **Challenging**
 
 ### ★ Task 1 - Answer the challenge
 
-**Proves:** Goals 1–4 · **Produces:** one computed link budget, four answers from the screening, four job answers in `## Study log` - a list, not a table - and a working chain that makes two of them measurable.
+**Proves:** Goals 1–2 · **Produces:** one computed link budget and four job answers in `## Study log` - a list, not a table.
 
 1. Watch together [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) at 1.5x with German subtitles, and take keywords for two questions: *what does LoRa buy with its link budget, and what does it pay for it?* and *what is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?*
 2. One minute, no video: answer both from your keywords in `## Study log`.
@@ -85,28 +101,55 @@ Use the numbers from the two videos. If you need one more, look it up and say wh
 
 **Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - the ETSI sub-band limits that make sub-GHz a rationed resource (sub-band M, 868.0–868.6 MHz, is 1 %).
 
-**Send a frame, then bridge it to MQTT.** Two boards, no router in the path yet. First light is the frame; the bridge is the same callback with a broker behind it.
+**Log it.** The four screening answers, the computed budget and the four job answers, in `## Study log`, in your own words.
 
-- Print both MACs - snippet in [Appendix A](#-appendix-a---reference-sketches).
-- Sender: `esp_now_init` → add the peer → send a struct. Receiver: `esp_now_register_recv_cb` → print the payload.
-- Break that link three ways and note the exact error each time: forget `add_peer`, put the two boards on different channels, send 300 bytes. *Optional:* see the frame you just sent in the air - [Appendix C](#-appendix-c---sniffer-recipe).
-- Now the bridge: that board joins the pod Wi-Fi, prints its channel, copies each frame into a global, and publishes from `loop()` - the radio callback is not the place to wait for a broker.
-- Verify: `mosquitto_sub -h 192.168.14.1 -v -t 'espnow/#'`. Then break it once: change the router's channel and watch both sides.
+### ★ Task 2 - First contact: the screen obeys MQTT
 
-**Sources (verified 2026-11-30):** [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - the frame format, the peer list, `ESP_ERR_ESPNOW_CHAN` (the error you meet when the channel is wrong), and the rule that the receive callback runs in the Wi-Fi task and must not block. [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client; PubSubClient, still in most tutorials, is unmaintained since 2026 and caps a packet at 256 B, about one ESP-NOW payload including the topic.
+**Proves:** Goals 2 and 4, first half · **Produces:** a board that turns green from `mosquitto_pub`, and a button press in the broker.
 
-**Measure the difference.**
+The StickS3 has no user LED - the screen is the output, and that is enough.
 
-- Button on A drives an LED on B over ESP-NOW. Measure press → light (phone slow-motion, logic analyser, or serial timestamps - **state the method**).
-- Same action over Wi-Fi/MQTT: button → broker → bridge/dashboard → LED.
-- Repeat with the class traffic on. Two numbers, one sentence on what the Wi-Fi path added.
-- What you just measured is **latency** - physical press to physical reaction, not ping. The number is only as good as the method behind it.
+1. Copy `include/secrets.h.example` to `include/secrets.h` in `module5-lab/screen-mqtt/`; set the pod Wi-Fi, the broker and `NODE_NAME` (`stick-a`).
+2. `pio run -t upload`. If the upload cannot find the board, hold the side reset about 2 s until the green status LED blinks, then retry. Still running M5's factory demo? `pio run -t erase` first.
+3. From the laptop: `mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green`. The screen turns green. Try `blue`, `white`, `off`.
+4. Press button A and watch `mosquitto_sub -h 192.168.14.1 -v -t 'stick-a/#'`.
+5. Break it once: wrong topic, wrong broker IP, or wrong password - note what the board and the laptop each show.
 
-**Source (verified 2026-11-30):** [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - why the channel you share is the variable you are measuring (page updated 2025-08, now under Oscium).
+**Source (verified 2026-12-02):** [M5StickS3 documentation](https://docs.m5stack.com/en/core/StickS3) - the board, the pin map and the `platformio.ini`; [arduino-mqtt](https://github.com/256dpi/arduino-mqtt) - the client inside the sketch.
 
-**Log it.** Everything from the four moves in `## Study log`, in your own words: the four answers, the two errors you produced on purpose, and the numbers with their method.
+**Log it.** The command that turned the screen green, the button message, and the error you produced.
 
-### ◇ Task 2 (Stretcher) - Walk the LoRa boards out of the building
+### ★ Task 3 - Two boards, one frame
+
+**Proves:** Goal 3 · **Produces:** both MACs, a counter arriving on the second screen, and three errors you produced on purpose.
+
+Both boards join the pod Wi-Fi on purpose: ESP-NOW and Wi-Fi share one radio, so the same AP is what puts them on the same channel.
+
+1. Flash `espnow-receiver` first. Its MAC and channel are on the screen and in the serial monitor.
+2. Put that MAC into `PEER_MAC` in `espnow-sender/include/secrets.h`, flash the sender, and check that both print the same channel.
+3. Press A: the receiver turns green and the counter runs.
+4. Break it three ways and note the exact error: a wrong `PEER_MAC`, the two boards on different channels, and a payload larger than 250 bytes.
+
+**Source (verified 2026-11-30):** [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - the frame format, the peer list, `ESP_ERR_ESPNOW_CHAN` (the error you meet when the channel is wrong), and the rule that the receive callback runs in the Wi-Fi task and must not block.
+
+*Optional:* see the frame you just sent in the air - [Appendix C](#-appendix-c---sniffer-recipe).
+
+**Log it.** Both MACs, the serial output of both boards, and the three errors.
+
+### ★ Task 4 - Bridge and measure
+
+**Proves:** Goal 4 · **Produces:** the frame as MQTT and two latency numbers.
+
+1. In `espnow-receiver/src/main.cpp` set `#define BRIDGE 1`, add the broker to its `secrets.h`, flash again. `mosquitto_sub -h 192.168.14.1 -v -t '#'` now shows `<node>/espnow` while the sender still sends.
+2. The same button press also goes through the broker: the sender publishes `espnow/button` and the receiver subscribes to it. Green on the screen is ESP-NOW, blue is MQTT.
+3. Film the press at 240 fps (or use serial timestamps - **state the method**). Count the frames from the button to green, and from green to blue.
+4. Two numbers and one sentence: what the broker path adds, and what that would cost in a control loop.
+
+**Source (verified 2026-11-30):** [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - why the channel you share is the variable behind the ESP-NOW half of the measurement (page updated 2025-08, now under Oscium).
+
+**Log it.** The bridge message, the two numbers, and the method behind them.
+
+### ◇ Task 5 (Stretcher) - Walk the LoRa boards out of the building
 
 **Proves:** Goal 1, with a measured number instead of a datasheet. **Produces:** a range log with distance, RSSI, SNR and antenna per position.
 
@@ -118,6 +161,21 @@ Keep the send rate low. The band is rationed to 1 % airtime, so a tight send loo
 
 **Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle), the same 1 % you quoted in the answer list. It applies to you now.
 
+### ◇ Task 6 (Stretcher) - A real sensor on the Grove port
+
+**Produces:** a temperature on the screen and in MQTT.
+
+Your instructor solders DS18B20 probes to Grove protoboards with a 4.7 kOhm pull-up, data on the yellow line. Power the probe from 3.3 V - ask before using a board labelled 5 V, because a data line pulled to 5 V can damage the S3.
+
+1. Flash `ds18b20/`, set `secrets.h`, and watch the value on the screen.
+2. `mosquitto_sub -h 192.168.14.1 -t 'stick-temp/temp'` on the laptop.
+3. Hold the probe in your hand: how many samples until the reading moves? That is the thermal time constant of the probe, not the speed of the sensor.
+4. Optional: put the temperature into the ESP-NOW payload so the receiver shows a real value.
+
+**Source (verified 2026-12-02):** [DS18B20 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf) - 9 to 12 bit resolution, the 4.7 kOhm bus pull-up, and the conversion time that sets your sampling interval.
+
+**Log it.** The reading, the time to react to your hand, and the interval you chose.
+
 ## Ask an LLM - then verify
 
 Treat every answer as a claim to test against your radios.
@@ -126,6 +184,14 @@ Treat every answer as a claim to test against your radios.
 - "Compare ESP-NOW, BLE and LoRaWAN for a coin-cell button that must work for a year. Which numbers change if it reports every 15 minutes?"
 - "What exactly does a Wi-Fi station do between power-on and its first sensor byte - and which of those steps does ESP-NOW skip?"
 - "My ESP-NOW bridge publishes nothing although the receiver prints frames. What are the three most likely causes?"
+
+When the prepared path does not work, this is the fallback - and paste the file, not a description:
+
+- "Here is my `platformio.ini` and the exact error `Failed to connect to ESP32-S3: No serial data received`. The board is an M5StickS3. Give me the three most likely causes and one command to check each."
+- "Here is a working sketch that turns the screen green when it receives `green` on `stick-a/led/set` [paste `module5-lab/screen-mqtt/src/main.cpp`]. Change it so a number from 0 to 255 on the same topic sets the backlight instead. Keep Wi-Fi, MQTT and the button part unchanged, and list the lines you changed."
+- "The upload succeeds, the serial monitor is empty and the screen stays black. Here is the `platformio.ini` and the sketch [paste both]. What are the three most likely causes?"
+
+A working sketch plus one change is the shape that works. If the agent rewrites the whole file, ask it for a diff and check that the Wi-Fi and MQTT blocks are untouched.
 
 Wrong, vague or over-confident answers go into `## Study log`.
 
@@ -136,38 +202,46 @@ No ritual. Collect the odd bits in `## Study log` and say them out loud - a fram
 ## ✅ Evidence
 
 1. The four answers from the screening and your computed link budget, with the term free space leaves out named.
-2. The four answers from the answer move, in your own words, with the unverified number marked.
-3. Both MACs and the serial output from the frame move.
-4. The bridge flow and the MQTT message.
-5. Two latency numbers, the method, and one sentence on the difference.
-6. *Optional:* the pcap (Appendix C) or the LoRa walk log (Task 2).
+2. The four job answers, in your own words, with the unverified number marked.
+3. The command that turned the screen green and the button message in the broker (Task 2).
+4. Both MACs and the serial output of both boards (Task 3).
+5. The bridge message, the two latency numbers and the method (Task 4).
+6. *Optional:* the pcap (Appendix C), the LoRa walk log (Task 5), or the temperature trace (Task 6).
 
 ## 📚 Resources
 
-One verified primary source per move, checked 2026-11-30 unless dated otherwise. If a link rots, say so in `## Study log` - that is a finding, not an excuse.
+One verified primary source per task, checked 2026-11-30 unless dated otherwise. If a link rots, say so in `## Study log` - that is a finding, not an excuse.
 
-**Start here - two videos** (screened in class at 1.5x with German auto-subtitles; questions in the first move).
+**Start here - two videos** (screened in class at 1.5x with German auto-subtitles; questions in Task 1).
 
 - [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) - 2017, link budget and why sub-GHz is rationed.
 - [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) - 2017, the honest comparison.
 
-Then, one per move:
+Then, one per task:
 
-- [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - ETSI sub-bands, 1 % at 868.0–868.6 MHz (the answer list, and Task 2).
-- [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - frames, peers, channel rules, v1.0/v2.0 sizes, callback rules (frame and bridge).
-- [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client, ESP32 example included (bridge).
-- [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - 2.4 GHz overlap; page updated 2025-08 (measure).
-- [sandeepmistry/arduino-LoRa](https://github.com/sandeepmistry/arduino-LoRa) - the smallest point-to-point LoRa sketch (Task 2).
+- [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - ETSI sub-bands, 1 % at 868.0–868.6 MHz (the answer list, and Task 5).
+- [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - frames, peers, channel rules, v1.0/v2.0 sizes, callback rules (Tasks 3-4).
+- [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client, ESP32 example included (Tasks 2 and 4).
+- [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - 2.4 GHz overlap; page updated 2025-08 (Task 4).
+- [The lab](./module5-lab/) - the four runnable projects and the flash card: udev, download mode, troubleshooting (Tasks 2-4 and 6).
+- [M5StickS3 documentation](https://docs.m5stack.com/en/core/StickS3) - the board, the pin map and the official `platformio.ini` (Tasks 2-4).
+- [M5Unified](https://github.com/m5stack/M5Unified) - the library that drives the screen, the power chip and the buttons on every board here.
+- [DS18B20 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf) - resolution, conversion time, the 4.7 kOhm pull-up (Task 6).
+- [sandeepmistry/arduino-LoRa](https://github.com/sandeepmistry/arduino-LoRa) - the smallest point-to-point LoRa sketch (Task 5).
 - [Arduino-ESP32 - ESP-NOW class API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/espnow.html) - the newer `ESP32_NOW.h` wrapper; the sketches here use the C API instead (Appendix A).
 - [Getting Started with ESP-NOW (Random Nerd Tutorials)](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) - written tutorial with a video; the sender/receiver pair is the same shape as Appendix A. *While reading:* which steps does ESP-NOW skip, and why must both boards sit on the same channel?
 - [Appendix D](#-appendix-d---further-watching) - five more videos on LoRa, antennas and range, for after the session.
 - The [resource bank](./Z-resources-bank.md) - capture recipes, MQTT cheat sheet.
 
+**Backup board.** An M5StickC Plus/Plus2 (ESP32, not S3) uses `board = m5stick-c` and has a real red LED on **GPIO10, active low**. The sketches here are written for the S3; ask before switching.
+
 ---
 
 ## 📎 Appendix A - Reference sketches
 
-Check the receive-callback signature against your core: **arduino-esp32 3.x** uses `esp_now_recv_info_t *`, **2.x** uses `const uint8_t *mac`. The C functions used below are documented in ESP-IDF (the ESP-NOW source). arduino-esp32 3.x also ships a newer class API (`ESP32_NOW.h`, `ESP_NOW.begin()`); pick one and do not mix the two.
+**The runnable versions are in [the lab](./module5-lab/)** - the same programs, with the MQTT client in the sender and the bridge behind a flag. What follows is the reading copy: the smallest shape of each piece, for when you want to see what the code on your board does.
+
+One trap before you read: the receive-callback signature depends on the core. The lab pins **arduino-esp32 2.x** (`espressif32@6.12.0`), so it uses `const uint8_t *mac`; **3.x** uses `esp_now_recv_info_t *`. The C functions are documented in ESP-IDF (the ESP-NOW source). arduino-esp32 3.x also ships a class API (`ESP32_NOW.h`, `ESP_NOW.begin()`); pick one and do not mix the two.
 
 **MAC printer**
 
@@ -308,7 +382,7 @@ Read this **when a move makes you want it**, not before.
 
 ## 📎 Appendix D - further watching
 
-Not required. These are for the evening when LoRa or the antennas got interesting, or for the stretcher walk in Task 2. All from Andreas Spiess, all still online (checked 2026-12-02).
+Not required. These are for the evening when LoRa or the antennas got interesting, or for the stretcher walk in Task 5. All from Andreas Spiess, all still online (checked 2026-12-02).
 
 - [#296 LoRa propagation, range, antennas and link budget](https://www.youtube.com/watch?v=BOc3N3Yl38o) - a recorded stage talk; the slow version of the arithmetic from #112, with propagation and antennas on top.
 - [#182 ESP32 LoRa boards: what you need to know before you buy](https://www.youtube.com/watch?v=CJNq2I_PDHQ) (2018) - the ESP32, the transceiver, the antenna and the power management, judged as a buyer.
