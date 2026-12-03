@@ -4,8 +4,6 @@
 
 **Course placement:** Fri 2026-12-04 - the wireless day. The toolchain goes on first (one laptop per pod), then the LoRa lecture and one computed link budget, then three prepared sketches that turn the theory into a working ESP-NOW bridge. Everything to *study* is in the [appendix](#-appendix-b---the-study).
 
-> **Highly experimental.** The hands-on half is a first run: bugs and errors are expected and they are part of the fun. When something breaks, read the error, try the prompts under [Ask an LLM](#ask-an-llm---then-verify), and log it. A second pre-flashed board and an M5StickC Plus are the fallbacks.
-
 ## ⚙️ Start here - one laptop per pod
 
 Before the lecture, and while it runs: one laptop per pod installs the toolchain. The download is the long pole of the day, so start it now.
@@ -37,8 +35,6 @@ And remember what the goals are: you have to prove the **learning goals**, not f
 3. Send ESP-NOW frames and name what the stack skipped.
 4. Bridge ESP-NOW into MQTT and measure the difference against Wi-Fi/MQTT.
 
-**⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
-
 ## 📖 The Challenge - The Greenhouse With Too Many Radios
 
 **Klimapark GmbH** runs polytunnels. Agronomist **Dr. Elif Kaya** wants soil moisture and temperature in three tunnels, a gate controller at the far end, and a battery button for the night crew. The first proposal uses Wi-Fi for everything: the far nodes drop out, the button eats a coin cell in a week, the gate reacts in seconds.
@@ -51,20 +47,20 @@ Operations manager **Tobias Kern** asks the question the module is built on: *"W
 
 ## 🧭 How it runs
 
-Theory first, then hardware: **watch and compute, answer** (Task 1), then **flash, pair, bridge, measure** (Tasks 2-4). Task 1 needs no board. Tasks 2-4 use the prepared sketches in [the lab](./module5-lab/), and you change three values in `secrets.h`, not the program. The `◇` tasks add the LoRa walk and a real sensor. If the toolchain fights back, the flash card and the prompt under [Ask an LLM](#ask-an-llm---then-verify) come first.
+Theory first, then hardware: **watch and compute, answer** (Task 1), then **flash, pair, bridge, measure** (Tasks 2-4). Task 1 needs no board. Tasks 2-4 use the prepared sketches in [the lab](./module5-lab/), and you change three values in `secrets.h`, not the program.
 
 ## The Build - **Challenging**
 
 ### ★ Task 1 - Answer the challenge
 
-**Proves:** Goals 1–2 · **Produces:** one computed link budget and four job answers in `## Study log`
+**Proves:** Goals 1–2 · **Produces:** two things in `## Study log`: one computed link budget, then the four job answers.
 
 1. Watch together [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) at 1.5x with German subtitles, and take keywords for two questions: *what does LoRa buy with its link budget, and what does it pay for it?* and *what is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?*
 2. One minute, no video: answer both from your keywords in `## Study log`.
 3. Watch together [#172 ESP32/ESP8266 point-to-point (ESP-NOW), compared with LoRa](https://www.youtube.com/watch?v=6NsBN42B80Q) at 1.5x, with two more questions: *which problem does ESP-NOW simply not have, and which one does it hand you instead?* and *the budget is about 155 dB - what does the signal spend it on between the transmitter and the receiver? Name the losses and the gains.*
 4. One minute, no video: answer both new questions from your keywords in `## Study log`.
 
-**Compute one link budget.** #112 gave you the terms and #172 the comparison; the tension is the point - LoRa is the exciting answer, ESP-NOW is the easy one, and the greenhouse needs both. Now use the terms on one job:
+**Compute one link budget.** #112 gave you the terms and #172 the comparison: LoRa is the exciting answer, ESP-NOW is the easy one, and the greenhouse needs both. Now use the terms on one job:
 
 ```text
 P_tx      : 14 dBm     the usual ceiling in EU868; check your board and sub-band
@@ -79,11 +75,11 @@ If you feel a formula is missing here, your feeling is right - it is not far. [V
 
 Free space at 868 MHz costs about 91 dB for the first kilometre and 6 dB more for every doubling. Subtract the first kilometre from your margin and count the doublings you can still afford.
 
-Write one sentence: if that comes out in the hundreds of kilometres, you have found the model's blind spot, not the range. Which term does free space leave out, and why does your answer list say 2–15 km?
+Write one sentence: if that comes out in the hundreds of kilometres, you have found the model's blind spot, not the range. Which term does free space leave out, and why is the honest answer 2–15 km instead of hundreds?
 
 **Source (verified 2026-12-02):** the two videos; the path-loss formula is standard RF arithmetic (worked through in [Appendix B](#-appendix-b---the-study)), and [Appendix D](#-appendix-d---further-watching) has the long version.
 
-**Answer the four jobs as a list.** Two lines that matter: the radio you pick, and the constraint that decided it. The template adds two more for the honest part.
+**Write the four job answers.** Two lines that matter: the radio you pick, and the constraint that decided it.
 
 - soil moisture in a tunnel
 - the gate at the far end
@@ -106,6 +102,10 @@ Use the numbers from the two videos. If you need one more, look it up and say wh
 **Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - the ETSI sub-band limits that make sub-GHz a rationed resource (sub-band M, 868.0–868.6 MHz, is 1 %).
 
 **Log it.** The four screening answers, the computed budget and the four job answers, in `## Study log`, in your own words.
+
+**⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
+
+> **Actually, highly experimental.** Even more than usual. The hands-on half is a first run: bugs and errors are expected and they are part of the fun. When something breaks, read the error, try the prompts under [Ask an LLM](#ask-an-llm---then-verify), and log it. A second pre-flashed board and an M5StickC Plus are the fallbacks.
 
 ### ★ Task 2 - First contact: the screen obeys MQTT
 
@@ -163,7 +163,7 @@ Log per position: distance, RSSI, SNR, antenna in use. Then answer in one senten
 
 Keep the send rate low. The band is rationed to 1 % airtime, so a tight send loop is a duty-cycle violation, not a range test. Any point-to-point example works ([sandeepmistry/arduino-LoRa](https://github.com/sandeepmistry/arduino-LoRa), or RadioHead `RH_RF95`); keep it to a counter plus RSSI.
 
-**Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle), the same 1 % you quoted in the answer list. It applies to you now.
+**Source (verified 2026-11-30):** [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle), the same 1 % you quoted in the four job answers. It applies to you now.
 
 ### ◇ Task 6 (Stretcher) - A real sensor on the Grove port
 
@@ -223,7 +223,7 @@ One verified primary source per task, checked 2026-11-30 unless dated otherwise.
 
 Then, one per task:
 
-- [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - ETSI sub-bands, 1 % at 868.0–868.6 MHz (the answer list, and Task 5).
+- [The Things Network - Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle) - ETSI sub-bands, 1 % at 868.0–868.6 MHz (the four answers, and Task 5).
 - [ESP-IDF - ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html) - frames, peers, channel rules, v1.0/v2.0 sizes, callback rules (Tasks 3-4).
 - [arduino-mqtt (lwmqtt)](https://github.com/256dpi/arduino-mqtt) - the maintained MQTT client, ESP32 example included (Tasks 2 and 4).
 - [MetaGeek - Why channels 1, 6 and 11](https://www.metageek.com/training/resources/why-channels-1-6-11) - 2.4 GHz overlap; page updated 2025-08 (Task 4).
