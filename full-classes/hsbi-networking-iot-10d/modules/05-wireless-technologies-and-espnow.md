@@ -57,7 +57,7 @@ Theory first, then hardware: **watch and compute, answer** (Task 1), then **flas
 
 ### ★ Task 1 - Answer the challenge
 
-**Proves:** Goals 1–2 · **Produces:** one computed link budget and four job answers in `## Study log` - a list, not a table.
+**Proves:** Goals 1–2 · **Produces:** one computed link budget and four job answers in `## Study log`
 
 1. Watch together [#112 LoRa / LoRaWAN De-Mystified](https://www.youtube.com/watch?v=hMOwbNUpDQA) at 1.5x with German subtitles, and take keywords for two questions: *what does LoRa buy with its link budget, and what does it pay for it?* and *what is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?*
 2. One minute, no video: answer both from your keywords in `## Study log`.
@@ -75,7 +75,9 @@ S         : -137 dBm   receiver sensitivity, SF12 at 125 kHz
 margin    : P_tx + G_tx + G_rx - L_cable - S
 ```
 
-Free space at 868 MHz costs about 91 dB for the first kilometre and 6 dB more for every doubling. The formula is in [Appendix B](#-appendix-b---the-study), together with what the model leaves out. Subtract the first kilometre from your margin and count the doublings you can still afford.
+If you feel a formula is missing here, your feeling is right - it is not far. [Venture below](#-appendix-b---the-study).
+
+Free space at 868 MHz costs about 91 dB for the first kilometre and 6 dB more for every doubling. Subtract the first kilometre from your margin and count the doublings you can still afford.
 
 Write one sentence: if that comes out in the hundreds of kilometres, you have found the model's blind spot, not the range. Which term does free space leave out, and why does your answer list say 2–15 km?
 
