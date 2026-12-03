@@ -18,7 +18,7 @@ By the end of this module, you can:
 
 ## 📖 Story - The Night the Network Has to Hold
 
-It is 3 a.m. in the operations centre. **Petra Sommer** is watching the dashboard; **Malik Yilmaz** is on the phone from a substation; the control room screen shows the last known state of every node. One router is down. The system has to say so clearly, keep the local loops running, and recover when the link returns.
+It is 3 a.m. in the operations center. **Petra Sommer** is watching the dashboard; **Malik Yilmaz** is on the phone from a substation; the control room screen shows the last known state of every node. One router is down. The system has to say so clearly, keep the local loops running, and recover when the link returns.
 
 Your final presentation is that night in miniature. You have a short slot: first show a multi-node system measuring, messaging, and acting, including one fault you inject on purpose; then explain the architecture and the trade-offs you own. The story gives you the *why*; the technical engineering report, the packet captures, recovery times, and fault-injection log give you the *how do you know?*
 

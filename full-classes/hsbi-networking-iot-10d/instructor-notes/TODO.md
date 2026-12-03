@@ -62,7 +62,7 @@
 - [ ] **Trim Appendix A in Module 5.** It still carries reading copies of the sketches while the
       lab is the runnable source. Next run: keep the two callback traps and link the files instead.
 
-## How to recognise the same problem in another module
+## How to recognize the same problem in another module
 
 - [ ] **A step tells the student what to conclude.** Replace the conclusion with the evidence and
       the question.
@@ -92,7 +92,7 @@
 - [ ] **Next run, the 2026-12-01 resource additions become the normal path.** Modules 1–4 carry them
       as *optional for this run* because those sessions had already happened. Next run: the Watch
       list (with its two questions) is expected preparation, the module text points at it from the
-      task that needs it, and the section stops being labelled optional. Keep the two-question rule -
+      task that needs it, and the section stops being labeled optional. Keep the two-question rule -
       a video without a question is entertainment.
 
 - [ ] **Name after the observation.** New or rewritten material lets students do it and see it before
@@ -226,7 +226,7 @@
       From the 2026-11-30 discussion: **identical image, no per-card config** - static
       `192.168.14.50/24`, hostname `podpi`, installed one at a time behind the test router. DietPi
       wins for 15 cards because `dietpi.txt` + `Automation_Custom_Script.sh` do the unattended
-      install and `dietpi-software` has Node-RED and Mosquitto in its catalogue. IoTempower's docs
+      install and `dietpi-software` has Node-RED and Mosquitto in its catalog. IoTempower's docs
       name DietPi and Raspberry Pi OS Lite as the supported base and deprecate the Pi image.
       **Bake:** IoTempower as user `iot` (PlatformIO + espressif platforms + Node-RED at `/nodered`),
       `uv` + `/opt/iot/venv` (`paho-mqtt`, `pymodbus`, `aiocoap`, `canopen`), `avahi-daemon`,

@@ -63,7 +63,7 @@ records short; link to the artefact instead of pasting it.
 | [D4](#d4) | Assessment is a portfolio-to-report pipeline | accepted | syllabus, `00-assessment-and-operations.md` |
 | [D5](#d5) | Stories carry the why; the canon keeps them consistent | accepted | modules, resource bank `#story-canon` |
 | [D6](#d6) | Studio rhythm: challenge → practice → theory on demand → discussion | accepted | Modules 2–7; Module 1 remains the exception |
-| [D7](#d7) | Capture at the choke point; analyse offline | accepted | Module 1 Task 8, Module 2 Round 5 |
+| [D7](#d7) | Capture at the choke point; analyze offline | accepted | Module 1 Task 8, Module 2 Round 5 |
 | [D8](#d8) | One router per pod, factory to gateway; extroot is the escape hatch | accepted | Module 2, syllabus hardware |
 | [D9](#d9) | Uplinks are plural; the LAN is the constant | provisional | Module 2 Round 3/7 |
 | [D10](#d10) | Local broker first; overlay after the LAN works | accepted | Modules 2–3 |
@@ -117,20 +117,20 @@ edit.
 
 | Date | Commit / event | What happened | Why it matters |
 |---|---|---|---|
-| 2025-01-27 | `433f532`, `e597e78` | Repository re-initialised without binary blobs | The base for everything below. |
+| 2025-01-27 | `433f532`, `e597e78` | Repository re-initialized without binary blobs | The base for everything below. |
 | 2026-05-15 | `8470580` | Google workbook exported; split into `full-classes/hsbi/` and `full-classes/unitartu/` | The Tartu course becomes the practical ancestor; the HSBI copy starts as a duplicate. |
 | 2026-05-21 | `f9a1d72` | `workbook.orig.md` kept | The original export stays available for provenance. |
 | 2026-05-23 – 05-29 | `a846b44` … `12d3d43` | HSBI copy adapted: order in Module 6, instructor notes, first localization | The first attempts to make the Tartu material fit HSBI. |
 | 2026-08-28 | `899e761` | First `hsbi-networking-iot-10d` workbook, seven modules, syllabus | **The merge point.** Practical thread + handbook vocabulary, still MQTT-first. |
 | 2026-09-03 | `57dc4f9` | Workbooks → `README.md`; modules restructured | One entry point per class; module files become chapters. |
-| 2026-09-17 | `3bfec09` | Sensors & Actuators class added; LMS PDF export | The style starts travelling across sibling classes. |
+| 2026-09-17 | `3bfec09` | Sensors & Actuators class added; LMS PDF export | The style starts traveling across sibling classes. |
 | 2026-09-23 | `b6f9d96` | DRAFT BOUNDARY introduced | "The class is in flux" becomes visible instead of implicit. |
 | 2026-09-24 | `4f9579c` | Shared "How we teach" section in all syllabi | The didactic model becomes a family statement. |
 | 2026-09-25 | `eb4af8d` | Router sourcing notes; packet-journey clarifications | Hardware constraints enter the material. |
 | 2026-10-01 | `03cd14c` | Databases class, first draft | The third sibling; the style is refined further. |
-| 2026-10-20 | `b5c510d`, `d4fcb7b` | Structural dedup, ILIAS removed, reflection handling, module folder names; assessment storytelling standardised | The "one job per document" rule becomes real. |
+| 2026-10-20 | `b5c510d`, `d4fcb7b` | Structural dedup, ILIAS removed, reflection handling, module folder names; assessment storytelling standardized | The "one job per document" rule becomes real. |
 | 2026-11-02 | `59d367d` | Learning-goal argumentation clarified in the syllabus | Assessment moves from "tasks" to "evidence for goals". |
-| 2026-11-03 | `2dee0f7`, `e7de39e`, `85ad6b5`, `4f0ebbc`, `873e4ab` | Topic organisation + Module 1 slides; router-side capture; Nebula bundles; shared study log; assessment & operations notes | The operating model of the current offering. |
+| 2026-11-03 | `2dee0f7`, `e7de39e`, `85ad6b5`, `4f0ebbc`, `873e4ab` | Topic organization + Module 1 slides; router-side capture; Nebula bundles; shared study log; assessment & operations notes | The operating model of the current offering. |
 | 2026-11-10 | `7017adb`, `f52a5fb`, `82c4704` | Module 2 rewritten as factory-to-gateway; Nebula/Node-RED/SSH clarifications | The edge router becomes the spine of Day 2. |
 | 2026-11-10 | this file (uncommitted) | Decision log reconstructed | The design memory is written down before it is lost. |
 
@@ -142,7 +142,7 @@ tested on the other HSBI classes, and each class changed the library a little.
 | Class | What it taught this class | What did **not** travel |
 |---|---|---|
 | [Databases](../../hsbi-databases-10d/README.md) | Local-first defaults; LLM output as a claim to verify; the portfolio → report pipeline; "one job per document"; decided-first task design; the folded-study studio (theory boxes, rounds, nearest-pod discussions) | SQL content, DuckDB/SQLite, the 11-session structure |
-| [Sensors & Actuators](../../hsbi-sensors-actuators-10d/README.md) | Rounds with brief/bench/explain; exchange with a neighbour; hardware realism; the draft boundary; characterisation and measurement as evidence | Sensor physics, calibration labs, the sensor chain |
+| [Sensors & Actuators](../../hsbi-sensors-actuators-10d/README.md) | Rounds with brief/bench/explain; exchange with a neighbor; hardware realism; the draft boundary; characterization and measurement as evidence | Sensor physics, calibration labs, the sensor chain |
 | [Microcontroller Programming](../../hsbi-MCU-programming-10d/README.md) | Compact block formats; M5Stack/IoTempower hand-over; what a 4-day version looks like | Breadboard and firmware content |
 | This class | Integration capstone: the devices from the other classes become a network | — |
 
@@ -356,7 +356,7 @@ exception because it is the first contact with the format; migrate it only if a
 future cohort needs the same studio rhythm from day one.
 
 <a id="d7"></a>
-### D7 — Capture at the choke point; analyse offline
+### D7 — Capture at the choke point; analyze offline
 
 **Status:** accepted.
 
@@ -591,7 +591,7 @@ changes; marking everything as draft.
 
 **Evidence.** Commit `b6f9d96`; all modules.
 
-**Revisit if.** The class is offered a third time and the modules stabilise. Then
+**Revisit if.** The class is offered a third time and the modules stabilize. Then
 remove the boundary per module, not globally.
 
 <a id="d15"></a>
@@ -685,7 +685,7 @@ not the goals.
 
 **Evidence.** The operative rules live in the repository [`AGENTS.md`](../../../AGENTS.md); this record keeps the rationale. Module and instructor-note edits stay in the working tree until the instructor commits them.
 
-**Revisit if.** The instructor delegates a defined batch of commits (for example a scripted migration), or an automation account is explicitly authorised to commit on its own branch.
+**Revisit if.** The instructor delegates a defined batch of commits (for example a scripted migration), or an automation account is explicitly authorized to commit on its own branch.
 
 
 <a id="d19"></a>
@@ -936,11 +936,11 @@ re-bundle cycle that comes with it.
 
 **Why.** The class's main design debt, named at the head of the [TODO](./TODO.md), is over-specification: text a careful reader — or an LLM — can follow without discovering anything. It also claims knowledge the instructor does not have yet. Nobody has run a Chatto webhook from a pod's Node-RED; writing forty lines of exact steps would have produced brittle instructions that fail in the room and blame the students. A short task with a real question degrades gracefully when a library moves; a recipe does not.
 
-**Consequences.** The instructor improvises more and must carry known-good references for the risky parts (Module 4: [`module4-coap-lab/coap_unit.py`](./module4-coap-lab/README.md), smoke-tested; Chatto: [`chatto-session.md`](./chatto-session.md)). Breakage becomes content: the module asks for the error, the change of one variable, and a neighbour's opinion before it asks for help. Evidence shifts from *the artefact exists* to *you can explain it*, which is what the exchange questions already measure and what the syllabus assesses. Fewer, larger tasks mean a pod that falls behind misses a contrast, not a checklist line.
+**Consequences.** The instructor improvises more and must carry known-good references for the risky parts (Module 4: [`module4-coap-lab/coap_unit.py`](./module4-coap-lab/README.md), smoke-tested; Chatto: [`chatto-session.md`](./chatto-session.md)). Breakage becomes content: the module asks for the error, the change of one variable, and a neighbor's opinion before it asks for help. Evidence shifts from *the artefact exists* to *you can explain it*, which is what the exchange questions already measure and what the syllabus assesses. Fewer, larger tasks mean a pod that falls behind misses a contrast, not a checklist line.
 
 **Alternatives rejected.** Keeping the detailed steps "for safety" — they were the problem, not the insurance. An optional-detail tier the reader may skip — in practice readers take the detail and skip the thinking. A disclaimer instead of a design — then a broken bridge reads as a failed class instead of the lesson. Dropping the assessment-relevant content to make the day lighter — the four tasks still cover the goals; only the typing went away.
 
-**Evidence.** Module 4 as of 2026-11-25: four tasks, the experimental framing, the named fallbacks, the measured will behaviour in Task 2 and the smoke-tested CoAP reference behind Task 3. The TODO entry on over-specification is the debt this pays down.
+**Evidence.** Module 4 as of 2026-11-25: four tasks, the experimental framing, the named fallbacks, the measured will behavior in Task 2 and the smoke-tested CoAP reference behind Task 3. The TODO entry on over-specification is the debt this pays down.
 
 **Revisit when** a cohort arrives without the vocabulary the tasks assume (add pre-study cards, not steps), or when the same experiment fails in two runs — then write the missing step and keep the task.
 
@@ -953,7 +953,7 @@ re-bundle cycle that comes with it.
 
 **Consequences.** The reference list at the end of a module becomes a **verification record**, not a reading list; the per-task source line is the point of use, and the dated list is the whole record — if the two ever disagree, the list wins. Volume drops together with [D26](#d26): one link instead of a paragraph about where to read. Study moves to an appendix, where a pod that does not need it can skip it; Module 5 is the first module written this way. The instructor re-checks the four or five links whenever the module is touched, and students report link rot in `## Study log` as a finding.
 
-**Alternatives rejected.** A long "further reading" list — nobody reads it, and it hides the one source that matters. No dates — the date is the cheapest defence against drift. Annotating a stale source instead of replacing it — the annotation is read by the instructor, not by the student who needs the working page. Citing a vendor's marketing page because it is current — current is not the same as primary.
+**Alternatives rejected.** A long "further reading" list — nobody reads it, and it hides the one source that matters. No dates — the date is the cheapest defense against drift. Annotating a stale source instead of replacing it — the annotation is read by the instructor, not by the student who needs the working page. Citing a vendor's marketing page because it is current — current is not the same as primary.
 
 **Evidence.** Module 5 as of 2026-12-02: one linear task with four unnumbered moves (watch LoRa, answer as a list, send and bridge, measure), four dated sources, one appendix for the study, and the Arduino/PubSubClient replacements recorded in the source line and in Appendix A. Earlier: four rounds, 2026-11-30.
 
@@ -964,7 +964,7 @@ re-bundle cycle that comes with it.
 
 **Decision.** Every module from 5 on opens with **two student-facing paragraphs** that say why the format is what it is: the curriculum is being modernized, AI is changing education faster than a syllabus can follow, and companies increasingly expect graduates to *drive* AI rather than to have learned the fundamentals first — so this class deliberately builds the mental model first and treats AI as a tool whose answers are verified. The second paragraph invites constructive questions and names the blackboard hour in the spirit of Feynman's open lectures: drawing, admitting ignorance, looking it up in the room. A third, short paragraph states the rule that the **learning goals are the contract**: a convoluted task may be negotiated, and an unfinished exploration with logs counts as evidence. The **question list, the format and the Feynman reference live in [`ask-the-prof.md`](./ask-the-prof.md)**, not in the module. In WS 2026/27 **only Module 5** carries the opener; if it works, Module 7 is the next candidate, otherwise it stays a one-off and Modules 6–9 never mention it.
 
-**Why.** A cohort that expects a lecture reads a workshop as a broken lecture; the rationale has to be said once, plainly, and then the format can be judged on its results. The vulnerability is deliberate: an instructor who says "I don't know, let me look it up" models the verification habit the class assesses, and an instructor who admits a rough session is modelling how engineering actually feels. Putting the questions in an instructor note keeps the module short ([D26](#d26), [D27](#d27)) and lets the hour change with the room without editing student material.
+**Why.** A cohort that expects a lecture reads a workshop as a broken lecture; the rationale has to be said once, plainly, and then the format can be judged on its results. The vulnerability is deliberate: an instructor who says "I don't know, let me look it up" models the verification habit the class assesses, and an instructor who admits a rough session is modeling how engineering actually feels. Putting the questions in an instructor note keeps the module short ([D26](#d26), [D27](#d27)) and lets the hour change with the room without editing student material.
 
 **The reference.** Feynman's preface to the open-access *Lectures on Physics* ([feynmanlectures.caltech.edu](https://www.feynmanlectures.caltech.edu/I_91.html)) is the source of the style **and** of its warning: *"The whole thing was essentially an experiment"*, and *"there wasn't any feedback from the students to the lecturer"*. The class takes the experiment and the honesty, and avoids the missing feedback loop by making questions part of the day. Caltech's own [popular-misconceptions page](https://www.feynmanlectures.caltech.edu/info/popular_misconceptions_about_FLP.html) disputes parts of the attendance story — a useful reminder that one source is never the whole story.
 
@@ -982,7 +982,7 @@ re-bundle cycle that comes with it.
 **Decision.** Two boundaries, recorded together because they answer the same worry.
 
 - **IoTempower stays what it is in Module 7: one IoT framework that simplifies PlatformIO and the Arduino IDE.** The class teaches the discipline it encodes — a declarative node, a stable identity, one deployment path — not the tool. There is no pivot to a framework-first curriculum; the MCU-level work (radio, latency, a raw frame) stays in Module 5, and a student must be able to say why they would choose IoTempower over a raw PlatformIO project.
-- **Sustainability is a mention, not a goal or a module.** The class points at reuse it already practises: IoTempower and Node-RED install on [Termux](https://github.com/iotempire/iotempower/blob/master/doc/installation.rst), so an old Android phone can be a node host; a Raspberry Pi 4 is a lab server; the Pi fleet becomes fieldbus trainers instead of e-waste ([`module6-kickcat-lab/`](./module6-kickcat-lab/README.md)). One short paragraph in [Module 7](../modules/07-fleet-management-and-iotempower.md) carries it. No new learning goal, no assessment, no CO2 arithmetic.
+- **Sustainability is a mention, not a goal or a module.** The class points at reuse it already practices: IoTempower and Node-RED install on [Termux](https://github.com/iotempire/iotempower/blob/master/doc/installation.rst), so an old Android phone can be a node host; a Raspberry Pi 4 is a lab server; the Pi fleet becomes fieldbus trainers instead of e-waste ([`module6-kickcat-lab/`](./module6-kickcat-lab/README.md)). One short paragraph in [Module 7](../modules/07-fleet-management-and-iotempower.md) carries it. No new learning goal, no assessment, no CO2 arithmetic.
 
 **Why.** The instructor wrote IoTempower, so the class must be able to say out loud that the framework is a convenience, not the subject — otherwise the course reads as training for one author's tool, and the de-bloat rule ([D26](#d26)) is broken in the most expensive way. The handbook is the constraint ([D1](#d1)); sustainability is not in its outcomes, so it can be a lens but not a goal. The name is also honest: the “S” in *Putting the S back into IoT* (DEBS 2024) is **Sensor and Actor Systems**, so sustainability is a separate axis and should not borrow that paper's authority.
 
@@ -1014,7 +1014,7 @@ re-bundle cycle that comes with it.
 
 **Decision.** The hands-on half of Module 5 is four prepared PlatformIO projects in [`modules/module5-lab/`](../modules/module5-lab/README.md): `screen-mqtt`, `espnow-sender`, `espnow-receiver` (with the MQTT bridge behind `#define BRIDGE`), and `ds18b20`. Students copy `secrets.h.example` to `secrets.h`, set Wi-Fi, broker and node name (plus the receiver MAC on the sender), and flash. They do not write the ESP-NOW code. The toolchain (uv + PlatformIO) is installed by **one laptop per pod during the lecture**, not as a task of its own. The board is the M5StickS3, built as `esp32-s3-devkitc-1` with `espressif32@6.12.0`, 8 MB partitions, `qio_opi` and M5Unified; the platform pin is deliberate, because the receive callback in the sketch uses the arduino-esp32 2.x signature.
 
-**Why.** The cohort met IoTempower declaratively in Module 1 and has never written C++ or used PlatformIO. Asking for a sender, a callback and an MQTT client in one block was three new disciplines at once, 16 hours before the session. The learning goals (a raw frame, a bridge, a measured difference) survive without the blank-file start; what the students practise instead is flashing, reading an upload error, changing constants and verifying on two screens.
+**Why.** The cohort met IoTempower declaratively in Module 1 and has never written C++ or used PlatformIO. Asking for a sender, a callback and an MQTT client in one block was three new disciplines at once, 16 hours before the session. The learning goals (a raw frame, a bridge, a measured difference) survive without the blank-file start; what the students practice instead is flashing, reading an upload error, changing constants and verifying on two screens.
 
 **The StickS3 has no user LED.** Its only LED is the battery-charge indicator behind the PMIC (M5PM1, I2C `0x6e`, `PYG0_CHG_STAT`), not a GPIO. The screen is the output. The M5StickC Plus is the backup board: `board = m5stick-c`, red LED on GPIO10, active low.
 
@@ -1128,7 +1128,7 @@ embodies, so the new instructor can see what is load-bearing.
 The handbook is the binding constraint (D1). This is the working map; it is a
 design aid, not a legal document. "Depth" means: **covered** = built or measured;
 **reference** = explained and placed, not exercised; **partial** = named but not
-practised; **delegated** = belongs to a sibling class.
+practiced; **delegated** = belongs to a sibling class.
 
 ### A.1 Learning outcomes
 
@@ -1154,7 +1154,7 @@ practised; **delegated** = belongs to a sibling class.
 | Data link: media access, addressing, error detection, rings, STP, collision domains | Module 2 §3; Module 5 | partial | STP is named and explicitly not used; rings appear as topology vocabulary. |
 | Network layer: routing, broadcasting, network classes, fragmentation | Module 2 | covered | `ip route`, DHCP broadcast, MTU. |
 | Transport layer: connection-oriented/connectionless, flow control | Module 4; Module 2 §3 | covered | TCP/UDP, QoS, flow control. |
-| Session layer: setup/teardown, synchronisation | Module 4; Module 2 §3 | covered | MQTT session; no separate session lab. |
+| Session layer: setup/teardown, synchronization | Module 4; Module 2 §3 | covered | MQTT session; no separate session lab. |
 | Presentation layer: representation and formatting | Module 4; Module 2 §3 | covered | JSON, TLS; the layer is named, not engineered. |
 | Application layer: DNS, DHCP, NTP, SSH, HTTP, SMTP, POP3, FTP | Module 2 (DNS/DHCP); Module 4 protocol/port table; resource bank SSH/tunnelling | reference | SMTP/POP3/FTP are table-only by design; SSH is exercised as a tunnel stretcher. |
 | IoT standards and fieldbuses | Module 6 | reference | |
@@ -1184,7 +1184,7 @@ For a re-creator with access to the instructor's workspace:
   these from public material; they are context for the instructor and the agent.
 - **Key commits:** `8470580` (Tartu split), `899e761` (first 10-day networking
   workbook), `b5c510d` (dedup and folder structure), `2dee0f7` (topic
-  organisation + Module 1 slides), `e7de39e` (router-side capture), `85ad6b5`
+  organization + Module 1 slides), `e7de39e` (router-side capture), `85ad6b5`
   (Nebula bundles), `7017adb` (Module 2 rewrite).
 
 <a id="appendix-c"></a>
@@ -1213,5 +1213,5 @@ For a re-creator with access to the instructor's workspace:
 | 2026-11-30 | D29 added: IoTempower is one framework, not the curriculum; sustainability is a mention (Termux on a phone, Pi 4 as a lab server, Pis as fieldbus trainers), not a goal. KickCAT verified on `oldplex01`: `simulated_bus` reaches OPERATIONAL with no hardware; runbook in [`module6-kickcat-lab/`](./module6-kickcat-lab/README.md). | Ulno + agent |
 | 2026-12-02 | D30 added: Module 5 opens with a short lecture and screens the two LoRa videos in class at 1.5x with German auto-subtitles, two keyword rounds and a computed link budget; pre-work rejected for this cohort. Module 5 restructured to one linear task with four moves and an answer log instead of a matrix (D19 evidence); the additional videos moved to Appendix D. | Ulno + agent |
 | 2026-12-02 | D31 added after the Module 5 dry run: the hands-on half ships four prepared PlatformIO projects (`modules/module5-lab/`), students change `secrets.h` and flash; one uv + PlatformIO install per pod runs during the lecture; M5StickS3 built as `esp32-s3-devkitc-1` on the pinned `espressif32@6.12.0`; the board has no user LED (charge LED is on the PMIC), the screen is the output, M5StickC Plus is the backup. Four sketches compiled on a clean toolchain. | Ulno + agent |
-| 2026-11-25 | Module 4 restructured to the instructor's final shape: **four core tasks, no stretchers, no pre-work** — (1) an HTTP endpoint in Node-RED fed by `curl` and then Python, with the "who had to know whom" question as the pivot; (2) the MQTT deep dive — tree without a `pod<NN>` prefix (each pod owns its broker, so the prefix confused more than it taught), QoS 0/1/2, retain, the will, and a closing security question; (3) a little CoAP, laptop-to-laptop first and then through one UDP forward; (4) **the bridges, at least three, one in reverse**, as the centrepiece of the day. The day is explicitly framed as experimental, with under-specified steps and a standing invitation to log what breaks. The topic-prefix discussion survives as a one-line design question in Task 2. | Ulno + agent |
+| 2026-11-25 | Module 4 restructured to the instructor's final shape: **four core tasks, no stretchers, no pre-work** — (1) an HTTP endpoint in Node-RED fed by `curl` and then Python, with the "who had to know whom" question as the pivot; (2) the MQTT deep dive — tree without a `pod<NN>` prefix (each pod owns its broker, so the prefix confused more than it taught), QoS 0/1/2, retain, the will, and a closing security question; (3) a little CoAP, laptop-to-laptop first and then through one UDP forward; (4) **the bridges, at least three, one in reverse**, as the centerpiece of the day. The day is explicitly framed as experimental, with under-specified steps and a standing invitation to log what breaks. The topic-prefix discussion survives as a one-line design question in Task 2. | Ulno + agent |
 | 2026-11-25 | Vocabulary fixed in Module 4: **`door` keeps its Module 2 meaning** — a deliberate opening in NAT or firewall (Round 7, "One door") — and is no longer used for protocols or for task options. MQTT, CoAP, a webhook and a bot are **interfaces**, a port forward is a **way in**, and a task option is just an option. The CoAP reference lab went from "two doors" to "two interfaces". | Ulno + agent |

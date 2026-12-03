@@ -106,7 +106,7 @@ land; the reasoning is in the DB ADR or in the linked artefact.
 - [Databases TODO](../../hsbi-databases-10d/instructor-notes/TODO.md) — the discrepancy watch and
   the actionable leftovers.
 - [Databases study formats](../../hsbi-databases-10d/instructor-notes/study-formats.md) — the
-  catalogue of pod-study and study-and-exchange variants.
+  catalog of pod-study and study-and-exchange variants.
 - [Databases module index](../../hsbi-databases-10d/modules/00-index.md) — Modules 5, 6a and 6b are
   the current study-and-exchange examples.
 - [Databases PostgreSQL tunnel](../../hsbi-databases-10d/instructor-notes/postgres-tunnel.sh) — a

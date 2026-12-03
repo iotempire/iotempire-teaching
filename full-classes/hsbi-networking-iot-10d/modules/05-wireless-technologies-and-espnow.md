@@ -41,7 +41,7 @@ And remember what the goals are: you have to prove the **learning goals**, not f
 
 Operations manager **Tobias Kern** asks the question the module is built on: *"Which radio fits each job - and what does it cost in range, latency, power and payload?"*
 
-**Done when you can show:** one short answer per job, in your own words · one board turning a colour from `mosquitto_pub` and a button press in the broker · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them. ◇ A LoRa range walk, or a temperature on the Grove port.
+**Done when you can show:** one short answer per job, in your own words · one board turning a color from `mosquitto_pub` and a button press in the broker · a raw ESP-NOW exchange with both MACs · an ESP-NOW → MQTT bridge that publishes to your broker · two measured numbers with the method behind them. ◇ A LoRa range walk, or a temperature on the Grove port.
 
 **Constraints.** 2 StickS3 boards + 1 router per pod, and one laptop per pod for the toolchain. ESP-NOW and Wi-Fi share the radio: same channel, or the bridge hears nothing. Payload ≤ 250 bytes. No association, no DHCP, no TCP on the ESP-NOW path. Coordinate channels with the other pods. The boards have no user LED - the screen is the output.
 
@@ -77,9 +77,9 @@ margin    : P_tx + G_tx + G_rx - L_cable - S
 
 If you feel a formula is missing here, your feeling is right - it is not far. [Venture below](#-appendix-b---the-study).
 
-Free space at 868 MHz costs about 91 dB for the first kilometre and 6 dB more for every doubling. Subtract the first kilometre from your margin and count the doublings you can still afford.
+Free space at 868 MHz costs about 91 dB for the first kilometer and 6 dB more for every doubling. Subtract the first kilometer from your margin and count the doublings you can still afford.
 
-Write one sentence: if that comes out in the hundreds of kilometres, you have found the model's blind spot, not the range. Which term does free space leave out, and why is the honest answer 2–15 km instead of hundreds?
+Write one sentence: if that comes out in the hundreds of kilometers, you have found the model's blind spot, not the range. Which term does free space leave out, and why is the honest answer 2–15 km instead of hundreds?
 
 **Source (verified 2026-12-02):** the two videos; the path-loss formula is standard RF arithmetic (worked through in [Appendix B](#-appendix-b---the-study)), and [Appendix D](#-appendix-d---further-watching) has the long version.
 
@@ -115,9 +115,12 @@ Use the numbers from the two videos. If you need one more, look it up and say wh
 
 **Proves:** Goals 2 and 4, first half · **Produces:** a board that turns green from `mosquitto_pub`, and a button press in the broker.
 
-You can try this on your own if based on teh example source linked below. However, the sketch is already written. It subscribes to `<NODE_NAME>/led/set` and fills the screen with the colour named in the message; button A is published to `<NODE_NAME>/button` and you find it in `module5-lab/screen-mqtt/`. Again, feel free to design it yourself, prompt it yourself, or make yoru own directory somewhere and copy its content from screen-mqtt.
+You can try this on your own, based on the example source linked below. However, the sketch is already written. It subscribes to `<NODE_NAME>/led/set` and fills the screen with the color named in the message; button A is published to `<NODE_NAME>/button` and you find it in `module5-lab/screen-mqtt/`. Again, feel free to design it yourself, prompt it yourself, or make your own directory somewhere and copy its content from screen-mqtt.
 
-1. In `module5-lab/screen-mqtt/` (next to this module in the workbook - the [lab card](./module5-lab/README.md) has the full setup), copy `include/secrets.h.example` to `include/secrets.h` and replace the example values: `pod14` with your pod, `wifipassword` with the one on your router, `192.168.14.1` with its address, and `stick-a` with your node name.
+1. In `module5-lab/screen-mqtt/` (next to this module in the workbook - the [lab card](./module5-lab/README.md) has the full setup), copy `include/secrets.h.example` to `include/secrets.h` and replace the example values: `pod14` with your pod, `wifipassword` with the one on your router, `192.168.14.1` with its address, and `stick-a` with your node name. If you just copy the code, take a look at it and try to understand - explain it to each other in the pod. Consider trying to prompt it. For example:
+
+   > *"Here is a working M5StickS3 sketch for PlatformIO [paste `module5-lab/screen-mqtt/src/main.cpp`]. Explain it in five sentences: which lines join the Wi-Fi, which connect to the broker, what runs when a message arrives, and where the screen color is set. Then name the lines I would change to make it listen on `lab/led/set` instead of `<NODE_NAME>/led/set`."*
+
 2. `pio run -t upload`, from that folder. If the upload cannot find the board, hold the side reset about 2 s until the green status LED blinks, then retry. Still running M5's factory demo? `pio run -t erase` first.
 3. From the laptop: `mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green`. The message arrives and the sketch fills the screen green. Try `blue`, `white`, `off`.
 4. Press button A and watch `mosquitto_sub -h 192.168.14.1 -v -t 'stick-a/#'`.
@@ -161,7 +164,7 @@ Both boards join the pod Wi-Fi on purpose: ESP-NOW and Wi-Fi share one radio, so
 
 **Proves:** Goal 1, with a measured number instead of a datasheet. **Produces:** a range log with distance, RSSI, SNR and antenna per position.
 
-Your instructor brings 2-4 LoRa evaluation boards. Do the boring part first: one board sends a counter, the other receives it, three metres apart, indoors. When that works, take them outside and walk until the packets stop.
+Your instructor brings 2-4 LoRa evaluation boards. Do the boring part first: one board sends a counter, the other receives it, three meters apart, indoors. When that works, take them outside and walk until the packets stop.
 
 Log per position: distance, RSSI, SNR, antenna in use. Then answer in one sentence each: where did it stop, and what was in the way?
 
@@ -173,7 +176,7 @@ Keep the send rate low. The band is rationed to 1 % airtime, so a tight send loo
 
 **Produces:** a temperature on the screen and in MQTT.
 
-Your instructor solders DS18B20 probes to Grove protoboards with a 4.7 kOhm pull-up, data on the yellow line. Power the probe from 3.3 V - ask before using a board labelled 5 V, because a data line pulled to 5 V can damage the S3.
+Your instructor solders DS18B20 probes to Grove protoboards with a 4.7 kOhm pull-up, data on the yellow line. Power the probe from 3.3 V - ask before using a board labeled 5 V, because a data line pulled to 5 V can damage the S3.
 
 1. Flash `ds18b20/`, set `secrets.h`, and watch the value on the screen.
 2. `mosquitto_sub -h 192.168.14.1 -t 'stick-temp/temp'` on the laptop.
@@ -188,7 +191,7 @@ Your instructor solders DS18B20 probes to Grove protoboards with a 4.7 kOhm pull
 
 Treat every answer as a claim to test against your radios.
 
-- "Why does LoRa reach ten kilometres on 20 dBm while Wi-Fi reaches fifty metres on the same power? Give the two terms that carry the difference."
+- "Why does LoRa reach ten kilometers on 20 dBm while Wi-Fi reaches fifty meters on the same power? Give the two terms that carry the difference."
 - "Compare ESP-NOW, BLE and LoRaWAN for a coin-cell button that must work for a year. Which numbers change if it reports every 15 minutes?"
 - "What exactly does a Wi-Fi station do between power-on and its first sensor byte - and which of those steps does ESP-NOW skip?"
 - "My ESP-NOW bridge publishes nothing although the receiver prints frames. What are the three most likely causes?"
@@ -362,7 +365,7 @@ void loop() {
 
 Read this **when a move makes you want it**, not before.
 
-**Bands.** IoT radios live in unlicensed ISM bands. 2.4 GHz is worldwide and fast, but absorbed by water and walls, and shared with Wi-Fi, BLE, Zigbee and microwave ovens. Sub-GHz (868 MHz in the EU) penetrates better and reaches further at lower power, but regulators ration it: 1 % duty cycle on the main LoRaWAN channels means 864 seconds of airtime per day. Range and power are not properties of a chip; they are properties of antenna, wall, duty cycle and neighbouring traffic.
+**Bands.** IoT radios live in unlicensed ISM bands. 2.4 GHz is worldwide and fast, but absorbed by water and walls, and shared with Wi-Fi, BLE, Zigbee and microwave ovens. Sub-GHz (868 MHz in the EU) penetrates better and reaches further at lower power, but regulators ration it: 1 % duty cycle on the main LoRaWAN channels means 864 seconds of airtime per day. Range and power are not properties of a chip; they are properties of antenna, wall, duty cycle and neighboring traffic.
 
 **The physics in one paragraph.** Free-space path loss grows with the square of distance and the square of frequency - every doubling of distance or frequency costs about 6 dB. Walls, glass and people add absorption, and 2.4 GHz water (leaves, bodies, rain) is the worst case. Lower frequency also *bends* better around obstacles, which is why sub-GHz reaches through a polytunnel that 2.4 GHz cannot. Spreading: Wi-Fi uses OFDM, BLE GFSK, LoRa a chirp spread spectrum - three ways to put bits on a carrier. You are not asked to derive them, only to know the name and the consequence (bandwidth vs. range vs. robustness).
 

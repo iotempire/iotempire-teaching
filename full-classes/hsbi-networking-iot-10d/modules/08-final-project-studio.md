@@ -18,7 +18,7 @@ By the end of this module, you can:
 
 **⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
 
-## 📖 Story - The Operations Centre at 3 A.M.
+## 📖 Story - The Operations Center at 3 A.M.
 
 **Stadtwerke Gütersloh** is about to run its first winter with the new monitoring system. **Petra Sommer** is on call. At 3 a.m. an intermediate router loses power, a sensor node reboots, and the MQTT broker restarts after an update. The control room must still show the last known state, flag what is stale, and recover without a technician driving across the city.
 
@@ -26,7 +26,7 @@ Your **Project Team** - two Task Pods merged into 4–6 people - is the engineer
 
 ## 🧭 How the project runs
 
-Kickoff (in Module 6) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighbouring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
+Kickoff (in Module 6) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighboring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
 
 **Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** - Node-RED, the Python services, and IoTempower with PlatformIO preinstalled. It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
 
@@ -63,7 +63,7 @@ Treat every generated requirement as a hypothesis and test it against the kit, t
 
 - "Here is our stakeholder story: `<paste it>`. Turn it into requirements with measurable acceptance criteria; flag what we cannot build with our routers and nodes."
 - "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
-- "List five fault-injection tests for this architecture and the graceful behaviour we should expect from each."
+- "List five fault-injection tests for this architecture and the graceful behavior we should expect from each."
 
 ## Studio Labs - **Challenging**
 

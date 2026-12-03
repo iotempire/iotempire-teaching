@@ -83,6 +83,7 @@ Terminal file writes bypass the editor's change review; that is why the editor's
 
 - Written material is English. German may be spoken in class; German technical terms in parentheses are fine.
 - Do not write new student-facing material in German.
+- **American English spelling.** Write `color`, `behavior`, `center`, `meter` (the unit), `labeled`, `modeling`, `organize`, `analyze`, `catalog`, `license`, and the `-ize`/`-ization` forms. Applies to workbooks, instructor notes, slides and commit messages. Migrate a file when you touch it; a class-wide sweep is done when it is asked for.
 
 ## Vocabulary
 

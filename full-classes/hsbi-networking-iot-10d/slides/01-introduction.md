@@ -81,7 +81,7 @@ speaker notes and are dropped from the PDF.
 - **Ongoing feedback** in the lab — talk to us!
 - **Assessment, checkpoints, task tiers, and the grade scale live in the syllabus** — your **portfolio** is the record
 
-<!-- Note: point at the syllabus; do not summarise assessment here. -->
+<!-- Note: point at the syllabus; do not summarize assessment here. -->
 
 ---
 
@@ -202,7 +202,7 @@ Follow the **[Master Class workbook](https://github.com/iotempire/iotempire-teac
 
 1. **First contact** — room Wi-Fi, your Node-RED, inject → debug
 2. **Your stick answers** — button, LED, screen text
-3. **The domino chain** — your button switches your neighbour's LED
+3. **The domino chain** — your button switches your neighbor's LED
 4. **A real sensor** — connect the DS18B20 (Grove protoboard, or three jumpers), watch an over-the-air deploy
 5. **The control room** — gauge, chart, and the whole room with `+/temp`
 
@@ -219,7 +219,7 @@ Follow the **[Master Class workbook](https://github.com/iotempire/iotempire-teac
 - Stuck on wiring? Swap to a flow task. Bored of flows? Wire the sensor. The room is a lab, not a queue.
 - **Write down what you changed and why.** The checkpoint question is always *“what did you choose, and what did it cost you?”*
 
-<!-- Note: say this out loud. It is the licence students need to work at their own pace. -->
+<!-- Note: say this out loud. It is the license students need to work at their own pace. -->
 
 ---
 

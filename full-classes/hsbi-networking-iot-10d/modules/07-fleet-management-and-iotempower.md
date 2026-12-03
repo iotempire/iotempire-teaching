@@ -31,7 +31,7 @@ Pod check-in: one artefact from Module 6. Rotate roles: driver, deployment termi
 | 2 | **Declare one node** | `system.conf`, `node.conf`, `setup.cpp`; USB flash | "What did you declare, and what was generated?" |
 | 3 | **One change over the air** | OTA log + post-reboot proof | "What did OTA require?" |
 | 4 | **Fleet drill** | Diagnosis note + the project's canary plan | "What would you have missed?" |
-| ◇ | **Roll back** | Two deploy logs and the before/after behaviour | "What did it cost?" |
+| ◇ | **Roll back** | Two deploy logs and the before/after behavior | "What did it cost?" |
 
 The order is a suggestion. If the board string is wrong, stop and ask. If no node is free, pair with a pod that has one - the diagnosis still works.
 
@@ -87,7 +87,7 @@ The instructor runs the demonstration on two nodes: the change goes to one node 
 
 ### ◇ Stretch - Roll back
 
-Deploy a visible change, verify it, revert the definition, deploy again. Capture both logs and the behaviour before, during and after. What did the rollback cost in time, attention and risk?
+Deploy a visible change, verify it, revert the definition, deploy again. Capture both logs and the behavior before, during and after. What did the rollback cost in time, attention and risk?
 
 ## 🤖 Ask an LLM - then verify
 
@@ -132,7 +132,7 @@ Read when a task makes you want it.
 
 **Declarative does not mean no code.** `setup.cpp` describes **what is attached**, not the boilerplate that keeps Wi-Fi and MQTT alive. The generated runtime supplies reconnects, publishing and the `<node>/<device>` convention. `system.conf` holds the credentials, which is why it stays out of Git.
 
-**Rollout patterns.** **Canary** limits the blast radius to one node; **rolling** updates a few at a time; **all-at-once** is fast with no safety net. A deployment command that returns only means the upload was attempted - **observed behaviour is the proof**. A node that is offline during the rollout is not updated, no matter what the command printed.
+**Rollout patterns.** **Canary** limits the blast radius to one node; **rolling** updates a few at a time; **all-at-once** is fast with no safety net. A deployment command that returns only means the upload was attempted - **observed behavior is the proof**. A node that is offline during the rollout is not updated, no matter what the command printed.
 
 **What OTA requires.** A running OTA-capable firmware (from the first flash), reachability, stable power (a brownout mid-upload is how a node ends up half-updated), and a board and identity that match.
 

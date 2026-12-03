@@ -202,7 +202,7 @@ time yes x | head -n 10000 | mosquitto_pub -h 192.168.14.1 -t bench -l -q 0
 ```
 
 Read the seconds from `time` and the count from the subscriber: 10,000 in one second is 10k/s, in
-two seconds 5k/s. Repeat with `-q 1` and the number drops - that is what acknowledgements cost.
+two seconds 5k/s. Repeat with `-q 1` and the number drops - that is what acknowledgments cost.
 The measurement includes the laptop, the Wi-Fi and the router, which is the number a student
 actually cares about.
 

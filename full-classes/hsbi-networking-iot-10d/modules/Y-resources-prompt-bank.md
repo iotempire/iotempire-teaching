@@ -82,7 +82,7 @@ Use these to end a pod-study block with **agreed learning** and one shared artef
 
 1. Technical: *Declarative vs. Imperative:* Contrast writing a raw Arduino C++ sketch with declaring sensors and actuators in IoTempower's `setup.cpp`. What boilerplate code disappears?
 2. Technical: *OTA Mechanics:* How does IoTempower discover devices on the network and flash new firmware wirelessly? What safety checks prevent bricking a remote node?
-3. Project Context: *Fleet Namespace Standardisation:* Why is a standardized topic convention (e.g. `<node>/<device>/set` and `<node>/<device>`) critical when scaling to dozens of nodes?
+3. Project Context: *Fleet Namespace Standardization:* Why is a standardized topic convention (e.g. `<node>/<device>/set` and `<node>/<device>`) critical when scaling to dozens of nodes?
 4. Process: *Deployment Ergonomics:* How did OTA flashing improve your iteration speed compared to plugging and unplugging USB-C cables?
 
 ## 📌 Module 8 – Final Project Studio

@@ -157,7 +157,7 @@ Work through the concepts above with your Task Pod and write it up under `## Stu
 
 ### ★ Task 2: Explain & share with another pod
 
-Pair with a **neighbouring pod**:
+Pair with a **neighboring pod**:
 
 1. **Explain to each other** — each pod walks the other through its packet breakdown and its continuum sketch; ask questions and fill each other's gaps.
 2. Agree on the **3–5 most noteworthy points** and the **learning you jointly stand behind** (e.g. *“the header tax is real, but the local-first loop is what makes the system survive”*).
@@ -211,7 +211,7 @@ Work through **Phase 2** (listen to `<id>/home`, toggle the onboard LED via `<id
 
 ### ★ Task 5: The domino chain — the room becomes a network
 
-Build **Phase 3**: your button press toggles your **neighbour's** LED (`<neighbour-id>/led/set` — the pod sitting next to you; the last pod wraps around to the first). Then pull the chain once with the whole room.
+Build **Phase 3**: your button press toggles your **neighbor's** LED (`<neighbor-id>/led/set` — the pod sitting next to you; the last pod wraps around to the first). Then pull the chain once with the whole room.
 
 If the class host is ready, the instructor may bring **one link of the chain up live on the beamer** first, so you can see what “working” looks like before you build it; otherwise build it from the workbook. Then the shape is yours: a single chain, a ring, or two chains racing each other. A different shape is a different lesson — document what you chose and what it changed.
 

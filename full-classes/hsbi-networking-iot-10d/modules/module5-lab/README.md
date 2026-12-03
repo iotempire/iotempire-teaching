@@ -100,5 +100,5 @@ mosquitto_sub -h 192.168.14.1 -v -t '#'
 
 The instructor solders the probe to a Grove protoboard: **yellow = data (GPIO9)**, black = GND,
 and a **4.7 kOhm** resistor from data to the sensor supply. Power the sensor from **3.3 V**
-(HAT2 pin 13) - a data line pulled to 5 V can damage the ESP32-S3. If a board is labelled 5 V,
+(HAT2 pin 13) - a data line pulled to 5 V can damage the ESP32-S3. If a board is labeled 5 V,
 ask first.

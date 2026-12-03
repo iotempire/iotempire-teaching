@@ -156,7 +156,7 @@ The Cudy has 16 MB of flash; the writable overlay is small. Nebula and MicroPyth
    After the reboot `command -v mc mosquitto_pub mosquitto_sub` must print three paths. `terminfo` is not optional: without it `mc` stops with *Error opening terminal*. If a tool is gone after the reboot, the overlay did not move — go back to the extroot step instead of installing again. `mosquitto-client-nossl` is the plaintext build and must match the broker from Round 4: OpenWrt ships both variants, and the ssl and nossl packages conflict, so mixing them makes the package manager remove one. Every `apk add` in this module is also one entry in LuCI's *System → Software* — the command line is just faster to copy.
 5. **Label the stick.** It is part of the router now. Do not swap it with another pod's stick; the overlay will not match.
 
-**What the script did — and what you must be able to explain.** It installed any missing storage packages, wrote a fresh partition table, created one ext4 partition labelled `extroot`, copied `/overlay` to it, registered it by UUID in `/etc/config/fstab` as `/overlay`, kept the old overlay as `/rwm`, and rebooted. [German guide: same script, but it joins eduroam first because a plain image may need to download packages; the class image already contains them, so this workbook keeps extroot before Round 3.] A plain upstream image needs an uplink before you run the script.
+**What the script did — and what you must be able to explain.** It installed any missing storage packages, wrote a fresh partition table, created one ext4 partition labeled `extroot`, copied `/overlay` to it, registered it by UUID in `/etc/config/fstab` as `/overlay`, kept the old overlay as `/rwm`, and rebooted. [German guide: same script, but it joins eduroam first because a plain image may need to download packages; the class image already contains them, so this workbook keeps extroot before Round 3.] A plain upstream image needs an uplink before you run the script.
 
 **Theory you need.** OpenWrt splits the firmware into a read-only **rootfs** and a writable **overlay**. On a 16 MB device the overlay is tiny, so packages and logs fill it. **Extroot** moves the overlay to the USB stick: the router still boots from internal flash, but `/overlay` — and therefore your packages and most of `/etc` — lives on the stick. The stick is part of the router now; if it is missing at boot, the router falls back to the internal overlay and looks like a different machine. *Go deeper: the [extroot recipe](./Z-resources-bank.md#extroot-on-the-pod-router) in the resource bank.*
 
@@ -486,7 +486,7 @@ You can already tick and link some rows in this module: transmission media (Roun
 | Term | Meaning | Where you meet it |
 |---|---|---|
 | Transmission media | Copper twisted pair, fiber, radio | Ethernet LAN port, 2.4/5 GHz Wi-Fi, RS-485 in Module 6 |
-| Line codes / modulation | How bits become symbols on the medium (NRZ, Manchester, OFDM) | Module 5 radio; the lab measures behaviour, not the code |
+| Line codes / modulation | How bits become symbols on the medium (NRZ, Manchester, OFDM) | Module 5 radio; the lab measures behavior, not the code |
 | Serial vs. parallel | Bits one after another on one wire vs. several wires at once | RS-485/UART vs. parallel buses; Module 6 |
 | Synchronous vs. asynchronous | A shared clock vs. start/stop framing | Wi-Fi/ESP-NOW vs. UART/RS-485; Modules 5/6 |
 | Simplex / half-duplex / full-duplex | One way / both ways one at a time / both ways at once | RS-485 half-duplex, Ethernet full-duplex, Wi-Fi shared medium |

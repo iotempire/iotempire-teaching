@@ -60,7 +60,7 @@ cmake --build build -j2 --target simulated_bus
 object dictionary). Optional flags:
 
 - `-t <type>` - pick a device type from a multi-device ESI
-- `--dc` - run Distributed Clocks initialisation at a 1 ms cycle before going to OP
+- `--dc` - run Distributed Clocks initialization at a 1 ms cycle before going to OP
 
 ## 4. Two traps found on 2026-11-30
 
@@ -80,7 +80,7 @@ object dictionary). Optional flags:
    reads it from the slave, not from its own code.
 4. Ask: what would happen on a real bus if the master's expected size were wrong?
    (Answer: the frame layout silently shifts; that is the class's recurring failure mode.)
-5. Optional: run with `--dc` and explain what the distributed clock is synchronising.
+5. Optional: run with `--dc` and explain what the distributed clock is synchronizing.
 
 Do not claim more than this proves. There is no wire, no jitter measurement, no ESC chip,
 and the distributed-clock accuracy in a laptop process is meaningless.
