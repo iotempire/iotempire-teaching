@@ -32,12 +32,14 @@ typedef struct {
 
 msg_t last;
 volatile bool fresh = false;
+volatile uint32_t frames = 0;
 
 // arduino-esp32 2.x callback signature (the platform is pinned to 6.12.0).
 void onRecv(const uint8_t *mac, const uint8_t *data, int len) {
   if (len != (int)sizeof(msg_t)) return;
   memcpy(&last, data, sizeof(msg_t));
   fresh = true;
+  frames++;
 }
 
 void show(const msg_t &m) {
@@ -58,8 +60,15 @@ void onMqtt(String &topic, String &payload) {
 
 void ensureMqtt() {
   if (mqtt.connected()) return;
-  if (!mqtt.connect(NODE_NAME)) return;
-  mqtt.subscribe("espnow/button");
+  static unsigned long lastTry = 0;
+  if (millis() - lastTry < 10000) return;
+  lastTry = millis();
+  if (mqtt.connect(NODE_NAME)) {
+    mqtt.subscribe("espnow/button");
+    Serial.println("[mqtt] connected");
+  } else {
+    Serial.println("[mqtt] failed - retry in 10 s");
+  }
 }
 #endif
 
@@ -109,6 +118,20 @@ void loop() {
   ensureMqtt();
 #endif
   M5.update();
+
+  static unsigned long lastBeat = 0;
+  if (millis() - lastBeat > 5000) {
+    lastBeat = millis();
+#if BRIDGE
+    const char *mq = mqtt.connected() ? "ok" : "down";
+#else
+    const char *mq = "off";
+#endif
+    Serial.printf("[alive] %lus wifi=%s frames=%lu mqtt=%s\n",
+                  millis() / 1000,
+                  WiFi.status() == WL_CONNECTED ? "ok" : "down",
+                  (unsigned long)frames, mq);
+  }
 
   if (!fresh) {
     delay(5);

@@ -63,6 +63,19 @@ section, #172's measurements. Disposable: #112's TTN gateway registration and #1
 Draw the budget as one bar on the board: carve out the terms, then let the free-space ruler run off
 the edge. Thirty seconds of drawing restarts the questions better than repeating the video.
 
+## The USB-CDC trap (observed 2026-12-03)
+
+On the bench machine (`ulno-zbook`), an upload over the S3's built-in USB-JTAG left the board in
+download mode: the device stayed `303a:1001` and no sketch - not even one that only printed to
+`Serial` - produced output. esptool's "hard resetting via RTS pin" does not start the application on
+this board; it resets into the ROM, and so does `esptool.py run` (both tested 2026-12-03). **A power cycle
+is the way out:** on this unit the power button switches off on a **double tap**, not a long press;
+then a short press (or replugging the USB cable) switches it on. The blinking green LED is the
+download state (it is also the charge indicator, so the screen is the reliable signal: dark =
+download, `booting` = running). Before debugging any sketch, power-cycle and reopen the monitor; the
+sketches print `[boot]`, `[wifi]`, `[mqtt]`, `[alive]` and `[btn]`, so an empty monitor after a power
+cycle is a real problem, an empty monitor straight after an upload is not.
+
 ## Handover to the practice half
 
 - The toolchain install (`## ⚙️ Start here`) must have been started during the lecture; the download

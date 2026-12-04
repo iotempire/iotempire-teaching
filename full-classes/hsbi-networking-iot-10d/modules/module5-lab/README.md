@@ -55,6 +55,23 @@ Do not "improve" the `platform` line - it is pinned to `6.12.0` because the ESP-
 - **Monitor stays empty:** close the monitor before uploading, then `pio device monitor`. The
   port is the USB CDC port, `115200`.
 
+### Which state is the board in?
+
+The LED alone does not tell you - it also shows charging. The screen does.
+
+| State | LED | Screen |
+|---|---|---|
+| Running | off, or charging | `booting`, `wifi ...`, or the status bar |
+| Download mode, ready for `pio run -t upload` | green, blinking | dark |
+| Switched off | off | dark |
+
+The side button is three buttons in one (M5PM1 default): **single click** resets the running
+sketch (and powers on when off), **double click** switches off, **long press** enters download
+mode. A click while in download mode did not leave it in our test - switch off and on again.
+
+The battery keeps the board alive while it is unplugged, so replugging is not a reset. After an
+upload, always switch off and on: double click, then a single click.
+
 ## 3. Your values
 
 In each project, copy `include/secrets.h.example` to `include/secrets.h` and fill in:
@@ -70,11 +87,24 @@ In each project, copy `include/secrets.h.example` to `include/secrets.h` and fil
 
 ```sh
 pio run -t upload                         # flash the current folder
-pio device monitor                        # 115200, watch the serial output
+pio device monitor                        # 115200, Ctrl+C quits
 
 # from the laptop, against the pod broker
 mosquitto_pub -h 192.168.14.1 -t stick-a/led/set -m green
 mosquitto_sub -h 192.168.14.1 -v -t '#'
+```
+
+The sketches print a boot trace and a heartbeat, so the monitor is the first debugging tool:
+
+```text
+[boot] screen-mqtt
+[boot] node stick-a, wifi pod14, broker 192.168.14.1:1883
+[wifi] ok, ip 192.168.14.23, rssi -54, channel 6
+[mqtt] connecting to 192.168.14.1:1883 ...
+[mqtt] failed - broker down or wrong MQTT_HOST? retry in 10 s
+[alive] 5s wifi=ok mqtt=down heap=314688
+[btn] A pressed
+[btn] mqtt not connected - not published
 ```
 
 ## 5. Troubleshooting, in the order it usually bites
@@ -83,7 +113,9 @@ mosquitto_sub -h 192.168.14.1 -v -t '#'
 |---|---|
 | No port at all | USB cable is data, not charge-only; udev rules (Linux); `pio device list` |
 | `Failed to connect ... No serial data received` | download mode (above); hold reset while the upload starts |
-| Upload works, screen black | `pio device monitor` - is Wi-Fi connecting? Wrong SSID/password shows as a retry loop |
+| Upload works, screen black | download mode - see section 2. When the app runs the screen shows `booting`; only then blame Wi-Fi (wrong SSID/password shows `wifi FAILED`) |
+| No `[alive]` lines in the monitor | Wrong port, or the monitor was opened before the board reset; close it and reopen. Baud is 115200 |
+| Monitor empty right after an upload | The S3 stays in download mode. Power-cycle as in section 2; `esptool.py run` does not start it |
 | MQTT never connects | broker IP, port 1883, and that the router's Mosquitto is running |
 | Screen ignores `mosquitto_pub` | topic must be exactly `<NODE_NAME>/led/set`; check with `mosquitto_sub -t '#'` |
 | ESP-NOW silence | both boards on the same AP/channel; `PEER_MAC` copied from the receiver; antenna not shielded by the case |

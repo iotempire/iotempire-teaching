@@ -66,6 +66,7 @@ void setup() {
 
   mqtt.begin(MQTT_HOST, MQTT_PORT, net);
   snprintf(clientId, sizeof(clientId), "%s-tx", NODE_NAME);
+  Serial.println("[boot] espnow-sender");
   unsigned long started = millis();
   while (!mqtt.connect(clientId) && millis() - started < 10000) {
     delay(500);
@@ -96,6 +97,16 @@ void loop() {
     out.seq++;
     esp_now_send(PEER, (uint8_t *)&out, sizeof(out));
     Serial.printf("sent #%lu pressed=%u\n", (unsigned long)out.seq, out.pressed);
+  }
+
+  static unsigned long lastBeat = 0;
+  if (millis() - lastBeat > 5000) {
+    lastBeat = millis();
+    Serial.printf("[alive] %lus wifi=%s mqtt=%s ch=%d sent=%lu\n",
+                  millis() / 1000,
+                  WiFi.status() == WL_CONNECTED ? "ok" : "down",
+                  mqtt.connected() ? "ok" : "down",
+                  WiFi.channel(), (unsigned long)out.seq);
   }
   delay(10);
 }
