@@ -7,10 +7,13 @@
 //
 // The board joins the pod Wi-Fi on purpose: ESP-NOW and Wi-Fi share one radio,
 // so both boards sit on the same channel only because they use the same AP.
+// If no AP answers within 20 s, the sketch runs ESP-NOW on FALLBACK_CHANNEL
+// instead - that is the test path when there is no router on the desk.
 
 #include <Arduino.h>
 #include <M5Unified.h>
 #include <WiFi.h>
+#include <esp_wifi.h>
 #include <esp_now.h>
 #include <MQTT.h>
 #include "secrets.h"
@@ -23,6 +26,7 @@ typedef struct {
 } msg_t;
 
 static const uint8_t PEER[6] = PEER_MAC;
+static const uint8_t FALLBACK_CHANNEL = 1;   // both boards must use the same one
 WiFiClient net;
 MQTTClient mqtt(256);
 msg_t out = {0, 0, {0, 0, 0}, 21.5f};
@@ -45,11 +49,22 @@ void setup() {
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   line("wifi ...");
-  while (WiFi.status() != WL_CONNECTED) {
+  unsigned long wifiStart = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - wifiStart < 20000) {
     delay(200);
     M5.update();
   }
-  Serial.printf("sender MAC %s channel %d\n", WiFi.macAddress().c_str(), WiFi.channel());
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.printf("sender MAC %s channel %d\n", WiFi.macAddress().c_str(), WiFi.channel());
+  } else {
+    // No AP reachable: ESP-NOW still works on a fixed channel. Do not retry
+    // Wi-Fi later - a late join would move the radio off this channel.
+    WiFi.disconnect();
+    esp_wifi_set_channel(FALLBACK_CHANNEL, WIFI_SECOND_CHAN_NONE);
+    Serial.printf("no wifi - espnow on fixed channel %u, MAC %s\n",
+                  FALLBACK_CHANNEL, WiFi.macAddress().c_str());
+    line("no wifi ch1");
+  }
 
   if (esp_now_init() != ESP_OK) {
     Serial.println("esp_now_init failed");
@@ -67,11 +82,14 @@ void setup() {
   mqtt.begin(MQTT_HOST, MQTT_PORT, net);
   snprintf(clientId, sizeof(clientId), "%s-tx", NODE_NAME);
   Serial.println("[boot] espnow-sender");
-  unsigned long started = millis();
-  while (!mqtt.connect(clientId) && millis() - started < 10000) {
-    delay(500);
+  if (WiFi.status() == WL_CONNECTED) {
+    unsigned long started = millis();
+    while (!mqtt.connect(clientId) && millis() - started < 10000) {
+      delay(500);
+    }
   }
-  line(mqtt.connected() ? "ready" : "mqtt down");
+  if (mqtt.connected()) line("ready");
+  else if (WiFi.status() == WL_CONNECTED) line("mqtt down");
 }
 
 void loop() {
@@ -80,7 +98,8 @@ void loop() {
 
   static unsigned long lastSend = 0;
   static unsigned long lastMqttTry = 0;
-  if (!mqtt.connected() && millis() - lastMqttTry > 5000) {
+  if (WiFi.status() == WL_CONNECTED && !mqtt.connected() &&
+      millis() - lastMqttTry > 5000) {
     lastMqttTry = millis();
     mqtt.connect(clientId);
   }

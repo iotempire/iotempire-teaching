@@ -8,12 +8,17 @@
 //
 // The MAC of this board is printed on its screen and on the serial port.
 // That is the value that goes into PEER_MAC on the sender.
+//
+// If no AP answers within 20 s, the sketch runs ESP-NOW on FALLBACK_CHANNEL -
+// that is the test path without a router. Set BRIDGE 0 for that test so no
+// MQTT connect is attempted at all.
 
 #define BRIDGE 1        // 0 = ESP-NOW only, 1 = also bridge to MQTT
 
 #include <Arduino.h>
 #include <M5Unified.h>
 #include <WiFi.h>
+#include <esp_wifi.h>
 #include <esp_now.h>
 #include "secrets.h"
 
@@ -29,6 +34,8 @@ typedef struct {
   uint8_t  pad[3];
   float    celsius;
 } msg_t;
+
+static const uint8_t FALLBACK_CHANNEL = 1;   // both boards must use the same one
 
 msg_t last;
 volatile bool fresh = false;
@@ -60,6 +67,7 @@ void onMqtt(String &topic, String &payload) {
 
 void ensureMqtt() {
   if (mqtt.connected()) return;
+  if (WiFi.status() != WL_CONNECTED) return;
   static unsigned long lastTry = 0;
   if (millis() - lastTry < 10000) return;
   lastTry = millis();
@@ -84,9 +92,17 @@ void setup() {
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  while (WiFi.status() != WL_CONNECTED) {
+  unsigned long wifiStart = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - wifiStart < 20000) {
     delay(200);
     M5.update();
+  }
+  if (WiFi.status() != WL_CONNECTED) {
+    // No AP reachable: ESP-NOW still works on a fixed channel. Do not retry
+    // Wi-Fi later - a late join would move the radio off this channel.
+    WiFi.disconnect();
+    esp_wifi_set_channel(FALLBACK_CHANNEL, WIFI_SECOND_CHAN_NONE);
+    Serial.printf("no wifi - espnow on fixed channel %u\n", FALLBACK_CHANNEL);
   }
 
   M5.Display.fillScreen(TFT_BLACK);
@@ -105,9 +121,11 @@ void setup() {
 #if BRIDGE
   mqtt.begin(MQTT_HOST, MQTT_PORT, net);
   mqtt.onMessage(onMqtt);
-  unsigned long started = millis();
-  while (!mqtt.connect(NODE_NAME) && millis() - started < 10000) delay(500);
-  if (mqtt.connected()) mqtt.subscribe("espnow/button");
+  if (WiFi.status() == WL_CONNECTED) {
+    unsigned long started = millis();
+    while (!mqtt.connect(NODE_NAME) && millis() - started < 10000) delay(500);
+    if (mqtt.connected()) mqtt.subscribe("espnow/button");
+  }
   Serial.printf("mqtt %s\n", mqtt.connected() ? "ok" : "down");
 #endif
 }

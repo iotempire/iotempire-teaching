@@ -128,7 +128,7 @@ a NAT.
 - Two hosts behind that NAT cannot reach each other through the public address: the NAT would have
 to send a packet from inside to its own public address and back in. That is **hairpinning**, and
 the campus edge does not do it. eduroam client isolation closes the same shortcut on Wi-Fi.
-- So both nodes keep an **outbound** session to the lighthouse (UDP 4242). The NAT creates a
+- So both nodes keep an **outbound** session to the lighthouse (UDP 4545). The NAT creates a
 mapping for each. The lighthouse learns both mappings and forwards one peer's packets into the
 other's mapping.
 - The relay sees the public addresses and the overlay addresses. It **cannot read the payload**:
@@ -140,19 +140,19 @@ out, the lighthouse introduces them, and the path becomes direct.
 ```mermaid
 flowchart LR
     subgraph campus["Campus LAN: one public IPv4, NAT without hairpinning"]
-        R["Pod router 10.100.0.14"]
-        H["Instructor host 10.100.0.3"]
+        R["Pod router 10.100.0.24"]
+        H["Instructor host 10.100.0.7"]
     end
     V["VPS: lighthouse and relay 10.100.0.1"]
-    R -.->|direct UDP 4242, dropped| H
-    R -->|UDP 4242 out| V
-    H -->|UDP 4242 out| V
+    R -.->|direct UDP 4545, dropped| H
+    R -->|UDP 4545 out| V
+    H -->|UDP 4545 out| V
     V -->|relay, still encrypted| R
     V -->|relay, still encrypted| H
 ```
 
-Say the path as numbers: `10.100.0.14` -> campus NAT `212.201.138.168:random` -> `10.100.0.1:4242`
--> back down the peer's mapping -> `10.100.0.3`. Two NAT mappings, one relay, two trips to the VPS.
+Say the path as numbers: `10.100.0.24` -> campus NAT `212.201.138.161:random` -> `10.100.0.1:4545`
+-> back down the peer's mapping -> `10.100.0.7`. Two NAT mappings, one relay, two trips to the VPS.
 
 ### 6.2 Up to what message frequency is MQTT the right protocol?
 

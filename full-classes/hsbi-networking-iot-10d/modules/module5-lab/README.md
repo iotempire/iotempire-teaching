@@ -72,6 +72,20 @@ mode. A click while in download mode did not leave it in our test - switch off a
 The battery keeps the board alive while it is unplugged, so replugging is not a reset. After an
 upload, always switch off and on: double click, then a single click.
 
+### Test without an AP (desk check)
+
+The sketches do not need a router to prove the radio works. After 20 s without Wi-Fi they switch
+to a fixed channel and say so on the screen.
+
+1. In `espnow-receiver`, set `#define BRIDGE 0` (no MQTT attempt), flash, and note the MAC on the
+   screen.
+2. Put that MAC into `espnow-sender/include/secrets.h` as `PEER_MAC`, flash the sender.
+3. Both boards boot with `no wifi ch1`; the sender prints `sent #n` every second and the receiver
+   turns green and shows the counter.
+
+Both boards must take the same path. If one joins the pod AP and the other does not, they end up on
+different channels and see nothing - power-cycle both before the test.
+
 ## 3. Your values
 
 In each project, copy `include/secrets.h.example` to `include/secrets.h` and fill in:

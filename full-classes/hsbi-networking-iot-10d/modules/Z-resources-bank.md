@@ -469,7 +469,7 @@ Every one of these is a TCP/IP **Application**-layer protocol; the transport col
 - **Capturing on `any`:** `tcpdump -i any` can show the same packet twice (ingress and egress). Note the interface when you interpret a capture.
 - **Nebula has no `nebula1`:** run it in the foreground first (`/etc/nebula/nebula -config …`) instead of with `nohup`; the error is almost always a wrong `pki.*` path, a missing lighthouse in `static_host_map`, or a key with the wrong permissions.
 - **`certificate is not yet valid` / `expired`:** the node clock is wrong. Check `date` on the router (NTP) before touching certificates.
-- **Overlay ping works one way:** the receiving node's firewall is blocking the Nebula UDP port (default `4242`) - outbound UDP is open by default, inbound is not.
+- **Overlay ping works one way:** the receiving node's firewall is blocking the Nebula UDP port (default `4242`; this class's lighthouse listens on `4545`) - outbound UDP is open by default, inbound is not.
 - **Windows installer fails silently:** `install.ps1` needs an **elevated** PowerShell and `nebula.exe` on `PATH` (or in `C:\Program Files\Nebula\`). `-NoStart` isolates install problems from service problems.
 - **After a re-sign:** refresh only the credentials (`install.sh --certs-only` / `install.ps1 -CertsOnly` / copy the `.crt` on the router) - do not overwrite a working config just because the certificate changed.
 - **Retained MQTT messages:** a “live” test may show an old retained value. Clear retained state or publish a fresh value before you draw conclusions.
