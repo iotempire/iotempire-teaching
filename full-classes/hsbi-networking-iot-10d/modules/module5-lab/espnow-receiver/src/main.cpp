@@ -2,9 +2,11 @@
 //
 // Receives the frame and shows it. With BRIDGE 1 it also republishes the frame
 // to MQTT and subscribes to "espnow/button", so the same button press arriving
-// over MQTT can be compared with the ESP-NOW frame:
-//   green = the frame arrived over ESP-NOW
-//   blue  = the press arrived over MQTT
+// over MQTT can be compared with the ESP-NOW frame. The screen is split:
+//   top half green    = the button frame (pressed=1) arrived over ESP-NOW
+//   bottom half blue  = the same press arrived over MQTT
+// Counter frames only update the text; 1.5 s after a press the screen goes
+// back to black, so every press is a visible change.
 //
 // The MAC of this board is printed on its screen and on the serial port.
 // That is the value that goes into PEER_MAC on the sender.
@@ -49,19 +51,36 @@ void onRecv(const uint8_t *mac, const uint8_t *data, int len) {
   frames++;
 }
 
+// Only a button frame turns the top half green. If every counter frame painted
+// the screen green, it would already be green when the press arrives, and the
+// press would only be visible as the MQTT blue.
+uint16_t topBg = TFT_BLACK;               // green after a button frame
+uint16_t botBg = TFT_BLACK;               // blue after the MQTT message
+unsigned long colorShownAt = 0;           // last time green or blue was painted
+const unsigned long HOLD_MS = 1500;       // then both halves go back to black
+
+int half() { return M5.Display.height() / 2; }
+
 void show(const msg_t &m) {
-  M5.Display.fillScreen(TFT_GREEN);
-  M5.Display.setTextColor(TFT_BLACK, TFT_GREEN);
+  static bool first = true;               // clear the boot text (MAC, channel) once
+  if (first) { first = false; M5.Display.fillScreen(TFT_BLACK); }
+  if (m.pressed) {
+    topBg = TFT_GREEN;
+    colorShownAt = millis();
+    M5.Display.fillRect(0, 0, M5.Display.width(), half(), topBg);
+  }
+  M5.Display.setTextColor(topBg == TFT_GREEN ? TFT_BLACK : TFT_WHITE, topBg);
   M5.Display.setCursor(2, 2);
-  M5.Display.printf("ESPNOW #%lu\npressed %u\ntemp %.1f",
-                    (unsigned long)m.seq, m.pressed, m.celsius);
+  M5.Display.printf("ESPNOW #%lu  pressed %u  ", (unsigned long)m.seq, m.pressed);
 }
 
 #if BRIDGE
 void onMqtt(String &topic, String &payload) {
-  M5.Display.fillScreen(TFT_BLUE);
-  M5.Display.setTextColor(TFT_WHITE, TFT_BLUE);
-  M5.Display.setCursor(2, 2);
+  botBg = TFT_BLUE;
+  colorShownAt = millis();                // also resets the screen if the ESP-NOW frame was lost
+  M5.Display.fillRect(0, half(), M5.Display.width(), M5.Display.height() - half(), botBg);
+  M5.Display.setTextColor(TFT_WHITE, botBg);
+  M5.Display.setCursor(2, half() + 2);
   M5.Display.print(String("MQTT ") + payload);
 }
 
@@ -91,6 +110,10 @@ void setup() {
   Serial.begin(115200);
 
   WiFi.mode(WIFI_STA);
+  // Keep the radio awake. With the default modem sleep the receiver switches
+  // its radio off between AP beacons and misses ESP-NOW frames that arrive in
+  // that moment (about 10 % of the frames in our test, 0 % with sleep off).
+  WiFi.setSleep(false);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   unsigned long wifiStart = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - wifiStart < 20000) {
@@ -131,6 +154,12 @@ void setup() {
 }
 
 void loop() {
+  // Back to black HOLD_MS after the last color, so the next press is visible again.
+  if (colorShownAt && millis() - colorShownAt > HOLD_MS) {
+    colorShownAt = 0;
+    topBg = botBg = TFT_BLACK;
+    M5.Display.fillScreen(TFT_BLACK);
+  }
 #if BRIDGE
   mqtt.loop();
   ensureMqtt();

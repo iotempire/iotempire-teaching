@@ -11,11 +11,13 @@ Four projects, all the same board configuration, one `src/main.cpp` each:
 |---|---|
 | `screen-mqtt/` | Subscribes to `<node>/led/set` and fills the screen; button A publishes `<node>/button` |
 | `espnow-sender/` | Sends a counter to the receiver's MAC once a second; button A sends immediately and publishes `espnow/button` |
-| `espnow-receiver/` | Shows the frame (green); with `#define BRIDGE 1` it also publishes `<node>/espnow` and shows `espnow/button` (blue) |
+| `espnow-receiver/` | Shows the counter; a button frame turns the top half green. With `#define BRIDGE 1` it also publishes `<node>/espnow` and turns the bottom half blue on `espnow/button` |
 | `ds18b20/` | Stretcher: reads the Grove temperature probe and publishes `<node>/temp` |
 
 The StickS3 has **no user LED** - the screen is the output. Green and blue on the receiver are
-the two paths: green = the ESP-NOW frame, blue = the same press through the broker.
+the two paths of one button press: top half green = the ESP-NOW frame, bottom half blue = the
+same press through the broker. Counter frames only update the text, and 1.5 s after a press the
+screen goes back to black.
 
 ## 1. One laptop per pod: the toolchain
 
@@ -81,7 +83,7 @@ to a fixed channel and say so on the screen.
    screen.
 2. Put that MAC into `espnow-sender/include/secrets.h` as `PEER_MAC`, flash the sender.
 3. Both boards boot with `no wifi ch1`; the sender prints `sent #n` every second and the receiver
-   turns green and shows the counter.
+   shows the counter. Press A on the sender: the top half of the receiver turns green.
 
 Both boards must take the same path. If one joins the pod AP and the other does not, they end up on
 different channels and see nothing - power-cycle both before the test.
