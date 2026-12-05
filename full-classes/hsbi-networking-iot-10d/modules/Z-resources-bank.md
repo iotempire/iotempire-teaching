@@ -449,6 +449,27 @@ Every one of these is a TCP/IP **Application**-layer protocol; the transport col
 | Holding Registers           | 0x2000–0x2FFF    | Temperature x10       |
 | Input Registers             | 0x3000–0x3FFF    | Analog sensor readings  |
 
+<a id="ecosystem-map"></a>
+### 📌 Ecosystem map: firmware, hubs, and code (verified 2026-12-05)
+
+Firmware frameworks, hubs, and code are different layers, not competitors. A node can run IoTempower, ESPHome, or Tasmota and still publish to the same Mosquitto broker; Home Assistant, openHAB, or FHEM can sit above it. The fleet discipline - identity, declarative config, OTA, rollback, drift - is the same in all of them.
+
+| Tool | Layer | License | What it generates or gives you | Use it when |
+|---|---|---|---|---|
+| [IoTempower](https://github.com/iotempire/iotempower) | firmware framework + fleet | MIT | Generates the PlatformIO runtime and the device wiring from `setup.cpp`; one `deploy` for serial or OTA | custom nodes, a Linux host, a fleet of your own definitions |
+| [ESPHome](https://esphome.io/) | firmware framework (YAML) | GPLv3 for the C++ runtime, MIT for the Python tooling | Compiles firmware from YAML; native Home Assistant API; OTA | declarative nodes, a Home Assistant home |
+| [Tasmota](https://tasmota.github.io/docs/) | flash-and-configure firmware | GPLv3 | A fixed firmware configured by web UI, MQTT, rules, or the Berry interpreter; OTA | make a device smart without writing firmware |
+| [Home Assistant](https://www.home-assistant.io/) | hub, UI, automation | Apache-2.0 | MQTT discovery, entities, dashboards, automations | integrate and automate; not firmware |
+| [openHAB](https://www.openhab.org/) | hub, UI, automation | EPL-2.0 | A Java-based hub with bindings and rules | the enterprise/Java alternative to Home Assistant |
+| [FHEM](https://fhem.de/) | hub, automation | GPL | A long-running Perl-based home server | older German installations |
+| [Arduino / PlatformIO](https://platformio.org/) | code | - | You write the firmware; maximum control | custom boards (for example the ESP32-C6), LLM-generated code |
+
+- **Tasmota v16.0.0** (2026-10-16) ships an ESP32-C6 binary (`tasmota32c6.bin`) and Berry in every `tasmota32` build. A M5StickS3 is not a plug-and-play Tasmota target: the display and the PMIC are not supported. Use a Sonoff plug or a plain ESP32 for a Tasmota demo. Tasmota is a separate firmware, not an IoTempower flash target; it is here as a contrast, not an integration.
+- **ESPHome** supports the ESP32-S3 and the ESP32-C6 through the ESP-IDF path; verify the board before you promise it in class. The M5Stick display and PMIC need extra configuration.
+- **Home Assistant is a hub, not firmware.** It consumes MQTT topics; it does not replace the node's firmware. Node-RED is the integration and automation extension when the HA UI is not enough.
+- **IoTempower has rudimentary Home Assistant plug-and-play.** Its MQTT topics can be discovered by Home Assistant; check the current IoTempower documentation before you promise a setup.
+- **The overlay is what makes a home lab reachable.** A Nebula client on the home host or the pod router gives the campus a path without a port forward - the Module 3 argument applied at home.
+
 <a id="software--library-landmarks"></a>
 ## 📚 Software & Library Landmarks
 

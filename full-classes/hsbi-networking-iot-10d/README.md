@@ -44,7 +44,7 @@ And this class is always in flux — that is a feature, not a bug. No course is 
 
 - **11 dates / 48 school hours** (45-minute units, ≈ 36 clock hours), one module per teaching date; the project shares the last dates.
 - **Module 0 (pre-study):** portfolio setup, a network mental model, packet-journey videos, and a first MQTT exploration — completed before the first date (or run as the first in-class module when the cohort needs more setup time).
-- **Modules 1–7:** one technical studio per teaching date — the IoT continuum, local networking and OpenWrt, Nebula and remote MQTT, MQTT and integration, wireless and ESP-NOW, industrial protocols, and a fleet clinic.
+- **Modules 1–7:** one technical studio per teaching date - the IoT continuum, local networking and OpenWrt, Nebula and remote MQTT, MQTT and integration, wireless and ESP-NOW, industrial protocols, and a fleet demo with a device studio.
 - **Modules 8–9:** the final-project arc — a multi-node, multi-protocol IoT system built and documented in a merged **Project Team** of 4–6 (two Task Pods), then presented as the closing section of the technical engineering report on the final date.
 
 The full module list, one-line summaries, and the session roadmap live in the **[module index](./modules/00-index.md)**.

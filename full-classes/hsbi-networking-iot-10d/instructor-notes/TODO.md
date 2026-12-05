@@ -201,16 +201,48 @@
 
 ## Module 5 - after the session
 
-- [ ] **Decide demo-only vs one hands-on OTA in Module 7 - after Module 5 (and Module 6).**
-      Module 7 currently keeps one declared node and one OTA per pod; the alternative is a
-      demonstration only, with the fleet deployment entirely in the project must-have. Judge it on
-      how the pace and the breakage feel in Modules 5 and 6: if the room runs slower than planned,
-      cutting Tasks 2–3 buys two hours for the drill and the project. Record the outcome in the ADR
-      if it changes the shape; the syllabus goal 8 wording is tied to this (item above).
+- [x] **Decide demo-only vs one hands-on OTA in Module 7 - after Module 5 (and Module 6).**
+      Decided 2026-12-05: [D32](./00-architecture-decisions.md#d32). Module 7 is a fleet show, an
+      ecosystem map, a device studio, and one OTA; the fleet capability is assessed tool-agnostically
+      (IoTempower, ESPHome, Tasmota, or a small OTA script). Syllabus goal 8, must-have 6, and the
+      rubric are updated; IoTempower stays the demo and one option.
 
 - [ ] **Decide whether the blackboard opener repeats in Module 7.** [D28](./00-architecture-decisions.md#d28) keeps it in Module 5 only for WS 2026/27, because repeating it in every module is the duplication [D26](./00-architecture-decisions.md#d26) forbids. If the session lands, Module 7 is the candidate (fleet day, same experimental character); if not, it stays a one-off. Either way, Modules 6 and 9 do not get it.
 
+- [ ] **Fix two Module 5 lab bugs reported in class (2026-12-05).**
+      - `screen-mqtt`: only green worked; the other color names did not fill the screen. Check the
+        raw payload in the `[mqtt]` line (quotes, JSON, trailing whitespace), the exact topic, and
+        whether the status-bar repaint hides the color. Start with `mosquitto_sub -v -t '#'` and
+        publish `red`, `blue`, `white` by hand.
+      - `espnow-sender`: `pressed` stayed 0 even when A was pressed. Check `M5.BtnA` versus
+        `M5.BtnB`/`M5.BtnPWR` on the StickS3, that `M5.update()` runs before `wasPressed()`, and log
+        the raw button state once. Confirm the receiver decodes the same struct layout.
+      - These are the prepared sketches, not the hardware: two students and Fabian got ESP-NOW
+        running on the Nano C6 with Claude during Module 5. Keep the C6 in the studio.
+
+## Module 7 - next run
+
+- [ ] **Baselines for the device studio.** One known-good PlatformIO project per board: M5StickS3
+      (reuse `module5-lab/screen-mqtt`) and M5Stack Nano C6 (ESP32-C6, new). Each publishes one sensor
+      to `<node>/<device>` and carries the `[boot]`/`[wifi]`/`[mqtt]`/`[alive]` trace. The C6 is
+      already proven: two students and Fabian got ESP-NOW running on it with Claude during Module 5,
+      so start from their setup. Verify the C6 toolchain and the MQTT client before the session; the
+      prompt in Module 7 Appendix C assumes the baseline exists.
+- [ ] **Ecosystem map, re-checked.** Tasmota v16.0.0 (2026-10-16) has an ESP32-C6 binary and Berry in
+      every `tasmota32` build; ESPHome supports the S3/C6 through ESP-IDF; check the StickS3 display and
+      PMIC notes. Licenses verified 2026-12-05: IoTempower MIT, ESPHome GPLv3 runtime + MIT tooling,
+      Tasmota GPLv3, Home Assistant Apache-2.0, openHAB EPL-2.0, FHEM GPL.
+- [ ] **Tasmota live demo.** Only if a supported plug (Sonoff or similar) is in the kit; a StickS3 is
+      not a plug-and-play Tasmota target. Otherwise a five-minute web UI and MQTT walk-through.
+- [ ] **Home Assistant + Node-RED + Nebula home-lab track.** One page for students who run HA at home:
+      MQTT discovery, Node-RED as the automation extension, a Nebula client on the home host, one
+      integrated service, one failure test. This is a project/stretch track, not a new module.
+
 ## Module 6 - next run
+
+- [ ] **Replace the ETG animation.** The 2026-12-05 review found the official 3D animation has no
+      argument; use the RealPars EtherCAT video plus the Wireshark `ethercat.cap.gz` capture (EtherType
+      0x88A4, LRW, working counter) and keep KickCAT as the optional live demo.
 
 - [ ] **Decide the last fieldbus bridge: simulate EtherCAT or CANopen.** Module 6 ends with Modbus
       and a contrast to EtherCAT. Simulation is possible without industrial hardware: **KickCAT**

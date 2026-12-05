@@ -2,7 +2,7 @@
 
 [← Back to Module 7](./07-fleet-management-and-iotempower.md) | [Quick module index](./00-index.md) | [Next: Module 9 →](./09-project-presentation-and-portfolio.md)
 
-**Course placement:** the project block - kickoff in the last two school hours of Module 6 (Dec 11), build in the two BS slots of Dec 14 after the Module 7 clinic and Checkpoint 2, then Dec 15, Dec 18, and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
+**Course placement:** the project block - kickoff in the last two school hours of Module 6 (Dec 11), build in the two BS slots of Dec 14 after the Module 7 fleet and device session and Checkpoint 2, then Dec 15, Dec 18, and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
 
 ## 🎯 Learning Goals
 
@@ -22,13 +22,13 @@ By the end of this module, you can:
 
 **Stadtwerke Gütersloh** is about to run its first winter with the new monitoring system. **Petra Sommer** is on call. At 3 a.m. an intermediate router loses power, a sensor node reboots, and the MQTT broker restarts after an update. The control room must still show the last known state, flag what is stale, and recover without a technician driving across the city.
 
-Your **Project Team** - two Task Pods merged into 4–6 people - is the engineering team behind that night. You pick a stakeholder story (Stadtwerke, Lumenwerk's remote exhibition, Klimapark's greenhouse, Frachtflow's warehouse, or one of your own), turn it into a multi-node architecture, and then do the thing that separates a demo from a system: break it on purpose and prove it recovers.
+Your **Project Team** - two Task Pods merged into 4–6 people - is the engineering team behind that night. You pick a stakeholder story (Stadtwerke, Lumenwerk's remote exhibition, Klimapark's greenhouse, Frachtflow's warehouse, a home lab with Home Assistant, or one of your own), turn it into a multi-node architecture, and then do the thing that separates a demo from a system: break it on purpose and prove it recovers.
 
 ## 🧭 How the project runs
 
 Kickoff (in Module 6) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighboring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
 
-**Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** - Node-RED, the Python services, and IoTempower with PlatformIO preinstalled. It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
+**Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** - Node-RED, the Python services, and your fleet tool (IoTempower and PlatformIO are preinstalled; ESPHome or Tasmota work too). It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
 
 ## 📖 What could break?
 
@@ -85,7 +85,7 @@ Verify that your system meets the Final Project Must-Haves:
 2. Multi-Network: At least two distinct communication/networking layers working together (e.g. ESP-NOW → Wi-Fi gateway; a Nebula overlay; or, optionally, an OpenWrt B.A.T.M.A.N. showcase).
 3. Structured MQTT Topics: Clear, documented hierarchy with QoS, Retain for state topics, and LWT for node health.
 4. Integration Engine: Node-RED flow and/or Python script orchestrating real-time logic.
-5. Declarative Management: At least one node managed and updatable via IoTempower Over-The-Air (OTA).
+5. Declarative Management: At least one node managed and updated over the air with a documented tool (for example IoTempower, ESPHome, Tasmota, or a small OTA script), with the configuration, the update, and the post-reboot proof.
 
 ### ★ Task 3: Fault Injection & Resilience Testing
 

@@ -88,6 +88,7 @@ records short; link to the artefact instead of pasting it.
 | [D29](#d29) | IoTempower is one framework, not the curriculum; sustainability is a mention (reuse, not procurement) | accepted | Module 7, Appendix A |
 | [D30](#d30) | Screen the LoRa videos in class; the link budget is the exercise | accepted | Module 5, first move |
 | [D31](#d31) | Module 5 ships the code; students flash and change constants | accepted | Module 5, [`modules/module5-lab/`](../modules/module5-lab/README.md) |
+| [D32](#d32) | Fleet capability is assessed tool-agnostically; IoTempower is demonstrated, not required | accepted | Module 7, syllabus, resource bank |
 
 ## 1. Provenance — how this class came to be
 
@@ -735,12 +736,12 @@ with at least one instructor present and almost no lecture.
 **Decision.** Publish and plan in **school hours**, explain the 45-minute unit once in
 the syllabus, and treat Ü, BS, and P as the same active format in the room. Use the
 real dates: Module 3 on Nov 20, Module 4 on Nov 27, Module 5 on Dec 4, Module 6 plus
-project kickoff on Dec 11, Module 7 clinic plus project build on Dec 14, project
+project kickoff on Dec 11, Module 7 fleet and device session plus project build on Dec 14, project
 build on Dec 15/18/21, and presentation on Dec 22. Module 3 gets one 4-school-hour
 date. No per-task time estimates are added to modules.
 
 **Consequences.** Module 6 must fit its first slot and may leave finishing work as
-homework before the kickoff. Module 7 is a 3-hour clinic; the full task set remains
+homework before the kickoff. Module 7 is a 3-hour fleet and device session ([D32](#d32)); the full task set remains
 for a future run. The project has no long homework gap, so it must be scoped for
 in-class work. The administrative labels stay compatible with the traditional
 module handbook and Prüfungsordnung while the room keeps the modern studio format.
@@ -984,6 +985,8 @@ re-bundle cycle that comes with it.
 - **IoTempower stays what it is in Module 7: one IoT framework that simplifies PlatformIO and the Arduino IDE.** The class teaches the discipline it encodes — a declarative node, a stable identity, one deployment path — not the tool. There is no pivot to a framework-first curriculum; the MCU-level work (radio, latency, a raw frame) stays in Module 5, and a student must be able to say why they would choose IoTempower over a raw PlatformIO project.
 - **Sustainability is a mention, not a goal or a module.** The class points at reuse it already practices: IoTempower and Node-RED install on [Termux](https://github.com/iotempire/iotempower/blob/master/doc/installation.rst), so an old Android phone can be a node host; a Raspberry Pi 4 is a lab server; the Pi fleet becomes fieldbus trainers instead of e-waste ([`module6-kickcat-lab/`](./module6-kickcat-lab/README.md)). One short paragraph in [Module 7](../modules/07-fleet-management-and-iotempower.md) carries it. No new learning goal, no assessment, no CO2 arithmetic.
 
+**Assessment note.** [D32](#d32) (2026-12-05) narrows the assessment to the capability; the Module 7 demo stays.
+
 **Why.** The instructor wrote IoTempower, so the class must be able to say out loud that the framework is a convenience, not the subject — otherwise the course reads as training for one author's tool, and the de-bloat rule ([D26](#d26)) is broken in the most expensive way. The handbook is the constraint ([D1](#d1)); sustainability is not in its outcomes, so it can be a lens but not a goal. The name is also honest: the “S” in *Putting the S back into IoT* (DEBS 2024) is **Sensor and Actor Systems**, so sustainability is a separate axis and should not borrow that paper's authority.
 
 **Consequences.** Students can argue framework versus raw PlatformIO with the same evidence; the Pi fleet gets a stated purpose (pod servers, measurement stations, fieldbus trainers); sustainability claims stay concrete (device lifetime, reuse) instead of decorative. If a cohort wants more, the next step is a measured case — for example, how many labs ran on hardware that would otherwise have been scrapped — not a new module.
@@ -1018,13 +1021,32 @@ re-bundle cycle that comes with it.
 
 **The StickS3 has no user LED.** Its only LED is the battery-charge indicator behind the PMIC (M5PM1, I2C `0x6e`, `PYG0_CHG_STAT`), not a GPIO. The screen is the output. The M5StickC Plus is the backup board: `board = m5stick-c`, red LED on GPIO10, active low.
 
-**Consequences.** The module now carries an experimental bar above the hands-on half. Writing code from scratch moves to Module 7 (IoTempower) and to the project. The lab is tracked student material, `secrets.h` is git-ignored, and the four sketches compile against the pinned platform (checked 2026-12-02 on a clean toolchain). Appendix A keeps the small reading copies and points at the lab, which is duplication to trim next run.
+**Consequences.** The module now carries an experimental bar above the hands-on half. Writing code from scratch moves to Module 7 (device studio) and to the project. The lab is tracked student material, `secrets.h` is git-ignored, and the four sketches compile against the pinned platform (checked 2026-12-02 on a clean toolchain). Appendix A keeps the small reading copies and points at the lab, which is duplication to trim next run.
 
 **Alternatives rejected.** Writing the sketches in class - no time and no prior C++. Only a demo by the instructor - the goals need the students' hands. A different board (ESP32 MiniKit, Wemos D1) - the StickS3 is what the class owns, and the official M5Stack path works.
 
 **Evidence.** [`modules/module5-lab/`](../modules/module5-lab/), four projects compiled 2026-12-02; Module 5 Tasks 2-4 and 6; the flash card in the lab README.
 
 **Revisit when** the next cohort has PlatformIO experience, or when Module 5 gets a second slot and can afford the blank-file version.
+
+<a id="d32"></a>
+### D32 - Fleet capability is assessed tool-agnostically; IoTempower is demonstrated, not required
+
+**Status:** accepted for WS 2026/27.
+
+**Context.** D29 already says IoTempower is one framework, not the curriculum, but the syllabus still named it in learning goal 8, must-have 6, and the rubric. The instructor wrote the framework, so a required tool reads as training for one author's project. The cohort asked for device practice and home-lab work, and Module 7 is the only slot before Checkpoint 2.
+
+**Decision.** Module 7 is a fleet show, an ecosystem map, a device studio, and one OTA. The instructor updates the class fleet with IoTempower as a demonstration, not a clinic. Students choose a documented tool for their own node and the project: IoTempower, ESPHome, Tasmota, or a small PlatformIO/ArduinoOTA script. The must-have is the capability - declarative configuration, a stable identity, OTA, post-reboot proof, rollback - not the brand. Home Assistant, openHAB, and FHEM are hubs, not firmware; Node-RED stays the integration layer. Home Assistant is an optional project track and an optional home-lab stretch.
+
+**Why.** Aligns the assessment with D29, removes the author's-tool critique, and spends the slot on practice that feeds the project's 4+ nodes. The fleet discipline survives because the evidence is the same: the first message after the reboot, not the command's exit code. A demo on thirty sticks teaches the pattern faster than a three-hour clinic.
+
+**Consequences.** Syllabus goal 8, must-have 6, and the rubric lose the brand. Module 7 is reworked. The class needs one known-good baseline per board (StickS3, Nano C6) and a one-page ecosystem map. Tasmota v16.0.0 (2026-10-16) has an ESP32-C6 binary and Berry in every `tasmota32` build, but a StickS3 is not a plug-and-play Tasmota target. Teams whose tool is not working by Checkpoint 2 switch to a baseline. The project still requires an OTA path; a team that hand-flashes four nodes does not meet it.
+
+**Alternatives rejected.** Keep IoTempower required - the conflict D29 names. Drop the fleet goal - loses the systems lesson and weakens the project. Make Home Assistant a core module - a host, a port, an account, and a duplicate of Node-RED's role.
+
+**Evidence.** Syllabus goals, tools, must-have, and rubric; Module 7 (2026-12-05); the ecosystem map in the resource bank; licenses checked 2026-12-05 (IoTempower MIT, ESPHome GPLv3 runtime plus MIT tooling, Tasmota GPLv3, Home Assistant Apache-2.0, openHAB EPL-2.0, FHEM GPL); Tasmota v16.0.0 release notes; **the Nano C6 already ran ESP-NOW in Module 5** - two students and Fabian got it working with Claude on 2026-12-04, which makes the C6 a first-class studio board rather than a risk.
+
+**Revisit when** a cohort wants framework depth, a follow-up class takes it, or a baseline fails on the class hardware.
 
 ## 3. Deliberately rejected or retired
 
@@ -1215,3 +1237,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-12-02 | D31 added after the Module 5 dry run: the hands-on half ships four prepared PlatformIO projects (`modules/module5-lab/`), students change `secrets.h` and flash; one uv + PlatformIO install per pod runs during the lecture; M5StickS3 built as `esp32-s3-devkitc-1` on the pinned `espressif32@6.12.0`; the board has no user LED (charge LED is on the PMIC), the screen is the output, M5StickC Plus is the backup. Four sketches compiled on a clean toolchain. | Ulno + agent |
 | 2026-11-25 | Module 4 restructured to the instructor's final shape: **four core tasks, no stretchers, no pre-work** — (1) an HTTP endpoint in Node-RED fed by `curl` and then Python, with the "who had to know whom" question as the pivot; (2) the MQTT deep dive — tree without a `pod<NN>` prefix (each pod owns its broker, so the prefix confused more than it taught), QoS 0/1/2, retain, the will, and a closing security question; (3) a little CoAP, laptop-to-laptop first and then through one UDP forward; (4) **the bridges, at least three, one in reverse**, as the centerpiece of the day. The day is explicitly framed as experimental, with under-specified steps and a standing invitation to log what breaks. The topic-prefix discussion survives as a one-line design question in Task 2. | Ulno + agent |
 | 2026-11-25 | Vocabulary fixed in Module 4: **`door` keeps its Module 2 meaning** — a deliberate opening in NAT or firewall (Round 7, "One door") — and is no longer used for protocols or for task options. MQTT, CoAP, a webhook and a bot are **interfaces**, a port forward is a **way in**, and a task option is just an option. The CoAP reference lab went from "two doors" to "two interfaces". | Ulno + agent |
+| 2026-12-05 | D32 added: fleet capability is assessed tool-agnostically; Module 7 becomes a fleet demo, ecosystem map, device studio, and one OTA. Syllabus goal 8, must-have 6, and the rubric lose the brand; IoTempower stays the demo and one option. Tasmota v16.0.0 (ESP32-C6 binary, Berry), ESPHome, Home Assistant, openHAB, and FHEM mapped with licenses in the resource bank; the licenses and Tasmota development state were checked on 2026-12-05. | Ulno + agent |

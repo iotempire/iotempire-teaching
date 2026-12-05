@@ -51,7 +51,7 @@ Modern IoT is not merely "an Arduino connected to Wi-Fi." It is a heterogeneous 
 - **Overlay networks:** Nebula providing secure, zero-friction remote access across campus firewalls and home networks without complex port forwarding, plus a Node-RED/MQTT service path through the overlay. Yggdrasil moves to a later class; B.A.T.M.A.N. (batman-adv) is an optional showcase.
 - **Application messaging & integration:** MQTT as the central decoupling broker, complemented by visual integration via Node-RED and programmatic event flows in Python (`paho-mqtt`) on your own machine or MicroPython on the router.
 - **Industrial interoperability (overview):** How legacy field buses (Modbus, RS-485) and industrial standards (OPC-UA, real-time Ethernet) would bridge into an open IoT fabric — taught mostly conceptually, since industrial hardware is usually unavailable in the lab.
-- **Fleet orchestration:** IoTempower for declarative configuration, fleet management, and Over-The-Air (OTA) deployment across dozens of devices.
+- **Fleet orchestration:** Declarative configuration, inventory, and Over-The-Air (OTA) deployment across dozens of devices, with a documented tool of your choice - IoTempower is the class demo, and ESPHome, Tasmota, or a small OTA script are equally valid.
 
 In this course, you will do less raw microcontroller breadboard wiring (which is emphasized in *Microcontroller Programming* and *Sensorik & Aktorik*) and significantly more networking, system integration, edge routing, and fleet deployment.
 
@@ -78,7 +78,7 @@ By the end of this course, you will be able to:
 5. **Architect publish/subscribe systems:** Design robust topic structures and message flows with MQTT (QoS levels, Retain, Last Will and Testament, TLS), and compare MQTT with CoAP and HTTP for constrained links.
 6. **Understand multi-protocol integration:** Explain how sensor nodes, actuators, and industrial protocols (OPC-UA, Modbus, RS-485) fit together, map fieldbuses onto the ISO/OSI layers, compare bus technologies for a given use case, and — if hardware or a simulator is available — *(optionally)* bridge them using Node-RED and Python.
 7. **Leverage local wireless standards:** Evaluate trade-offs between Wi-Fi, BLE, LoRaWAN, and connectionless ESP-NOW for latency, range, power, and payload constraints.
-8. **Manage IoT fleets declaratively:** Use IoTempower to manage, configure, and update multiple M5Stack nodes over-the-air.
+8. **Manage IoT fleets declaratively:** Manage, configure, and update multiple nodes over-the-air with at least one documented tool (for example IoTempower, ESPHome, Tasmota, or a small OTA script), and explain identity, desired versus observed state, rollback, and drift.
 9. **Engineer a resilient IoT network:** Design, build, troubleshoot, and document a complete multi-node IoT solution with automated failover and verifiable engineering metrics.
 
 ## Course Load & Credits
@@ -139,7 +139,7 @@ All deliverables are evaluated on the fixed 20-point scale. If you are tracking 
 You do not submit and grade every task. You earn a module's points through the **portfolio evidence** that proves its learning goals. A short **feedback checkpoint** — **10–12 minutes, including questions** — tells you whether that evidence is convincing before the report is submitted. Checkpoints are done **with your Task Pod, in person**, and cover a few modules at a time:
 
 - **Checkpoint 1 — start of the Nov 27 date (Modules 1–3).** For a larger cohort this runs as a **30-minute 2-pod practice round**: two pods pair up; each pod walks the other through its portfolio evidence, and the other pod gives free-style feedback and questions checking how well the goals were proven. The instructor joins the feedback and notes where the report still needs work. In a small cohort, use the same slot for individual pod checkpoints.
-- **Checkpoint 2 — Dec 14, after the Module 7 clinic, at the start of the project build (Modules 4–7).**
+- **Checkpoint 2 - Dec 14, after the Module 7 fleet and device session, at the start of the project build (Modules 4–7).**
 
 Dates and slots are confirmed through the LMS. The goals of the project studio are demonstrated in the final project section and its presentation.
 
@@ -204,7 +204,7 @@ For each teaching block, write one logbook entry in `Reflections/refNN.md`, usin
 | Overlay | **Nebula** (class bundles, [nebula-manager](https://github.com/iotempire/nebula-manager)) | The instructor prepares the class CA, one lighthouse, and one bundle per pod. Router path: static binary + four files. Router-as-gateway is the default; direct laptop joins are optional. Yggdrasil moves to a later class; B.A.T.M.A.N. is an optional showcase. |
 | Messaging & integration | **Mosquitto**, **MQTT Explorer**, **Node-RED** on the Optiplex cluster (one container per pod) or your laptop, **never the router**; **Python 3** (`paho-mqtt`; optional `pymodbus`, `asyncua`), **MicroPython** on the router; **Chatto** on the cluster for the MQTT-versus-chat comparison | The router brokers; the Optiplex runs the flow. Node-RED and Chatto use the class login and are reachable only through the Nebula firewall policy. Python runs on your own machine — no install rights needed. |
 | Python environment | **`uv`** | Pin Python and libraries with `uv`; commit `pyproject.toml` and `uv.lock`, never `.venv/`. Avoid bare `pip install` in the normal path. |
-| Fleet | **IoTempower** | Declarative node definition and OTA deployment. |
+| Fleet | **IoTempower** (demo), **ESPHome**, **Tasmota**, or a small OTA script | Declarative node definition, inventory, and OTA deployment. The class demonstrates IoTempower; the project may use any documented tool. |
 | AI co-pilots | **ChatGPT / Claude / DeepSeek / local models** | Used to *draft* and explain, never to decide. Verification is the graded skill. |
 
 > [!NOTE]
@@ -257,7 +257,7 @@ The table uses the real dates. A normal date is two 90-minute slots = **4 school
 | Fri 2026-11-27 | Ü + BS | 4 | **Checkpoint 1 at the start**, then [Module 4 — MQTT Deep Dive & Integration](./modules/04-mqtt-and-integration.md): topics, QoS, Retain, LWT, Node-RED, Python/MicroPython. |
 | Fri 2026-12-04 | BS + BS | 4 | [Module 5 — Wireless Technologies & ESP-NOW](./modules/05-wireless-technologies-and-espnow.md): radio trade-offs, ESP-NOW, bridge to MQTT. |
 | Fri 2026-12-11 | BS + BS | 4 | [Module 6 — Industrial Protocols & Edge Bridging](./modules/06-industrial-protocols-and-bridging.md) in the first slot; **[project kickoff](./modules/08-final-project-studio.md)** in the second slot (the last two school hours). Finish any remaining Module 6 work as homework before the kickoff. |
-| Mon 2026-12-14 | P + BS + BS | 8 | [Module 7 — Fleet Management](./modules/07-fleet-management-and-iotempower.md) clinic in the 08:30–11:30 P slot; **Checkpoint 2 at the start of the first BS slot**, then the project build in both BS slots. |
+| Mon 2026-12-14 | P + BS + BS | 8 | [Module 7 – Fleet Management & Device Practice](./modules/07-fleet-management-and-iotempower.md) in the 08:30–11:30 P slot: fleet demo, ecosystem map, device studio, one OTA; **Checkpoint 2 at the start of the first BS slot**, then the project build in both BS slots. |
 | Tue 2026-12-15 | P | 4 | [Module 8 — Final Project Studio](./modules/08-final-project-studio.md): build and integrate. |
 | Fri 2026-12-18 | BS + BS | 4 | Project: harden, document, peer review. |
 | Mon 2026-12-21 | P | 4 | Project: fault injection, rehearsal. |
@@ -265,7 +265,7 @@ The table uses the real dates. A normal date is two 90-minute slots = **4 school
 | **Total** | **20 slots** | **48** | **≈ 36 clock hours** |
 
 > [!TIP]
-> **Buffer and pacing:** the project block is Dec 11 (kickoff), Dec 14 (the two BS slots after the Module 7 clinic), Dec 15, Dec 18, and Dec 21. There is no long homework gap between these dates; plan the build for the room. Part of the block can absorb spill-over from earlier labs or become peer mentoring, but announce that use in the LMS.
+> **Buffer and pacing:** the project block is Dec 11 (kickoff), Dec 14 (the two BS slots after the Module 7 session), Dec 15, Dec 18, and Dec 21. There is no long homework gap between these dates; plan the build for the room. Part of the block can absorb spill-over from earlier labs or become peer mentoring, but announce that use in the LMS.
 
 > Indicative plan. The exact mapping may shift during the semester as we refine the class together; the learning objectives and the final project matter more than the exact date a topic lands on.
 
@@ -281,7 +281,7 @@ The final project is an end-to-end networked system built by **Project Teams of 
 3. **Robust application messaging:** Well-structured MQTT topic hierarchy with explicit QoS, state retention, and Last Will and Testament for offline detection.
 4. **System integration layer:** Automated event routing, data processing, and user interface implemented via Node-RED and/or custom Python (`paho-mqtt`) on your own machine.
 5. **External or industrial interoperability (choose one):** A functional bridge to an external service/API (for example an HTTP/JSON API or public data source); or, if hardware or a simulator is available, to an industrial protocol such as Modbus or OPC-UA.
-6. **Fleet / IoTempower deployment:** At least part of the node fleet configured and deployed declaratively via IoTempower with documented OTA update capability.
+6. **Declarative fleet / OTA deployment:** At least part of the node fleet configured declaratively and updated over the air with a documented tool (for example IoTempower, ESPHome, Tasmota, or a small OTA script), with the configuration, the update, and the post-reboot proof.
 7. **Resilience & fault tolerance:** The system must demonstrate graceful recovery when a network link drops or a node restarts (tested during the presentation).
 
 ### Assessment Criteria:
@@ -294,7 +294,7 @@ The final project is an end-to-end networked system built by **Project Teams of 
 
 | Criterion | Points | Excellent (full) | Sufficient (partial) | Weak / missing |
 |---|---:|---|---|---|
-| **System functionality & resilience** | 2.0 | Fulfills all must-haves: 4+ nodes, 2+ network layers, MQTT pub/sub, integration engine (Node-RED/Python), and IoTempower OTA. Graceful recovery under fault injection. | Meets most must-haves; one gap (e.g. weak resilience evidence). | Server/hand-built topology without a reproducible setup, no measured resilience, or missing integration. |
+| **System functionality & resilience** | 2.0 | Fulfills all must-haves: 4+ nodes, 2+ network layers, MQTT pub/sub, integration engine (Node-RED/Python), and a documented OTA path. Graceful recovery under fault injection. | Meets most must-haves; one gap (e.g. weak resilience evidence). | Server/hand-built topology without a reproducible setup, no measured resilience, or missing integration. |
 | **Architecture, documentation & metrics** | 1.5 | Clear network diagram, IP/topic documentation, packet captures, latency/overhead/recovery measurements, concise report, and clean Git history. | Documentation present and mostly complete; evidence thin in one section. | Missing diagram, report over/under length, or no measurements. |
 | **Project presentation & discussion** | 1.5 | End-to-end live demo runs; each member explains their architecture and protocol trade-offs fluently; handles an injected fault. | Demo runs but is partly slide-based, or the discussion is uneven across members. | Demo fails without explanation, or members cannot explain their parts. |
 
