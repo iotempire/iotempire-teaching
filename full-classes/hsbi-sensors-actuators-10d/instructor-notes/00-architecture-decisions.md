@@ -593,6 +593,27 @@ Dates are design events, not every commit; Git history is the authority.
 **Revisit if.** A supported S3 board with enough exposed pins appears; ESP-NOW proves easier than UART in the room; or the play task stops producing evidence.
 
 
+<a id="d27"></a>
+### D27 - An approved project brief outranks the default must-haves
+
+**Status:** accepted (2026-12-02).
+
+**Context.** The five project points are specified in the syllabus as seven must-have criteria plus a rubric that rewards "meets all must-haves". In practice the strongest projects come from a story the team and the instructor agree on, and that agreement sometimes makes a default irrelevant - a self-contained light installation with no I2C device fails the bus criterion even when the system is excellent. Treating the must-haves as a gate turned the kickoff into a checklist review instead of a design conversation.
+
+**Decision.**
+
+- **The instructor's approval of a story and scope is the brief.** An approved brief replaces the default must-haves for that team; the seven criteria in the syllabus are defaults, not a gate.
+- **The rubric reads against the brief.** "Meets all must-haves" is read as "meets the approved brief".
+- **Three things approval does not touch:** Module 8's two learning goals still have to be evidenced (a story turned into measurable requirements, and a system boundary); the 20-point scale and the grade table are fixed; and safety rules always apply.
+
+**Consequences.** Teams negotiate scope at the kickoff and are judged on what they agreed to build, which is what the story-driven design was for. The rubric keeps its wording; one sentence in the syllabus explains how to read it.
+
+**Alternatives rejected.** A hard must-have gate (kills legitimate projects that do not need an I2C device, and rewards box-ticking); waiving the boundary document (it is the one genuinely new learning goal); a point bonus for ambition (the scale is fixed at 20); an unqualified override (it would make the Kombinationsprüfung rubric unenforceable and the two learning goals unassessable).
+
+**Revisit if.** The Prüfungsausschuss requires fixed criteria, or a cohort uses the waiver to skip characterization altogether.
+
+**Evidence.** [Syllabus](../syllabus.md#final-project-requirements-5-points); [Module 8](../modules/08-final-project.md).
+
 ## 3. Deliberately rejected or retired
 
 | Idea | Why it is not in the current path | Where it survives |

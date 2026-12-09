@@ -4,24 +4,16 @@
 
 > One system, built by four to six people, measured, broken on purpose, and explained in five minutes of video.
 
-**Course placement:** Days 7–9. Day 7's last block is the start: teams form, sketch the story, and prototype one element. Day 8 (6 school hours): the kickoff is confirmed, then the boundary clinic and the first build. Day 9 (8 school hours): finish, rehearse, and three walkthroughs. The assessed artifacts are submitted after class, by the last day of the examination period.
-
-This module is what used to be three modules - the boundary clinic, the project studio, and the walkthrough. They were one act split across three files: the clinic teaches what the project requires, the project builds it, and the walkthrough explains it. The learning goals and the evidence list are one list now, and the module handbook's *Aufbau technischer Sensor-/Aktorsysteme* (embedded systems, connectivity, network integration) is covered here.
+**Course placement:** Days 7–9. The last block of Day 7 starts it - team, story, one prototype. Day 8 builds. Day 9 polishes and runs the three walkthroughs. Submit the artifacts by the last day of the examination period.
 
 ## 🎯 Learning Goals
 
-By the end of this module, you can:
+By the end of these three days, you can:
 
 1. Turn a stakeholder story into requirements with measurable acceptance criteria.
 2. Define the **system boundary**: what runs on the node, what the local UI shows, and what a network interface would expose.
-3. Build a **local control loop** with one filter, a rule with hysteresis, and a defined **safe state** - and show that it keeps working when the network does not.
-4. Characterize at least one sensor from your own reference measurements, and state resolution and uncertainty.
-5. Measure the actuator and at least one system metric: latency, sampling rate, current, or robustness.
-6. Run **fault injection** - sensor disconnect, actuator stall, noise, and (Track B) a broker restart - and document graceful degradation.
-7. Conduct a structured peer review and a timed dry run, and act on the feedback.
-8. Record a **5–10 minute video** that stands on its own, together with the slide deck and the documentation.
 
-**⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
+No new sensor content: this is Modules 1-7 used on one system. What the submission has to contain is decided by the [syllabus's must-haves](../syllabus.md#final-project-requirements-5-points), or by the brief you agree with the instructor.
 
 ## 📖 Story - The Project Fair
 
@@ -33,19 +25,17 @@ The last two days are a small project fair. Three stakeholders bring three real 
 
 **More seeds from the class.** A **people counter** for a doorway or corridor is a favourite: distance sensors from two angles, sensor fusion when they disagree, and the hard part is the two people who cross at exactly the wrong moment. An **advanced game or light-art installation** is the other one - you already have the panel and the microphone from Module 6, and the project lets you take them further than one session allowed. These are starting points, not assignments.
 
-Your **Project Team** - two Task Pods merged into 4–6 people - picks one story (or brings a stakeholder of your own), turns it into requirements, and builds a characterized sensor/actuator system. The story is the spine; the must-haves and the learning goals are the contract.
+Your **Project Team** - two Task Pods merged into 4–6 people - picks one story (or brings a stakeholder of your own), turns it into requirements, and builds a characterized sensor/actuator system.
 
 ## 🔀 Two project tracks
 
-Choose one track and write the choice into your requirements:
+Two ways to build the same system:
 
 - **Track A - self-contained (default).** The node senses, filters, controls an actuator locally, and shows or logs the data. A second node, if you need one, links over **ESP-NOW** (preferred) or a UART. You write a **System Boundary Document** (1–2 pages): the interface it would expose - topics/payloads or serial/BLE/Wi-Fi, broker, security, failure behavior.
 - **Track B - networked (optional).** Add MQTT publish/subscribe and a dashboard or CLI, and test a broker restart. This is where Module 7's connectivity block pays off.
 
 > [!NOTE]
-> **Local infrastructure on demand - for this module only.** If your project needs a real local network - DHCP, a Mosquitto broker, no internet dependency - ask early: the instructor can lend one of a few **OpenWrt travel routers (Cudy TR1200, OpenWrt + Mosquitto pre-installed)**. The campus network is not usable for this: eduroam uses WPA2-Enterprise with a server certificate, and the campus WLAN isolates clients, so a board cannot reach your laptop or another board. Do not plan the project around eduroam.
-
-Both tracks carry the same 5 points and the same sensing, characterization, actuation, and reliability must-haves.
+> **Need a real local network?** Ask early - the instructor can lend one of a few **OpenWrt travel routers (Cudy TR1200, OpenWrt + Mosquitto pre-installed)**, for the project only. The campus network is not usable; the reason is in [Module 7](./07-motors-and-motion-actuators.md).
 
 ## 🛠️ Task - Build the final project
 
@@ -58,7 +48,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 - Merge the pods and write `docs/team.md`: who is in the team, and who owns what - the repository, the hardware, the measurements, the video.
 - Agree how you work across the week: when you meet, how you share the bench, and who keeps the README honest.
 - **One system, one video - individual evidence.** The project is shared; the portfolio is not. Every member writes their own reflection and names the part they built, measured, or recorded.
-- Continuing an earlier project of your own is possible by agreement with the instructor; the default is a fresh, self-contained build.
+- Continuing an earlier project by agreement with the instructor is possible; otherwise start fresh.
 
 ### 2. The story and the requirements
 
@@ -96,7 +86,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 *Characterize.* A transfer function or a calibration table for at least one sensor, from your own reference measurements; report resolution and a simple uncertainty. Measure the actuator too - speed, torque or force proxy, current, and what happens at stall. Then pick one system metric: sampling rate, end-to-end latency, current consumption, or robustness to noise. Present it as a small table or plot with the conditions stated.
 
-*Break it on purpose.* Four tests, one line each:
+*Break it on purpose and show the recovery.* The literature calls this **fault injection**. Four tests, one line each:
 
 - **Sensor disconnect:** does the node stay alive, report a fault, and enter the safe state?
 - **Noise:** run a motor, lengthen a wire, add a light source. Does the filter or hysteresis cope?
@@ -117,7 +107,9 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 *The video (5–10 minutes), recorded after class.* [Appendix E](#appendix-e) offers a set of beats; the order follows your story, and the story from move 2 should still be running when the video ends. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period.
 
-## ✅ Suggested portfolio evidence (proofs of the learning goals)
+## ✅ Suggested evidence for the submission
+
+Guidance, not a checklist. Collect what makes the project legible to someone who was not in the room; the submission itself is the code, the documentation, the video, and the slides.
 
 1. Kickoff story, requirements, and the requirement-to-must-have mapping.
 2. System architecture diagram: sensors with buses and addresses, conditioning, actuator with driver and supply, node, data path.
@@ -125,7 +117,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 4. Local-loop code and wiring: sensor, filter, rule, safe state.
 5. Characterization report: transfer function or calibration, resolution, uncertainty.
 6. Evaluation report: actuator performance and at least one system metric.
-7. Fault-injection log: three tests on Track A, four on Track B.
+7. Fault-injection log - break it on purpose, show the recovery: three tests on Track A, four on Track B.
 8. Peer feedback log and the changes you made because of it.
 9. The submitted 5–10 minute video, the slide deck, and the final documentation.
 10. Deeper question: if the network is optional, what still makes this a *system* rather than a lab circuit?
@@ -134,6 +126,8 @@ One project, five moves, two days and the week between them. The moves are a sch
 > Never commit secrets, credentials, or personal data. Where you did not work entirely alone, link your pod mates and sources.
 
 <a id="appendix-a"></a>
+**⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
+
 ## 📎 Appendix A - System Boundary Document template
 
 ```text

@@ -281,6 +281,9 @@ The module is planned as **48 school hours (≈36 clock hours)** over **9 teachi
 
 The final project is a sensor/actuator system built by **Project Teams of 4–6 students** — the project merges two Task Pods from Modules 1–7, so you keep your pod and gain two or three more members (4–6 total). Project Teams form and pitch a stakeholder story during the project kickoff on Day 8 (Module 8), then map their requirements onto the criteria below. A Project Team may, by agreement with the instructor, continue an earlier project of their own instead of starting fresh — this is a possibility, not a requirement; the default is a self-contained sensor/actuator project.
 
+> [!IMPORTANT]
+> **Instructor approval governs the brief.** A story and scope agreed with the instructor is the project, and that agreement outranks the defaults below. The seven criteria are what a project needs *by default*; an approved brief may waive or replace any of them, and where the rubric says "meets all must-haves", read it as "meets the approved brief". Three things approval cannot change: Module 8's two learning goals still have to be evidenced - a story turned into measurable requirements, and a system boundary; the 20-point scale and the grade table are fixed; and safety rules always apply.
+
 ### Must-Have System Criteria:
 
 1. **Sensing with real characterization:** At least two sensors, including at least one I²C device, with the transfer function or calibration of at least one sensor determined from your own measurements, plus a stated uncertainty and resolution.
