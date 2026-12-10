@@ -32,6 +32,12 @@ MQTTClient mqtt(256);
 msg_t out = {0, 0, {0, 0, 0}, 21.5f};
 char clientId[32];      // "<NODE_NAME>-tx" as a C string
 
+// esp_now_send() only queues the frame. Publishing over MQTT at the same moment
+// puts a TCP packet on the shared radio, and the ESP-NOW frame was lost on
+// almost every press. So the press is published only after this callback.
+volatile bool sendDone = false;
+void onSent(const uint8_t *mac, esp_now_send_status_t status) { sendDone = true; }
+
 void line(const String &text) {
   M5.Display.setCursor(2, 2);
   M5.Display.setTextColor(TFT_WHITE, TFT_BLACK);
@@ -70,6 +76,7 @@ void setup() {
     Serial.println("esp_now_init failed");
     line("espnow FAIL");
   }
+  esp_now_register_send_cb(onSent);
   esp_now_peer_info_t peer = {};
   memcpy(peer.peer_addr, PEER, 6);
   peer.channel = 0;                 // 0 = the current Wi-Fi channel
@@ -107,7 +114,7 @@ void loop() {
   out.pressed = 0;
   if (M5.BtnA.wasPressed()) {
     out.pressed = 1;
-    mqtt.publish("espnow/button", "pressed");
+    sendDone = false;               // before the frame is queued
     Serial.println("button: espnow + mqtt");
   }
 
@@ -116,6 +123,14 @@ void loop() {
     out.seq++;
     esp_now_send(PEER, (uint8_t *)&out, sizeof(out));
     Serial.printf("sent #%lu pressed=%u\n", (unsigned long)out.seq, out.pressed);
+  }
+
+  // Publish the press once the ESP-NOW frame is out (at most 100 ms later).
+  static unsigned long pressAt = 0;
+  if (out.pressed) pressAt = millis();
+  if (pressAt && (sendDone || millis() - pressAt > 100)) {
+    pressAt = 0;
+    mqtt.publish("espnow/button", "pressed");
   }
 
   static unsigned long lastBeat = 0;
