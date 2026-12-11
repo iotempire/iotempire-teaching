@@ -1,7 +1,8 @@
 # Raspberry Pi pod servers - image and roll-out plan
 
-> Instructor note for the 15× Pi 4 fleet. **Status: plan; items marked "verify" have not been
-> run on a Pi yet.** Verified on 2026-11-30: the DietPi keys in §3 came from the current
+> Instructor note for the 15× Pi 4 fleet. **Status 2026-12-10: deferred to the next-run review; the
+> 15-Pi plan is not active.** Items marked "verify" have not been run on a Pi yet. Verified on
+> 2026-11-30: the DietPi keys in §3 came from the current
 > `dietpi.txt`; the installer contents in §4 came from `bin/iot_install`; the KickCAT recipe is
 > in [`../module6-kickcat-lab/`](../module6-kickcat-lab/README.md).
 >

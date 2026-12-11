@@ -2,7 +2,7 @@
 
 [← Back to Module 6](./06-industrial-protocols-and-bridging.md) | [Quick module index](./00-index.md) | [Next: Module 8 →](./08-final-project-studio.md)
 
-**Course placement:** Mon 2026-12-14, the 08:30–11:30 P slot. The pod watches a fleet update happen, compares the tools that do it, builds one sensor node with AI, and takes that node through one over-the-air change. **The Raspberry Pis are handed out in the project, not today** - first you have to feel why you want one.
+**Course placement:** Mon 2026-12-14, the 08:30–11:30 P slot. The pod watches a fleet update happen, compares the tools that do it, builds one sensor node with AI, and takes that node through one over-the-air change. The project host is your own laptop or the pod's Node-RED container; the point is to feel what a laptop does not provide. Checkpoint 2 follows at the start of the first BS slot, then the project kickoff in the BS slots; the build starts as soon as the kickoff finishes, or on Dec 15.
 
 ## 🎯 Learning Goals
 
@@ -140,7 +140,7 @@ Read when a task makes you want it.
 
 **Desired state, observed state, drift.** Fleet management is keeping a *desired state* for many devices, measuring the *observed state*, and noticing the difference. **Provisioning** is the first flash and the identity; **configuration** is what the node should do; **observed state** is what the broker and the node show; **drift** is the gap. A node that missed an update drifts even while it publishes. **Inventory** is how you answer *which node, where, doing what, running which definition?* without walking the building.
 
-**What a host must provide.** A running service is not a service. It needs an **identity** (a name and address that do not change), a **supervisor** that restarts it (systemd, launchd, a container restart policy), a **log** someone can read, and a **health signal** (`$SYS` or an LWT topic) so the rest of the system can tell "quiet" from "dead". A laptop provides none of these reliably: it suspends, it roams, it leaves the room. That is the argument for the Pi in the project, not a preference.
+**What a host must provide.** A running service is not a service. It needs an **identity** (a name and address that do not change), a **supervisor** that restarts it (systemd, launchd, a container restart policy), a **log** someone can read, and a **health signal** (`$SYS` or an LWT topic) so the rest of the system can tell "quiet" from "dead". A laptop provides none of these reliably: it suspends, it roams, it leaves the room. That is the argument for a host that stays put in the project, not a preference.
 
 **Layers, not competitors.** A firmware framework (IoTempower, ESPHome, Tasmota) decides how a node is configured and updated. A hub (Home Assistant, openHAB, FHEM) decides how the system is displayed and automated. Code (Arduino, PlatformIO) is what you write when the framework does not fit. They compose: a Tasmota plug, an ESPHome node, and an IoTempower node can publish to the same broker and appear in the same dashboard. The question is not which tool is best; it is which layer you are choosing and what it costs.
 
@@ -158,7 +158,7 @@ Read when a task makes you want it.
 
 **Home Assistant is a hub, not firmware.** It consumes MQTT topics, adds entities and dashboards, and automates. Node-RED is the extension when the automation needs logic the HA UI makes awkward. IoTempower publishes topics that Home Assistant can discover, but check the current documentation before you promise a plug-and-play setup. The overlay is what makes a home lab reachable: a Nebula client on the home host or the pod router gives the campus a path without a port forward.
 
-**Reuse.** The same stack installs on [Termux](https://github.com/iotempire/iotempower/blob/master/doc/installation.rst), so an old Android phone can be a node host, and a Raspberry Pi 4 is a lab server. The class's sustainability angle is what you can keep alive, not what you buy.
+**Reuse.** The same stack installs on [Termux](https://github.com/iotempire/iotempower/blob/master/doc/installation.rst), so an old Android phone can be a node host, and an old laptop or a small server is a lab server. The class's sustainability angle is what you can keep alive, not what you buy.
 
 ## 📎 Appendix B - the commands (if you choose IoTempower)
 

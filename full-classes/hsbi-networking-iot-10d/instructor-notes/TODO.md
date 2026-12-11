@@ -209,14 +209,15 @@
 
 - [ ] **Decide whether the blackboard opener repeats in Module 7.** [D28](./00-architecture-decisions.md#d28) keeps it in Module 5 only for WS 2026/27, because repeating it in every module is the duplication [D26](./00-architecture-decisions.md#d26) forbids. If the session lands, Module 7 is the candidate (fleet day, same experimental character); if not, it stays a one-off. Either way, Modules 6 and 9 do not get it.
 
-- [ ] **Fix two Module 5 lab bugs reported in class (2026-12-05).**
-      - `screen-mqtt`: only green worked; the other color names did not fill the screen. Check the
-        raw payload in the `[mqtt]` line (quotes, JSON, trailing whitespace), the exact topic, and
-        whether the status-bar repaint hides the color. Start with `mosquitto_sub -v -t '#'` and
-        publish `red`, `blue`, `white` by hand.
-      - `espnow-sender`: `pressed` stayed 0 even when A was pressed. Check `M5.BtnA` versus
-        `M5.BtnB`/`M5.BtnPWR` on the StickS3, that `M5.update()` runs before `wasPressed()`, and log
-        the raw button state once. Confirm the receiver decodes the same struct layout.
+- [ ] **Fix the remaining Module 5 color bug; the ESP-NOW button bug is fixed.**
+      - `screen-mqtt`: only green worked; the other color names did not fill the screen. Still open
+        after PR #5, which changed the ESP-NOW pair, not the color mapping. Check the raw payload in
+        the `[mqtt]` line (quotes, JSON, trailing whitespace), the exact topic, and whether the
+        status-bar repaint hides the color. Start with `mosquitto_sub -v -t '#'` and publish `red`,
+        `blue`, `white` by hand.
+      - `espnow-sender` / `espnow-receiver`: the press stayed 0 and frames were lost. Fixed by
+        PR #5 (`9c25a49`, `fix/module5-espnow-button`) with a send callback and a deferred MQTT
+        publish; keep the no-router desk check.
       - These are the prepared sketches, not the hardware: two students and Fabian got ESP-NOW
         running on the Nano C6 with Claude during Module 5. Keep the C6 in the studio.
 
@@ -240,9 +241,18 @@
 
 ## Module 6 - next run
 
-- [ ] **Replace the ETG animation.** The 2026-12-05 review found the official 3D animation has no
-      argument; use the RealPars EtherCAT video plus the Wireshark `ethercat.cap.gz` capture (EtherType
-      0x88A4, LRW, working counter) and keep KickCAT as the optional live demo.
+- [x] **Replace the ETG animation.** Done 2026-12-05: RealPars EtherCAT video plus the Wireshark
+      `ethercat.cap.gz` capture (EtherType 0x88A4, LRW, working counter); KickCAT stays the optional
+      live demo.
+- [x] **Decide the KickCAT demo host for 2026-12-11.** Decided 2026-12-10: the instructor laptop
+      runs it locally. `capture.sh` creates a veth pair, the simulator and the master inside
+      `unshare -Urn`, captures with `tcpdump`, and needs no sudo on Linux/WSL2. The shared-memory
+      `tap:` mode is invisible to tcpdump; the veth mode is the capture path. No container, no Pi.
+- [x] **Package the EtherCAT demo for Linux/WSL2.** The `uv` + Conan build (Arch, 2026-12-10) and the
+      rootless `capture.sh` are verified; the class capture is `ethercat-kickcat.pcap.gz`.
+- [ ] **Prebuilt EtherCAT demo for Apple/Windows (next run).** A `simulated_bus` binary or the
+      container, with checksums; or a devcontainer for students who have Docker. Do not assume a
+      compiler on native macOS or Windows.
 
 - [ ] **Decide the last fieldbus bridge: simulate EtherCAT or CANopen.** Module 6 ends with Modbus
       and a contrast to EtherCAT. Simulation is possible without industrial hardware: **KickCAT**
@@ -253,6 +263,8 @@
       picture of the wire.
 
 ## Raspberry Pi lab (15× Pi 4) - next run
+
+> **Review before next run (2026-12-10):** the 15-Pi plan is not active; Pis are no longer an option for this class. Keep these notes for the next design review; do not re-architect this run.
 
 - [ ] **Image the 15 Pis with DietPi.** Plan and decisions: [`pi-lab/README.md`](./pi-lab/README.md).
       From the 2026-11-30 discussion: **identical image, no per-card config** - static

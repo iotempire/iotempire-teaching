@@ -18,7 +18,7 @@ Prüfungsausschuss.
 | [Module 4 CoAP lab](./module4-coap-lab/README.md) | The reference `coap_unit.py` for Task 3: one state, two interfaces (MQTT and CoAP), three tests from the pod LAN to the cluster, and the traps that cost an afternoon |
 | [Module 5 session](./module5-session.md) | The theory block: the ask-the-prof collision, projector vs 15 streams, subtitles at 1.5x, the three arithmetic traps, the order of sacrifice |
 | [Module 6 KickCAT lab](./module6-kickcat-lab/README.md) | EtherCAT without hardware: the verified build and run of KickCAT's `simulated_bus` (master reaches OPERATIONAL), the ESI and TAP traps, the 10-minute exercise, and the Raspberry Pi recipe |
-| [Pi lab](./pi-lab/README.md) | The 15× Pi 4 fleet: DietPi image, one baked golden master, per-card identity, the IoTempower/Node-RED/Mosquitto traps, and the Mon–Fri burn-in checklist |
+| [Pi lab](./pi-lab/README.md) | The 15× Pi 4 fleet (deferred to next-run review): DietPi image, one baked golden master, per-card identity, the IoTempower/Node-RED/Mosquitto traps, and the Mon–Fri burn-in checklist |
 | [Ask the prof](./ask-the-prof.md) | The blackboard hour behind the student-facing opener: format, the four questions, the Feynman reference and its warning, and what not to do |
 | [Announcement - Ask the prof](./announcement-ask-the-prof.md) | The week-of email/LMS post that invites the questions and names the learning-goals-are-the-contract rule |
 | [Announcement (DE)](./announcement-ask-the-prof.de.md) | German version of the same post for the German-speaking class; the international pod gets the English one |

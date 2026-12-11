@@ -2,7 +2,7 @@
 
 [← Back to Module 7](./07-fleet-management-and-iotempower.md) | [Quick module index](./00-index.md) | [Next: Module 9 →](./09-project-presentation-and-portfolio.md)
 
-**Course placement:** the project block - kickoff in the last two school hours of Module 6 (Dec 11), build in the two BS slots of Dec 14 after the Module 7 fleet and device session and Checkpoint 2, then Dec 15, Dec 18, and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
+**Course placement:** the project block - kickoff in the BS slots of Dec 14 after the Module 7 fleet and device session and Checkpoint 2; the first build starts in the remaining BS time on Dec 14 or on Dec 15, then continues Dec 18 and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
 
 ## 🎯 Learning Goals
 
@@ -26,9 +26,9 @@ Your **Project Team** - two Task Pods merged into 4–6 people - is the engineer
 
 ## 🧭 How the project runs
 
-Kickoff (in Module 6) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighboring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
+Kickoff (Dec 14, after Module 7) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighboring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
 
-**Infrastructure you may take.** Each Project Team may claim a **Raspberry Pi 4 as its host** - Node-RED, the Python services, and your fleet tool (IoTempower and PlatformIO are preinstalled; ESPHome or Tasmota work too). It answers Module 7's question (*what does a laptop not provide?*) and is the natural home for the declarative deployment your must-haves require. First come, first served; a team that keeps its own laptops is not blocked. The Pi is wired to the pod router, never to eduroam.
+**Infrastructure you may take.** Use the pod's Node-RED container on the Optiplex cluster and your own laptops for the Python services and the fleet tool. No dedicated server is required; a team that keeps its own laptops is not blocked.
 
 ## 📖 What could break?
 

@@ -2,7 +2,7 @@
 
 [← Back to Module 5](./05-wireless-technologies-and-espnow.md) | [Quick module index](./00-index.md) | [Next: Module 7 →](./07-fleet-management-and-iotempower.md)
 
-**Course placement:** Fri 2026-12-11, first slot - a short industrial briefing: place the protocols, argue the seam, one RS-485/Modbus demo if the hardware is there, and a simulated bridge. There is no factory and no industrial lab. The second slot belongs to the [project kickoff](./08-final-project-studio.md).
+**Course placement:** Fri 2026-12-11, both slots - a short industrial briefing: start a simulated meter, place the protocols, argue the seam, one RS-485/Modbus demo if the hardware is there, and a simulated bridge. There is no factory and no industrial lab. The second slot is Module 6 studio: finish the bridge, run the EtherCAT capture, or do the homework. There is no kickoff today; it moves to Dec 14 after Module 7.
 
 ## 🎯 Learning Goals
 
@@ -17,21 +17,24 @@
 
 Automation engineer **Sofia Roth** needs a non-invasive bridge: read the meter's registers, give them names and units, publish them into the local IoT fabric. She also has to explain why a microsecond motion loop cannot run over ordinary Wi-Fi.
 
-**Done when you can show:** a bus map with one justified choice for the meter and one for the motion axis · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
+**Done when you can show:** the simulated meter running and three values read · a bus map with one justified choice for the meter and one for the motion axis · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
 
-**Constraints.** No PLC changes, no plant data, no hardware dependency. One video in the briefing, one demo if the adapter is there, one bridge.
-
-## 🧭 How it runs
-
-Pod check-in: one artefact from Module 5, one open question. Rotate roles: driver, demo, notes. Every task: **do** → **one source** → **one discussion**.
-
-Four tasks, in order: place the protocols, argue the seam, touch the bus, simulate the bridge. The `◇` stretch adds EtherCAT. The order is a suggestion - if the RS-485 adapter is missing, do Task 3 on the register map instead.
+**Constraints.** No PLC changes, no plant data, no hardware dependency. One Modbus video in the briefing, one demo if the adapter is there, one bridge; EtherCAT is an optional stretch with its own video and capture.
 
 ## The Briefing
 
-**Warm-up - before the map.** Start the simulated meter from [Appendix B](#-appendix-b---the-simulated-bridge) and read its first three values with the two-line client next to it. Run it twice; the numbers move. You have just used Modbus TCP without knowing it; the table below tells you what you did.
+### ★ Task 1 - Start the meter
 
-### ★ Task 1 - Place the protocols
+- Start the simulated meter from [Appendix B](#-appendix-b---the-simulated-bridge) and read its first three values with the two-line client next to it.
+- Run it twice; the numbers move. You have just used Modbus TCP without naming it.
+- Before the map, skim [Appendix A](#-appendix-a---the-study) and [Appendix B](#-appendix-b---the-simulated-bridge). A is the study - the register model, RS-485, and why ordinary Ethernet is not deterministic. B is the code you just ran. They set the expectation for the slot: you are not building an industrial lab; you are reading a register, arguing a seam, and running a bridge.
+- Write the three values and one sentence: what did the client know that you did not?
+
+**Source (verified 2026-11-30):** [pymodbus documentation](https://pymodbus.readthedocs.io/en/latest/) - the client call and the simulator behind Appendix B.
+
+**Discuss:** *"What did you just do that you could not name yet?"*
+
+### ★ Task 2 - Place the protocols
 
 - Fill the map for two jobs: the energy meter (Modbus RTU over RS-485) and a microsecond motion axis.
 - One sentence per choice, naming the constraint that decided it.
@@ -51,9 +54,9 @@ Four tasks, in order: place the protocols, argue the seam, touch the bus, simula
 
 **Discuss:** *"Which layers does Modbus RTU own, and which does Modbus TCP borrow?"*
 
-### ★ Task 2 - Argue the seam
+### ★ Task 3 - Argue the seam
 
-- Watch [RealPars - What is Modbus?](https://www.youtube.com/watch?v=txi2p5_OjKU) - the register model and RTU. One video is enough for the seam; EtherCAT gets its own short animation in the stretch.
+- Watch [RealPars - What is Modbus?](https://www.youtube.com/watch?v=txi2p5_OjKU) - the register model and RTU. One video is enough for the seam; EtherCAT gets its own video and capture in the stretch.
 - While watching, hold two questions: (1) What travels on the wire that the video never draws? (2) Who decides the meaning of a bit - the device or the reader?
 - Answer in one line each: what does Modbus add on top of RS-485? Where does the wrapper sit?
 - Then argue: the PLC team refuses code changes and the IT team wants JSON. What does each side actually own?
@@ -62,10 +65,10 @@ Four tasks, in order: place the protocols, argue the seam, touch the bus, simula
 
 **Discuss:** *"What does Modbus add on top of RS-485?"*
 
-### ★ Task 3 - Touch the bus
+### ★ Task 4 - Touch the bus
 
 - Wire A, B and GND on the RS-485 adapter; common ground, termination only if the bus needs it.
-- Read the values from the warm-up again, now with the register map or the vendor tool in front of you; note the address, the function code, the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
+- Read the values from Task 1 again, now with the register map or the vendor tool in front of you; note the address, the function code, the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
 - Publish it as `factory/meter/power` with `mosquitto_pub`.
 - No adapter? Take the register map from the meter datasheet and write down the exact read you would issue.
 
@@ -73,9 +76,9 @@ Four tasks, in order: place the protocols, argue the seam, touch the bus, simula
 
 **Discuss:** *"What does the wrapper add?"*
 
-### ★ Task 4 - Simulate the bridge
+### ★ Task 5 - Simulate the bridge
 
-- Run the simulated meter, then the bridge: [Appendix B](#-appendix-b---the-simulated-bridge) has both scripts.
+- Keep the meter from Task 1 running, then start the bridge: [Appendix B](#-appendix-b---the-simulated-bridge) has both scripts.
 - Watch the values appear on `mosquitto_sub -v -t 'factory/#'`.
 - Break it once: stop the Modbus server, or publish a negative power value. What does the bridge do, and what should it do?
 
@@ -85,16 +88,21 @@ Four tasks, in order: place the protocols, argue the seam, touch the bus, simula
 
 ### ◇ Stretch - EtherCAT: the frame that never stops
 
-No hardware needed. Two steps, then one answer.
+No hardware needed. Three steps, then one answer.
 
-1. Watch the official ETG animation, [EtherCAT Functional Principle (3D)](https://www.youtube.com/watch?v=N2HJq62qP9M). Follow one station: the frame does not stop, the data is swapped in as it passes. If the auto-dubbed audio is rough, mute it - the animation is the argument.
-2. Run the simulated slave: the [instructor note](../instructor-notes/module6-kickcat-lab/README.md) has the verified KickCAT recipe. `simulated_bus` builds on one machine, reaches `OPERATIONAL` and reports `Process data: 11 input byte(s), 11 output byte(s)`. That is the state machine and the cyclic data, without a wire.
+1. Watch [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) (2019). Same channel as the Modbus video; the argument is one frame that visits every slave in one pass.
+2. Download the class capture [ethercat-kickcat.pcap.gz](../instructor-notes/module6-kickcat-lab/ethercat-kickcat.pcap.gz) (108 kB, about 5 s from the KickCAT EasyCAT pair), or the larger [ethercat_example.pcap](https://raw.githubusercontent.com/cisagov/icsnpp-ethercat/main/testing/traces/ethercat_example.pcap) (4.5 MB, 39 s of a real line), or the [ethercat.cap.gz](https://wiki.wireshark.org/samplecaptures#ethercat) boot-up. Open it in Wireshark or `tshark -r`, filter `ecat`, and find the EtherType `0x88A4`, one datagram, and the **working counter**. The class capture carries `LRD`, `LWR`, and `FPRD`; the ICSNPP capture carries five datagrams (`LRD`, `LRW`, `LWR`, `LRD`, `BRD`). There is no IP header, no port, and no socket.
+3. Optional live demo: run the verified KickCAT `simulated_bus` recipe in the [instructor note](../instructor-notes/module6-kickcat-lab/README.md). It reaches `OPERATIONAL` and prints `Process data: 11 input byte(s), 11 output byte(s)`. If you want the frames from your own machine, the same note's `capture.sh` runs the two-process simulator and a master on a veth inside `unshare -Urn` and writes a pcap - no sudo on Linux/WSL2. That is how the class capture was made.
 
 Then answer: what does "on the fly" remove that TCP adds, and what does the simulation not prove?
 
-If a guest brings a test device, take the demo and the topology instead of step 2.
+**If you only want the data, stop after step 2.** The class capture is already in the repository; the external captures are alternatives. The KickCAT run is a C++/CMake build (Conan fetches the dependencies), so it needs a compiler, CMake, and Make - not just `uv`. The instructor note has the recipe.
 
-**Sources (verified 2026-12-02):** [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology and the cycle; [KickCAT](https://github.com/leducp/KickCAT) - the open stack behind the simulated slave.
+The bus does not travel over the overlay: EtherCAT is Layer 2 (`0x88A4`), the Nebula overlay is Layer 3. That is the seam. You bridge the *data* with a gateway (an EtherCAT master that publishes MQTT or OPC UA), not the bus.
+
+If a guest brings a test device, take the demo and the topology instead of step 3.
+
+**Sources (verified 2026-12-05):** [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology and the cycle; [ICSNPP EtherCAT example capture](https://raw.githubusercontent.com/cisagov/icsnpp-ethercat/main/testing/traces/ethercat_example.pcap) - 39 s of a real line with five datagrams per frame; [Wireshark sample captures](https://wiki.wireshark.org/samplecaptures#ethercat) - the boot-up trace; [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) - the 10-minute explanation; [KickCAT](https://github.com/leducp/KickCAT) - the open stack behind the simulated slave.
 
 ## 🤖 Ask an LLM - then verify
 
@@ -110,18 +118,22 @@ No ritual. Note the odd bits as you go - a register that was signed and read as 
 
 ## ✅ Evidence
 
-One paragraph plus artefacts: the bus map with two justified choices · one register read (or the read you would issue) · the register-to-topic translation with what it loses · the bridge scripts and the MQTT stream.
+One paragraph plus artefacts: the meter and the first three values · the bus map with two justified choices · one register read (or the read you would issue) · the register-to-topic translation with what it loses · the bridge scripts and the MQTT stream.
 
 ## 📚 Resources
 
-One verified primary source per task, checked 2026-11-30.
+One verified primary source per task, checked 2026-11-30; the EtherCAT sources were checked 2026-12-05, and the live capture was verified 2026-12-10.
 
-- [Modbus Application Protocol V1.1b3](https://modbus.org/file/secure/modbusprotocolspecification.pdf) - the specification (Task 1).
-- [OPC Foundation - OPC UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) - the information model (Task 2).
-- [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 3–4).
-- [Eclipse Paho - Python client](https://eclipse.dev/paho/) - the MQTT client (Task 4).
+- [Modbus Application Protocol V1.1b3](https://modbus.org/file/secure/modbusprotocolspecification.pdf) - the specification (Task 2).
+- [OPC Foundation - OPC UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) - the information model (Task 3).
+- [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 1 and 4).
+- [Eclipse Paho - Python client](https://eclipse.dev/paho/) - the MQTT client (Task 5).
 - [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology, the cycle (stretch).
-- [EtherCAT Functional Principle (3D)](https://www.youtube.com/watch?v=N2HJq62qP9M) - the official ETG animation: process on the fly in one pass (stretch).
+- [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) - the 10-minute explanation (stretch).
+- [Class capture](../instructor-notes/module6-kickcat-lab/ethercat-kickcat.pcap.gz) - 5 s from the KickCAT EasyCAT pair, generated 2026-12-10 (stretch).
+- [KickCAT live capture recipe](../instructor-notes/module6-kickcat-lab/README.md#10-live-capture-without-root-linuxwsl2) - the rootless `unshare` script (stretch).
+- [ICSNPP EtherCAT example capture](https://raw.githubusercontent.com/cisagov/icsnpp-ethercat/main/testing/traces/ethercat_example.pcap) - 39 s of a real line, five datagrams per frame (stretch).
+- [Wireshark sample captures](https://wiki.wireshark.org/samplecaptures#ethercat) - the smaller Beckhoff boot-up trace, `ethercat.cap.gz` (stretch).
 - [KickCAT](https://github.com/leducp/KickCAT) - the open EtherCAT stack; `simulated_bus` is the slave without hardware (stretch).
 - The [resource bank](./Z-resources-bank.md) - OPC-UA quick nodes, MQTT cheat sheet.
 
@@ -169,7 +181,7 @@ print("meter on 0.0.0.0:5020")
 StartTcpServer(context=context, address=("0.0.0.0", 5020))
 ```
 
-**Read it** - the two-line client for the warm-up:
+**Read it** - the two-line client for Task 1:
 
 ```python
 from pymodbus.client import ModbusTcpClient

@@ -89,6 +89,7 @@ records short; link to the artefact instead of pasting it.
 | [D30](#d30) | Screen the LoRa videos in class; the link budget is the exercise | accepted | Module 5, first move |
 | [D31](#d31) | Module 5 ships the code; students flash and change constants | accepted | Module 5, [`modules/module5-lab/`](../modules/module5-lab/README.md) |
 | [D32](#d32) | Fleet capability is assessed tool-agnostically; IoTempower is demonstrated, not required | accepted | Module 7, syllabus, resource bank |
+| [D33](#d33) | The project kickoff follows Module 7, not Module 6 | accepted | Syllabus, Modules 6–8, 00-index |
 
 ## 1. Provenance — how this class came to be
 
@@ -733,15 +734,18 @@ was easy to misread as 48 clock hours and made planning unnecessarily hard. Ü, 
 and P are administrative labels; in this class they are all hands-on studio time
 with at least one instructor present and almost no lecture.
 
-**Decision.** Publish and plan in **school hours**, explain the 45-minute unit once in
-the syllabus, and treat Ü, BS, and P as the same active format in the room. Use the
+**Decision.** Publish and plan in **school hours**, explain the 45-minute unit once in the
+syllabus, and treat Ü, BS, and P as the same active format in the room. Use the
 real dates: Module 3 on Nov 20, Module 4 on Nov 27, Module 5 on Dec 4, Module 6 plus
 project kickoff on Dec 11, Module 7 fleet and device session plus project build on Dec 14, project
 build on Dec 15/18/21, and presentation on Dec 22. Module 3 gets one 4-school-hour
 date. No per-task time estimates are added to modules.
 
-**Consequences.** Module 6 must fit its first slot and may leave finishing work as
-homework before the kickoff. Module 7 is a 3-hour fleet and device session ([D32](#d32)); the full task set remains
+**Superseded in part by [D33](#d33) (2026-12-11):** Dec 11 is Module 6 both slots; the project
+kickoff moves to Dec 14 after Module 7 and Checkpoint 2.
+
+**Consequences.** D33 gives Module 6 both slots on Dec 11 and moves the kickoff to Dec 14.
+Module 7 remains a 3-hour fleet and device session ([D32](#d32)), and the full task set remains
 for a future run. The project has no long homework gap, so it must be scoped for
 in-class work. The administrative labels stay compatible with the traditional
 module handbook and Prüfungsordnung while the room keeps the modern studio format.
@@ -1048,6 +1052,25 @@ re-bundle cycle that comes with it.
 
 **Revisit when** a cohort wants framework depth, a follow-up class takes it, or a baseline fails on the class hardware.
 
+<a id="d33"></a>
+### D33 - The project kickoff follows Module 7, not Module 6
+
+**Status:** accepted for WS 2026/27.
+
+**Context.** Module 7 now teaches the framework and ecosystem choice (D32). The old timetable put the kickoff at the end of Module 6, so teams chose a fleet tool before the session that compares the tools. Module 6 was also squeezed into one slot, while its simulated bridge and the EtherCAT capture need room.
+
+**Decision.** Dec 11 is Module 6 in both slots; there is no kickoff. Dec 14 is Module 7 in the P slot, Checkpoint 2 at the start of the first BS slot, and the project kickoff in the BS slots. Aim for one BS slot for the kickoff, so the other is the first build; the build continues Dec 15, Dec 18, and Dec 21. Keep the kickoff at its earlier length, two school hours.
+
+**Why.** Teams should choose a tool after the framework session, not before it. The move restores the sequence Module 6 → Module 7 → kickoff → build, and gives Module 6 the second slot it needs. The cost is at most one BS slot of project build; capping the kickoff at two school hours keeps the loss to that.
+
+**Consequences.** The project build is roughly 12-14 school hours, not 16. Teams should bring story ideas and a draft requirement list to Dec 14, so the kickoff is a pitch and a decision. If the room is behind, the first build starts on Dec 15 rather than in the second BS slot. The syllabus timetable, Module 6/7/8 course placements, the module index, and the assessment checklist are updated.
+
+**Alternatives rejected.** Keep the kickoff on Dec 11 - the tool choice precedes the framework session. Use the Dec 11 second slot for project pre-work - a second kickoff-like activity before the frameworks, and it costs Module 6 the room it needs. Move Checkpoint 2 later - it would delay the checkpoint past the Module 7 evidence.
+
+**Evidence.** Syllabus timetable (2026-12-11); Module 6, 7, 8 course placements; `00-index`; `00-assessment-and-operations.md`; D32.
+
+**Revisit when** the project build is too short, or when the framework session moves.
+
 ## 3. Deliberately rejected or retired
 
 These are not "bad ideas we never had". They are alternatives that looked
@@ -1085,6 +1108,7 @@ can close the question, not who is currently doing the work.
 | **Prüfungsform for the next offering**: should the class move from Hausarbeit to Projektarbeit? | The class is project-based, so Projektarbeit fits the workflow better. The current form works and the portfolio converts easily, so this is not urgent. | Hausarbeit; recommend Projektarbeit for a future offering; confirm with the Prüfungsausschuss. | Module coordinator / Prüfungsausschuss |
 | **Handbook depth for line codes and spread spectrum**: is "name and place" enough? | The chosen form is a Hausarbeit, not a separate oral examination; the report argumentation can carry reference depth. If the form ever changes to a Klausur or mündliche Prüfung, this becomes a real gap. | Reference depth; no coding-theory arithmetic. | Module coordinator |
 | **Optiplex cluster**: which OS, how many Node-RED instances, how is it added to Nebula, who powers it? | It is the intended home for the "own Node-RED" path and for browser-only students; without it, Module 4 falls back to laptops and the class host. | Keep as is: laptops and the class host are the fallback; the cluster is optional, not a dependency. | Instructor + IT |
+| **Per-pod C++ build container on the cluster?** | It would give every student a Linux toolchain without a local compiler, but 15 more containers with shells, firewall rules, and bursty C++ builds would contend on the shared Optiplexes. | No: the rootless local capture (2026-12-10) covers the Module 6 demo; revisit only with a dedicated build host. | Instructor |
 | **Chat and sharing**: is Discord the official channel, or only peer sharing? | Modules ask pods to post a shared artefact; if the channel is not official, the evidence must still be reachable in the portfolio. | LMS for official communication; Discord for peer sharing. | Instructor |
 | **MicroPython IoTknit port**: does it land, and does it replace the Mosquitto-only router story? | It would make the router a first-class node and change Module 2/7; until then it is "planned, not supported". | **Closed 2026-11-23:** IoTknit is retired from the class; the router runs `umqtt.simple` ([D24](#d24)). | — |
 | **EtherCAT guest slot**: who comes, when, and does the test device need a safety briefing? | The guest is the strongest part of Module 6, but it is not a dependency. | Optional slot; video + discussion if nobody comes. | Instructor |
@@ -1238,3 +1262,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-11-25 | Module 4 restructured to the instructor's final shape: **four core tasks, no stretchers, no pre-work** — (1) an HTTP endpoint in Node-RED fed by `curl` and then Python, with the "who had to know whom" question as the pivot; (2) the MQTT deep dive — tree without a `pod<NN>` prefix (each pod owns its broker, so the prefix confused more than it taught), QoS 0/1/2, retain, the will, and a closing security question; (3) a little CoAP, laptop-to-laptop first and then through one UDP forward; (4) **the bridges, at least three, one in reverse**, as the centerpiece of the day. The day is explicitly framed as experimental, with under-specified steps and a standing invitation to log what breaks. The topic-prefix discussion survives as a one-line design question in Task 2. | Ulno + agent |
 | 2026-11-25 | Vocabulary fixed in Module 4: **`door` keeps its Module 2 meaning** — a deliberate opening in NAT or firewall (Round 7, "One door") — and is no longer used for protocols or for task options. MQTT, CoAP, a webhook and a bot are **interfaces**, a port forward is a **way in**, and a task option is just an option. The CoAP reference lab went from "two doors" to "two interfaces". | Ulno + agent |
 | 2026-12-05 | D32 added: fleet capability is assessed tool-agnostically; Module 7 becomes a fleet demo, ecosystem map, device studio, and one OTA. Syllabus goal 8, must-have 6, and the rubric lose the brand; IoTempower stays the demo and one option. Tasmota v16.0.0 (ESP32-C6 binary, Berry), ESPHome, Home Assistant, openHAB, and FHEM mapped with licenses in the resource bank; the licenses and Tasmota development state were checked on 2026-12-05. | Ulno + agent |
+| 2026-12-11 | D33 added: the project kickoff moves from the end of Module 6 to Dec 14 after Module 7 and Checkpoint 2; Dec 11 is Module 6 both slots; the build starts in the remaining BS time or on Dec 15. Syllabus timetable, Module 6/7/8 course placements, module index, and the assessment checklist updated. | Ulno + agent |

@@ -139,7 +139,7 @@ All deliverables are evaluated on the fixed 20-point scale. If you are tracking 
 You do not submit and grade every task. You earn a module's points through the **portfolio evidence** that proves its learning goals. A short **feedback checkpoint** — **10–12 minutes, including questions** — tells you whether that evidence is convincing before the report is submitted. Checkpoints are done **with your Task Pod, in person**, and cover a few modules at a time:
 
 - **Checkpoint 1 — start of the Nov 27 date (Modules 1–3).** For a larger cohort this runs as a **30-minute 2-pod practice round**: two pods pair up; each pod walks the other through its portfolio evidence, and the other pod gives free-style feedback and questions checking how well the goals were proven. The instructor joins the feedback and notes where the report still needs work. In a small cohort, use the same slot for individual pod checkpoints.
-- **Checkpoint 2 - Dec 14, after the Module 7 fleet and device session, at the start of the project build (Modules 4–7).**
+- **Checkpoint 2 - Dec 14, after the Module 7 fleet and device session, at the start of the first BS slot (Modules 4–7). The project kickoff follows the checkpoint; the build starts as soon as the kickoff finishes, or on Dec 15.**
 
 Dates and slots are confirmed through the LMS. The goals of the project studio are demonstrated in the final project section and its presentation.
 
@@ -256,8 +256,8 @@ The table uses the real dates. A normal date is two 90-minute slots = **4 school
 | Fri 2026-11-20 | Ü + BS | 4 | [Module 3 — Overlay Networks: Nebula & Remote MQTT](./modules/03-overlay-and-mesh-networks.md): bundle, cross-NAT proof, router gateway, Node-RED and MQTT through the overlay. |
 | Fri 2026-11-27 | Ü + BS | 4 | **Checkpoint 1 at the start**, then [Module 4 — MQTT Deep Dive & Integration](./modules/04-mqtt-and-integration.md): topics, QoS, Retain, LWT, Node-RED, Python/MicroPython. |
 | Fri 2026-12-04 | BS + BS | 4 | [Module 5 — Wireless Technologies & ESP-NOW](./modules/05-wireless-technologies-and-espnow.md): radio trade-offs, ESP-NOW, bridge to MQTT. |
-| Fri 2026-12-11 | BS + BS | 4 | [Module 6 — Industrial Protocols & Edge Bridging](./modules/06-industrial-protocols-and-bridging.md) in the first slot; **[project kickoff](./modules/08-final-project-studio.md)** in the second slot (the last two school hours). Finish any remaining Module 6 work as homework before the kickoff. |
-| Mon 2026-12-14 | P + BS + BS | 8 | [Module 7 – Fleet Management & Device Practice](./modules/07-fleet-management-and-iotempower.md) in the 08:30–11:30 P slot: fleet demo, ecosystem map, device studio, one OTA; **Checkpoint 2 at the start of the first BS slot**, then the project build in both BS slots. |
+| Fri 2026-12-11 | BS + BS | 4 | [Module 6 — Industrial Protocols & Edge Bridging](./modules/06-industrial-protocols-and-bridging.md) in both slots: simulated meter, bus map, Modbus video, bridge, and the optional EtherCAT capture. No kickoff today. |
+| Mon 2026-12-14 | P + BS + BS | 8 | [Module 7 – Fleet Management & Device Practice](./modules/07-fleet-management-and-iotempower.md) in the 08:30–11:30 P slot: fleet demo, ecosystem map, device studio, one OTA; **Checkpoint 2 at the start of the first BS slot**, then the **[project kickoff](./modules/08-final-project-studio.md)** in the BS slots (aim for one BS slot, so the other is the first build). |
 | Tue 2026-12-15 | P | 4 | [Module 8 — Final Project Studio](./modules/08-final-project-studio.md): build and integrate. |
 | Fri 2026-12-18 | BS + BS | 4 | Project: harden, document, peer review. |
 | Mon 2026-12-21 | P | 4 | Project: fault injection, rehearsal. |
@@ -265,14 +265,14 @@ The table uses the real dates. A normal date is two 90-minute slots = **4 school
 | **Total** | **20 slots** | **48** | **≈ 36 clock hours** |
 
 > [!TIP]
-> **Buffer and pacing:** the project block is Dec 11 (kickoff), Dec 14 (the two BS slots after the Module 7 session), Dec 15, Dec 18, and Dec 21. There is no long homework gap between these dates; plan the build for the room. Part of the block can absorb spill-over from earlier labs or become peer mentoring, but announce that use in the LMS.
+> **Buffer and pacing:** the project block is Dec 14 (kickoff and first build after Module 7 and Checkpoint 2), Dec 15, Dec 18, and Dec 21. There is no long homework gap between these dates; plan the build for the room. Part of the block can absorb spill-over from earlier labs or become peer mentoring, but announce that use in the LMS.
 
 > Indicative plan. The exact mapping may shift during the semester as we refine the class together; the learning objectives and the final project matter more than the exact date a topic lands on.
 
 <a id="final-project-requirements-5-points"></a>
 ## Final Project Requirements (5 Points)
 
-The final project is an end-to-end networked system built by **Project Teams of 4–6 students** — the project merges two Task Pods from Modules 1–7, so you keep your pod and gain one or two more. Project Teams form and pitch a stakeholder story during the **project kickoff at the end of Module 6**, then map their requirements onto the criteria below. The project is documented as the **final section of your technical engineering report**, and the last session presents that section.
+The final project is an end-to-end networked system built by **Project Teams of 4–6 students** — the project merges two Task Pods from Modules 1–7, so you keep your pod and gain one or two more. Project Teams form and pitch a stakeholder story during the **project kickoff at the end of Module 7 (Dec 14)**, then map their requirements onto the criteria below. The project is documented as the **final section of your technical engineering report**, and the last session presents that section.
 
 ### Must-Have System Criteria:
 
