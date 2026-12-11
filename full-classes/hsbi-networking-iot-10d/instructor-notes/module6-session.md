@@ -87,6 +87,11 @@ written answers to the two video questions and the polarity it believes (A, B, G
 Then it may wire. Never hand out a probe that nobody has pre-flighted - the register-map card lives
 in the box with it.
 
+**Two or three RS-485 adapters for twelve pods.** Task 4 has two tracks for this reason: the datasheet
+read is what every pod does, and the adapter is a queue. Say that out loud at the start of the task,
+keep the adapters at fixed tables instead of letting them travel, and do not let anyone wait idle for
+one - the publish step does not need the wire.
+
 ## What to listen for
 
 - A pair that agrees too fast has not found the tension. Both roles are right, about different jobs.

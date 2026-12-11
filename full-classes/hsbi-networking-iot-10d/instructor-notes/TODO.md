@@ -171,6 +171,15 @@
 - [x] **Test Wi-Fi power save.** Done 2026-12-11: `power_save off` on zbook, same stall (0 bytes in
       both directions, 20 % sparse loss, even `scp -l 1000` did not finish), `rx_dropped` unchanged -
       so the laptop is not dropping and power save is ruled out.
+- [ ] **Record and rerun the overlay path test set.** The procedure, the four runs and what is ruled
+      out (MTU, bandwidth, power save, hairpin alone) live in
+      [`nebula-path-notes.md`](./nebula-path-notes.md). Rerun it after any change to the campus network,
+      to zbook's Wi-Fi, or to the relay config, and compare against the stored tables before drawing a
+      conclusion - the same commands gave 40 % loss, then 0 %, then a bulk stall on the same day.
+- [ ] **Task 4 hardware budget: two or three RS-485 adapters for twelve pods.** 2026-12-11 the module
+      was split into a datasheet read for every pod and an adapter queue for the few; if more adapters
+      appear, decide whether the live read can be per-pod again, or buy a handful of USB-RS485 sticks so
+      the queue fits inside the slot.
 - [ ] **Next discriminator: put zbook on a phone hotspot.** New public address, no campus middlebox;
       repeat the four commands in [`nebula-path-notes.md`](./nebula-path-notes.md). If the tunnel is
       clean there, the cause is the campus path between laptop and NAT, and no client setting will fix

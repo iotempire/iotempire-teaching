@@ -21,7 +21,7 @@ Two streets away, **Röstwerk Gütersloh** is automating the same kind of machin
 
 **Done when you can show:** the simulated meter running and three values read · a protocol map that started as guesses, with the `?` cells you could not close named out loud · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
 
-**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video in the slot, one demo if the adapter is there, one bridge. Two optional stretches: the 7-in-one Modbus soil probe and its video - watching alone needs no hardware, so a single student can take half of it - for a pod that finishes early, and EtherCAT with its own video and capture.
+**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video in the slot, one demo if an adapter is free (two or three adapters in the room, so it is a queue, not a per-pod requirement), one bridge. Two optional stretches: the 7-in-one Modbus soil probe and its video - watching alone needs no hardware, so a single student can take half of it - for a pod that finishes early, and EtherCAT with its own video and capture.
 
 ## The Build - **Challenging**
 
@@ -90,10 +90,11 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 
 ### ★ Task 4 - Touch the bus
 
-- Wire A, B and GND on the RS-485 adapter; common ground, termination only if the bus needs it.
-- Read the values from Task 2 again, now with the register map or the vendor tool in front of you; note the address, the function code, the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
-- Publish it as `factory/meter/power` with `mosquitto_pub`.
-- No adapter? Take the register map from the meter datasheet and write down the exact read you would issue.
+Two tracks. Every pod does the first one; the second is a **queue**, because the room has only two or three adapters in total.
+
+- **All pods - the datasheet read.** Take the register map from the meter's datasheet and write down the exact read you would issue: slave address, function code, start register, count, scaling. That sheet is the task; the wire is the bonus.
+- **If an adapter is free at your table** (ask the instructor, do not take it from another pod): wire A, B and GND, common ground, termination only if the bus needs it, then read the values from Task 2 again. Note the address, the function code and the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
+- **Publish it** as `factory/meter/power` with `mosquitto_pub`, from the datasheet read or from the live adapter - the publishing step is the same either way.
 
 **Source (verified 2026-12-11):** [pymodbus documentation](https://pymodbus.readthedocs.io/en/latest/) - the client call, the address conventions, and the version changes that break old tutorials (see [Appendix B](#-appendix-b---the-simulated-bridge)).
 
