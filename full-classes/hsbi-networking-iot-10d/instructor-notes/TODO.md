@@ -251,9 +251,13 @@
       is honest, that a pod of three can carry two roles, and that the map still holds `?` cells the
       later tasks actually close. If the cross-attack stays polite, give each role one explicit cheap
       shot to open with.
-- [ ] **Check the Spiess #502 runtime against the slot.** It is the longest video in Module 6. If it
-      crowds Task 5, hand out start/stop timestamps rather than dropping its two questions - the
-      second one is the seam Task 5 rebuilds in Python.
+- [x] **Check the Spiess #502 runtime against the slot.** Settled 2026-12-11: about 19
+      minutes at 1x, 15 at 1.25x - it fits next to Task 4 without cutting either question, which
+      is why the probe stretch below can spend its time on wiring and registers instead of video.
+- [ ] **Pre-flight the 7-in-one soil probe.** One probe is in the box for a single pod. Before the
+      slot: confirm the supply voltage printed on the label, write the datasheet's register map
+      (slave address, function code, start register, count, baud and frame) onto a card, and check
+      that a dry-run read returns seven plausible numbers. Do not hand over a probe nobody has read.
 - [x] **Decide the KickCAT demo host for 2026-12-11.** Decided 2026-12-10: the instructor laptop
       runs it locally. `capture.sh` creates a veth pair, the simulator and the master inside
       `unshare -Urn`, captures with `tcpdump`, and needs no sudo on Linux/WSL2. The shared-memory

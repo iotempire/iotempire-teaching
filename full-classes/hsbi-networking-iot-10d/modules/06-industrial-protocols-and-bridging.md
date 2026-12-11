@@ -21,7 +21,7 @@ Two streets away, **Röstwerk Gütersloh** is automating the same kind of machin
 
 **Done when you can show:** the simulated meter running and three values read · a protocol map that started as guesses, with the `?` cells you could not close named out loud · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
 
-**Constraints.** No PLC changes, no plant data, no hardware dependency. One Modbus video and one maker video in the slot, one demo if the adapter is there, one bridge; EtherCAT is an optional stretch with its own video and capture.
+**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video and one maker video in the slot, one demo if the adapter is there, one bridge. Two optional stretches: the 7-in-one Modbus soil probe for a pod that finishes early, and EtherCAT with its own video and capture.
 
 ## The Build - **Challenging**
 
@@ -109,6 +109,18 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 
 **Discuss:** *"What is lost in the translation?"*
 
+### ◇ Stretch - The 7-in-one probe on a real bus
+
+This is the sensor from the Task 4 video, in the room: one RS-485 probe that returns moisture, temperature, EC, pH and N, P, K from a block of holding registers. One pod that has finished Task 5 takes it; if two pods want it, share the measurement and split the topics.
+
+1. Wire A, B, GND and the supply to the adapter. Read the probe's label before you power it - these probes want 5-24 V, not 3.3 V.
+2. Read the vendor's register table and write down, before you send anything: slave address, function code, start register, count, baud rate and frame. Then read. Which of those six came from the sheet, and which did you have to guess? That gap is the manual step the video pointed at.
+3. Publish all seven values to `factory/soil/<yourpod>/<quantity>`, one topic per quantity, with the unit in the payload - the same seam as `bridge.py`, seven times.
+4. Test one number against physics: probe in air, then in water, then in wet soil. Which value moves, which one barely does, and which one is not a measurement at all?
+5. Write the honest paragraph: what would you have to add before this probe goes into a greenhouse that pays for its water?
+
+**Why this probe is the good exercise.** Its pH and NPK numbers are the ones professionals distrust most - they are derived from conductivity, not measured - and the datasheet will not say so. Comparing a number with the physics is the point of the whole class, and it is easier to see on a probe that answers confidently and wrongly.
+
 ### ◇ Stretch - EtherCAT: the frame that never stops
 
 No hardware needed. One short animation, one capture, one answer - and an analogy that does most of the work.
@@ -145,7 +157,7 @@ No ritual. Note the odd bits as you go - a register that was signed and read as 
 
 ## ✅ Evidence
 
-One paragraph plus artefacts: the meter and the first three values · the protocol map from Task 1, with the `?` cells you closed and the ones you could not, and the line that changed your mind · one register read (or the read you would issue) · the register-to-topic translation with what it loses · the bridge scripts and the MQTT stream.
+One paragraph plus artefacts: the meter and the first three values · the protocol map from Task 1, with the `?` cells you closed and the ones you could not, and the line that changed your mind · one register read (or the read you would issue) · the register-to-topic translation with what it loses · the bridge scripts and the MQTT stream · if you took the probe stretch, its seven topics and the honest paragraph.
 
 ## 📚 Resources
 
