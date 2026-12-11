@@ -258,6 +258,8 @@
       slot: confirm the supply voltage printed on the label, write the datasheet's register map
       (slave address, function code, start register, count, baud and frame) onto a card, and check
       that a dry-run read returns seven plausible numbers. Do not hand over a probe nobody has read.
+      The video half needs no probe, so a student can take half the stretch while the probe is with
+      another pod.
 - [x] **Decide the KickCAT demo host for 2026-12-11.** Decided 2026-12-10: the instructor laptop
       runs it locally. `capture.sh` creates a veth pair, the simulator and the master inside
       `unshare -Urn`, captures with `tcpdump`, and needs no sudo on Linux/WSL2. The shared-memory

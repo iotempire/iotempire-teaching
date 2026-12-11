@@ -21,7 +21,7 @@ Two streets away, **Röstwerk Gütersloh** is automating the same kind of machin
 
 **Done when you can show:** the simulated meter running and three values read · a protocol map that started as guesses, with the `?` cells you could not close named out loud · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
 
-**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video in the slot, one demo if the adapter is there, one bridge. Two optional stretches: the 7-in-one Modbus soil probe (with video) for a pod that finishes early, and EtherCAT with its own video and capture.
+**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video in the slot, one demo if the adapter is there, one bridge. Two optional stretches: the 7-in-one Modbus soil probe and its video - watching alone needs no hardware, so a single student can take half of it - for a pod that finishes early, and EtherCAT with its own video and capture.
 
 ## The Build - **Challenging**
 
@@ -60,6 +60,8 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 **Source (verified 2026-12-11):** [Modbus specifications](https://www.modbus.org/specs.php) - the Application Protocol V1.1b3 (data model: coils, discrete inputs, input and holding registers; function codes; RTU/TCP framing). Open it when a `?` cell needs it, not before.
 
 **Discuss:** *"Which constraint decided your job-2 choice - and which one would have decided it for the other company?"*
+
+*Hint: Role B's noise argument is not folklore. "Why a differential pair shrugs off noise" in [Appendix A](#-appendix-a---the-study) has the mechanism, if you want it while the `?` cells are still open.*
 
 ### ★ Task 2 - Start the meter
 
@@ -108,17 +110,19 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 
 ### ◇ Stretch - The 7-in-one probe on a real bus
 
-One RS-485 probe, the family of sensor the video below tests: it returns moisture, temperature, EC, pH and N, P, K from a block of holding registers. One pod that has finished Task 5 takes it; if two pods want it, share the measurement and split the topics.
+Optional, and **nobody screens this for the room** - you watch it on your own if you take it. Half of the stretch needs no hardware at all: the video and its two questions count on their own. The other half needs the one probe in the class box.
 
-**Watch first, before the supply goes on.** [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025; about 19 minutes, 15 at 1.25x). A cheap sensor that does not survive its environment, moved onto a differential bus with addresses and scaling, then across to MQTT - the same break you are making, in a garden instead of a factory. Watch it alone with headphones and auto-subtitles, since the room does not need it; take keywords while it runs, then answer before you wire anything:
+**The video, on your own, with headphones and auto-subtitles.** [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025; about 19 minutes, 15 at 1.25x). It is mainly about *this family of sensor* - what the cheap ones get wrong, two RS-485 adapters, an Arduino sketch, an ESPHome variant - so read it as the RS-485 and Modbus case study it also is, not as a Modbus tutorial. Take keywords while it runs, then answer:
 
-1. Why did the hobbyist sensor setup fail in practice, and which physical property of RS-485 plus Modbus fixed it?
-2. Where exactly is the seam between Modbus and MQTT/JSON in his build, and which manual step from the datasheet had to happen at that seam?
+1. He moves from "some of the common sensors are bad" to a bus with addresses, scaling and a long cable. Which of the old problems does RS-485 fix, and which ones does it leave untouched?
+2. Where does his build switch from Modbus registers to MQTT messages, and which two things did he have to lift from the sensor's datasheet to cross that seam?
 
-Then, with those two answers in hand:
+Then write down the register map and the units you would need if the probe arrived tomorrow. That is the half stretch, and it is enough to count as evidence.
+
+**If the probe is on your bench** - one unit, so one pod or two pods sharing it - keep going, and wire only after the two answers above:
 
 1. Wire A, B, GND and the supply to the adapter. Read the probe's label before you power it - these probes want 5-24 V, not 3.3 V.
-2. Write down, before you send anything: slave address, function code, start register, count, baud rate and frame. Then read. Which of those six came from the datasheet, and which did you have to guess? That gap is the manual step question 2 asked about.
+2. Write down, before you send anything: slave address, function code, start register, count, baud rate and frame. Then read. Which of those six came from the datasheet, and which did you have to guess? That gap is the seam question 2 asked about.
 3. Publish all seven values to `factory/soil/<yourpod>/<quantity>`, one topic per quantity, with the unit in the payload - the same seam as `bridge.py`, seven times.
 4. Test one number against physics: probe in air, then in water, then in wet soil. Which value moves, which one barely does, and which one is not a measurement at all?
 5. Write the honest paragraph: what would you have to add before this probe goes into a greenhouse that pays for its water?
@@ -172,7 +176,7 @@ One verified primary source per task. Every link was re-checked 2026-12-11 excep
 - [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 2 and 4).
 - [Eclipse Paho - Python client](https://eclipse.dev/paho/clients/python) - the MQTT client (Task 5).
 - [RealPars - What is Modbus and How does it Work?](https://www.youtube.com/watch?v=txi2p5_OjKU) (2018) - the seam video (Task 3).
-- [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025) - the maker-to-industrial break, watched first in the probe stretch.
+- [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025) - the maker-to-industrial break; optional self-study, and the video half of the probe stretch needs no hardware.
 - [EtherCAT Functional Principle (2D)](https://www.youtube.com/watch?v=z2OagcHG-UU) - the animation the ETG's own implementation guides cite (stretch).
 - [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) (2019) - the narrated version of the same argument (stretch).
 - [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology, the cycle (stretch).
@@ -192,6 +196,8 @@ Read when a task makes you want it.
 **Modbus (1979).** An application-layer protocol at OSI layer 7: master/slave (client/server) polling over a register-based data model - coils and discrete inputs are bits, input and holding registers are 16-bit words. **Modbus RTU** runs over RS-485 with a CRC16 and a slave address; **Modbus TCP** keeps the same PDU and wraps it in TCP/502 with a transaction ID. A register has no name, unit, timestamp or quality - that is the gap every wrapper fills.
 
 **RS-485.** A differential, multi-drop physical layer: two signal wires plus a common ground, a shared bus, one driver speaking at a time (half-duplex). It is robust over long runs and cheap, which is why it survived from the 1980s into meters and PLCs. Modbus adds framing and addressing on top; it does not add speed, security or semantics.
+
+**Why a differential pair shrugs off noise.** A single-ended wire is measured against ground, so anything the cable picks up - a welding strike, a contactor, a motor cable running alongside - arrives as part of the reading, and the receiver cannot tell it from signal. RS-485 sends the signal twice: `A` carries it, `B` carries its inverse, and the receiver reads only the difference. Electromagnetic interference (EMI) couples into the pair almost equally on both wires, so it is *common* to both and cancels in the subtraction. Twisting is what makes the two wires share one antenna: it keeps the loop area small and forces the induced voltage to be nearly the same on both - which is also why `A` and `B` have to stay one pair. Split them across two cables and the noise gets two antennas and the receiver has nothing left to cancel. The difference is not a licence to ignore the reference, though: RS-485 transceivers tolerate only a limited common-mode range (roughly -7 V to +12 V), so a large ground potential between two cabinets can push a perfectly healthy differential signal out of that window. That is what "common ground" in the wiring table is for - and it is why Role B in Task 1 opens with the welding hall while Role A opens with the dashboard.
 
 **OPC-UA.** Replaces the register table with an object-oriented information model: typed nodes, engineering units, timestamps, access levels, and certificate-based security over TCP/4840 (or WebSockets). It lives in the upper layers and treats the lower ones as transport. The price is complexity: a companion specification, a server, a certificate exchange.
 
