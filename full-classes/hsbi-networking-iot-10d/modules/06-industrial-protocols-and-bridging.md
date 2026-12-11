@@ -223,7 +223,7 @@ Read when a task makes you want it.
 
 ## 📎 Appendix B - the simulated bridge
 
-Two files in a `uv` environment (`uv add pymodbus paho-mqtt`). The labels are the lesson: the server pretends to be a meter, the bridge is the seam.
+Two files in a `uv` environment: `uv add "pymodbus<3.10" paho-mqtt`. The labels are the lesson: the server pretends to be a meter, the bridge is the seam.
 
 The three snippets use two different addresses on purpose: the meter binds `0.0.0.0:5020` and both the two-line client and the bridge read it back on `localhost:5020`, so meter, client and bridge run on the same machine; the bridge then publishes to `192.168.14.1:1883`, the Mosquitto that Module 2 installed on the pod router. Neither address is a Nebula address - the overlay is not involved in this module. If your broker runs on the same machine as the bridge, change `192.168.14.1` to `localhost`.
 
@@ -279,4 +279,4 @@ while True:
     time.sleep(2)
 ```
 
-**The version trap.** pymodbus renames things across the 3.x line: `ModbusSlaveContext`/`slaves=` became `ModbusDeviceContext`/`devices=`, and the unit argument moved from `unit` to `slave` to `device_id`. paho-mqtt 2.x requires the `CallbackAPIVersion`. If a call fails, the version's own docs are the source - updating one keyword is the whole job, and that is what "maintaining a bridge" means.
+**The version trap.** pymodbus renames things across releases: 3.10 replaced `ModbusSlaveContext` with `ModbusDeviceContext`, and `slave=`/`slaves=` with `device_id=`/`device_ids=`; the unit argument had already moved once before. This run pins `pymodbus<3.10` so the snippets above match what you installed - an unpinned install returns the new names and raises `TypeError` on the first call. paho-mqtt 2.x requires the `CallbackAPIVersion`. If a call fails, the version's own docs are the source: pinning it, or updating one keyword, is the whole job, and that is what "maintaining a bridge" means.
