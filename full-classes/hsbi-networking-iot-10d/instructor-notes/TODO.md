@@ -246,8 +246,8 @@
       live demo. **Revised 2026-12-11 ([D34](./00-architecture-decisions.md#d34)):** the ETG's **2D**
       animation (`z2OagcHG-UU`) is the primary video again, now with two questions and the
       shift-register analogy; RealPars stays as the narrated alternative, not the task.
-- [ ] **Run the Task 1 jigsaw once and time it.** New on 2026-12-11 ([D34](./00-architecture-decisions.md#d34)):
-      roles A/B, two jobs, cross-attack, debrief into the map as hypotheses. Check that 20-35 minutes
+- [ ] **Run the Task 1 jigsaw once and time it.** New on 2026-12-11 ([D34](./00-architecture-decisions.md#d34));
+      run sheet in [`module6-session.md`](./module6-session.md). Check that 20-35 minutes
       is honest, that a pod of three can carry two roles, and that the map still holds `?` cells the
       later tasks actually close. If the cross-attack stays polite, give each role one explicit cheap
       shot to open with.

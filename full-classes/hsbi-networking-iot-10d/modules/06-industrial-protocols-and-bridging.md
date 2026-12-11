@@ -29,6 +29,8 @@ Two streets away, **Röstwerk Gütersloh** is automating the same kind of machin
 
 A jigsaw. You argue from a role, not from your own opinion, and you write down what you cannot yet prove. Being right is not the point: the wrong cells are the questions the rest of the module answers.
 
+**Do not open Appendix A yet.** It answers most of the cells below, which is exactly why it waits until Task 2. The guess is the only part of this slot that nobody can do for you.
+
 **Split the roles in your Task Pod.** In a pod of three, one role gets two voices.
 
 - **Role A - Röstwerk Gütersloh**, the automated coffee-roasting micro-factory. Meike Brandt engineers the line with two colleagues, on four months of runway, a BOM that decides whether the next batch ships, ESP32s and one Linux box on the floor, and a customer who wants the roast curve in a cloud dashboard.
