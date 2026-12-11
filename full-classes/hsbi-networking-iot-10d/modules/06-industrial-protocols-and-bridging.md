@@ -201,6 +201,8 @@ Read when a task makes you want it.
 
 Two files in a `uv` environment (`uv add pymodbus paho-mqtt`). The labels are the lesson: the server pretends to be a meter, the bridge is the seam.
 
+The three snippets use two different addresses on purpose: the meter binds `0.0.0.0:5020` and both the two-line client and the bridge read it back on `localhost:5020`, so meter, client and bridge run on the same machine; the bridge then publishes to `192.168.14.1:1883`, the Mosquitto that Module 2 installed on the pod router. Neither address is a Nebula address - the overlay is not involved in this module. If your broker runs on the same machine as the bridge, change `192.168.14.1` to `localhost`.
+
 **Simulated meter** - `industrial_meter.py`:
 
 ```python
@@ -223,7 +225,7 @@ print("meter on 0.0.0.0:5020")
 StartTcpServer(context=context, address=("0.0.0.0", 5020))
 ```
 
-**Read it** - the two-line client for Task 1:
+**Read it** - the two-line client for Task 2:
 
 ```python
 from pymodbus.client import ModbusTcpClient
@@ -239,7 +241,7 @@ import paho.mqtt.client as mqtt
 from pymodbus.client import ModbusTcpClient
 
 mqttc = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-mqttc.connect("192.168.14.1", 1883)
+mqttc.connect("192.168.14.1", 1883)   # pod router's Mosquitto; use "localhost" if it runs here
 modbus = ModbusTcpClient("localhost", port=5020)
 modbus.connect()
 
