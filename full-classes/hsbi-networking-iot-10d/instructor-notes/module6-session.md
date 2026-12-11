@@ -92,6 +92,11 @@ read is the paper version that everyone can do, and the adapter is a queue. Say 
 the bridge is running, keep the adapters at fixed tables instead of letting them travel, and do not
 let anyone wait idle for one - the publish step does not need the wire.
 
+**Keep an open floor for the last twenty minutes.** The module's final stretch points back at Module 5's
+sensor tasks and at an open build of the pod's own design - a smart lock with Node-RED is the worked
+example. Put the sensor box out, keep the bridge as the thing that must be finished, and let a pod
+that is ahead trade protocol time for a device it actually wants.
+
 ## What to listen for
 
 - A pair that agrees too fast has not found the tension. Both roles are right, about different jobs.

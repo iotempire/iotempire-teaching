@@ -154,6 +154,16 @@ If a guest brings a test device, take the demo and the topology instead of step 
 
 **Sources (verified 2026-12-11):** [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology and the cycle; [ICSNPP EtherCAT example capture](https://raw.githubusercontent.com/cisagov/icsnpp-ethercat/main/tests/traces/ethercat_example.pcap) - 39 s of a real line with five datagrams per frame; [Wireshark - EtherCAT protocol page](https://wiki.wireshark.org/Protocols/ethercat) - the boot-up trace; [EtherCAT Functional Principle (2D)](https://www.youtube.com/watch?v=z2OagcHG-UU) - the animation the ETG cites; [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) - the narrated version; [KickCAT](https://github.com/leducp/KickCAT) - the open stack behind the simulated slave.
 
+### ◇ Stretch - Open floor: any sensor, your idea
+
+If the bridge is finished and there is time and hardware left, the module stops being about protocols and becomes about a thing you want to work.
+
+- **The ready path:** [Module 5, Task 6](./05-wireless-technologies-and-espnow.md#-task-6-stretcher---a-real-sensor-on-the-grove-port) already takes one sensor onto MQTT - a DS18B20 on the Grove port, sketch included. Anything from that lab runs here unchanged, because it is the same broker and the same topic idea.
+- **The open path:** take a sensor or an actuator out of the box and give it a topic. A smart lock is a good shape: an RFID/NFC reader publishes a tag id, Node-RED decides on a command topic, a servo or a solenoid locks or unlocks, and the lock publishes its state back so the dashboard does not lie. No reader in the box? The same shape works with a keypad, a button, or the phone's NFC through the browser.
+- **Why it belongs here:** this is the seam of Task 4 with a real device at the other end, and the reason MQTT is worth the trouble - the device and the logic do not have to know about each other.
+
+Log the topic tree you invented, one payload, what happens when the broker restarts, and how long the unlock takes from tag to motor. That last number is the one a stakeholder asks about.
+
 ## 🤖 Ask an LLM - then verify
 
 - "Contrast a Modbus holding register, an OPC-UA variable node and an MQTT topic. What is gained and lost in each translation?"
