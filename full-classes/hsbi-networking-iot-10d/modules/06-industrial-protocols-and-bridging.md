@@ -33,7 +33,7 @@ A jigsaw. You argue from a role, not from your own opinion, and you write down w
 
 **Split the roles in your Task Pod.** In a pod of three, one role gets two voices.
 
-- **Role A - Röstwerk Gütersloh**, the automated coffee-roasting micro-factory. Meike Brandt engineers the line with two colleagues, on four months of runway, a BOM that decides whether the next batch ships, ESP32s and one Linux box on the floor, and a customer who wants the roast curve in a cloud dashboard.
+- **Role A - Röstwerk Gütersloh**, the automated coffee-roasting micro-factory. Meike Brandt engineers the line with two colleagues, on four months of runway, a BOM (Bill of materials) that decides whether the next batch ships, ESP32s and one Linux box on the floor, and a customer who wants the roast curve in a cloud dashboard.
 - **Role B - Brinkmann Maschinenbau**, Sofia Roth's employer. A €1.5M special-purpose line, 16 servo axes that must stay in step, 20 years of spare parts, EMC in a welding hall, and a liability question if a blade stops late.
 
 **First move (5-10 min) - decide alone.** From this menu, pick one protocol per job and write the reason in one line. Do not search, do not read ahead: decide from what you already know.
