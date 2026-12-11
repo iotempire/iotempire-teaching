@@ -16,8 +16,8 @@ Hypothesis, then break, then bridge. Nothing is explained before it is needed.
 | 1 - Two factories, one decision | Commits every pair to a guess and marks the `?` cells. The friction is the point. |
 | 2 - Start the meter | A short, certain win, then Appendix A turns the guesses into a self-correction. |
 | 3 - Argue the seam | Registers versus semantics; OT ownership versus IT ownership. |
-| 4 - Touch the bus | The same read on real wire, with the register map in front of you. |
-| 5 - Simulate the bridge | Build the seam, then break it on purpose. |
+| 4 - Simulate the bridge | Build the seam, then break it on purpose. |
+| 5 - Touch the bus (◇) | The same read on real wire, if an adapter is free - two or three in the room. |
 | ◇ probe / ◇ EtherCAT | Two finish lines: one hardware and physics, one Layer 2 and a capture. |
 
 ## Running the jigsaw with 12 pods
@@ -87,10 +87,10 @@ written answers to the two video questions and the polarity it believes (A, B, G
 Then it may wire. Never hand out a probe that nobody has pre-flighted - the register-map card lives
 in the box with it.
 
-**Two or three RS-485 adapters for twelve pods.** Task 4 has two tracks for this reason: the datasheet
-read is what every pod does, and the adapter is a queue. Say that out loud at the start of the task,
-keep the adapters at fixed tables instead of letting them travel, and do not let anyone wait idle for
-one - the publish step does not need the wire.
+**Two or three RS-485 adapters for twelve pods.** Task 5 is optional for this reason: the datasheet
+read is the paper version that everyone can do, and the adapter is a queue. Say that out loud when
+the bridge is running, keep the adapters at fixed tables instead of letting them travel, and do not
+let anyone wait idle for one - the publish step does not need the wire.
 
 ## What to listen for
 
@@ -102,5 +102,5 @@ one - the publish step does not need the wire.
 
 ## After the run
 
-Record in the [TODO](./TODO.md): whether 20-35 minutes held, how many `?` cells survived to Task 5,
+Record in the [TODO](./TODO.md): whether 20-35 minutes held, how many `?` cells survived to Task 4,
 whether the pre-flight was enough for the probe, and the three harvest answers that landed best.

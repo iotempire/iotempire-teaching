@@ -45,7 +45,7 @@ The menu: Wi-Fi + MQTT · TCP/IP + JSON · RS-485 + Modbus · CAN / EtherCAT · 
 
 **Second move (10-15 min) - attack across the table.** Role A attacks Role B on cloud and IT integration, on toolchain licensing, and on how hard that stack is to hire for. Role B attacks Role A on electrical noise in a welding hall, on OS scheduling jitter under load, and on what determinism means when a person stands next to the blade. Attack the argument, not the person, and note the strongest point you hear against your own choice.
 
-**Debrief (5-10 min) - fill the map below with your guesses.** Fill what you can, put `?` in every cell you cannot verify yet, and leave the cell empty if you have no idea. The `?` cells are the work of the rest of the module; after Task 5 most of them should be gone, and the ones still standing belong in your evidence.
+**Debrief (5-10 min) - fill the map below with your guesses.** Fill what you can, put `?` in every cell you cannot verify yet, and leave the cell empty if you have no idea. The `?` cells are the work of the rest of the module; by the end of Task 4 (or Task 5, if you take an adapter) most of them should be gone, and the ones still standing belong in your evidence.
 
 | Protocol | Where it lives | Determinism | Best fit |
 |---|---|---|---|
@@ -88,19 +88,7 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 
 **Discuss:** *"What does Modbus add on top of RS-485?"*
 
-### ★ Task 4 - Touch the bus
-
-Two tracks. Every pod does the first one; the second is a **queue**, because the room has only two or three adapters in total.
-
-- **All pods - the datasheet read.** Take the register map from the meter's datasheet and write down the exact read you would issue: slave address, function code, start register, count, scaling. That sheet is the task; the wire is the bonus.
-- **If an adapter is free at your table** (ask the instructor, do not take it from another pod): wire A, B and GND, common ground, termination only if the bus needs it, then read the values from Task 2 again. Note the address, the function code and the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
-- **Publish it** as `factory/meter/power` with `mosquitto_pub`, from the datasheet read or from the live adapter - the publishing step is the same either way.
-
-**Source (verified 2026-12-11):** [pymodbus documentation](https://pymodbus.readthedocs.io/en/latest/) - the client call, the address conventions, and the version changes that break old tutorials (see [Appendix B](#-appendix-b---the-simulated-bridge)).
-
-**Discuss:** *"What does the wrapper add?"*
-
-### ★ Task 5 - Simulate the bridge
+### ★ Task 4 - Simulate the bridge
 
 - Keep the meter from Task 2 running, then start the bridge: [Appendix B](#-appendix-b---the-simulated-bridge) has both scripts.
 - This is the same seam the RealPars video drew in Task 3, now in your own Python: which three translations happen in `bridge.py`, and which one of them is a product decision rather than a line of code?
@@ -110,6 +98,18 @@ Two tracks. Every pod does the first one; the second is a **queue**, because the
 **Source (verified 2026-12-11):** [Eclipse Paho - Python client](https://eclipse.dev/paho/clients/python) - the MQTT client from Module 4 (2.x needs `CallbackAPIVersion.VERSION2`); the bridge is that client plus a poll loop.
 
 **Discuss:** *"What is lost in the translation?"*
+
+### ◇ Task 5 - Touch the bus
+
+Optional, and a queue: the room has two or three adapters in total. Do it if one is free, or if you want the physical proof of what you just bridged. The paper version in the first bullet is worth doing either way - it is the same read the bridge issues.
+
+- **The read on paper.** Take the register map from the meter's datasheet and write down the exact read you would issue: slave address, function code, start register, count, scaling. That sheet is the task; the wire is the bonus.
+- **If an adapter is free at your table** (ask the instructor, do not take it from another pod): wire A, B and GND, common ground, termination only if the bus needs it, then read the values from Task 2 again. Note the address, the function code and the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
+- **Publish it** as `factory/meter/power` with `mosquitto_pub`, from the datasheet read or from the live adapter - the publishing step is the same either way.
+
+**Source (verified 2026-12-11):** [pymodbus documentation](https://pymodbus.readthedocs.io/en/latest/) - the client call, the address conventions, and the version changes that break old tutorials (see [Appendix B](#-appendix-b---the-simulated-bridge)).
+
+**Discuss:** *"What does the wrapper add?"*
 
 ### ◇ Stretch - The 7-in-one probe on a real bus
 
@@ -176,8 +176,8 @@ One verified primary source per task. Every link was re-checked 2026-12-11 excep
 
 - [Modbus specifications](https://www.modbus.org/specs.php) - Application Protocol V1.1b3 and the serial/TCP companions (Task 1).
 - [OPC Foundation - OPC Unified Architecture](https://opcfoundation.org/about/opc-technologies/opc-ua) - the information model and certificate security (Task 3).
-- [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 2 and 4).
-- [Eclipse Paho - Python client](https://eclipse.dev/paho/clients/python) - the MQTT client (Task 5).
+- [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 2 and 5).
+- [Eclipse Paho - Python client](https://eclipse.dev/paho/clients/python) - the MQTT client (Task 4).
 - [RealPars - What is Modbus and How does it Work?](https://www.youtube.com/watch?v=txi2p5_OjKU) (2018) - the seam video (Task 3).
 - [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025) - the maker-to-industrial break; optional self-study, and the video half of the probe stretch needs no hardware.
 - [EtherCAT Functional Principle (2D)](https://www.youtube.com/watch?v=z2OagcHG-UU) - the animation the ETG's own implementation guides cite (stretch).

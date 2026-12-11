@@ -176,10 +176,10 @@
       [`nebula-path-notes.md`](./nebula-path-notes.md). Rerun it after any change to the campus network,
       to zbook's Wi-Fi, or to the relay config, and compare against the stored tables before drawing a
       conclusion - the same commands gave 40 % loss, then 0 %, then a bulk stall on the same day.
-- [ ] **Task 4 hardware budget: two or three RS-485 adapters for twelve pods.** 2026-12-11 the module
-      was split into a datasheet read for every pod and an adapter queue for the few; if more adapters
-      appear, decide whether the live read can be per-pod again, or buy a handful of USB-RS485 sticks so
-      the queue fits inside the slot.
+- [ ] **Task 5 hardware budget: two or three RS-485 adapters for twelve pods.** 2026-12-11 the bus task
+      became ◇ and moved behind the bridge; the datasheet read is the paper path everyone can do, the
+      adapter is a queue. If more adapters appear, decide whether the live read can be per-pod again, or
+      buy a handful of USB-RS485 sticks so the queue fits inside the slot.
 - [ ] **Next discriminator: put zbook on a phone hotspot.** New public address, no campus middlebox;
       repeat the four commands in [`nebula-path-notes.md`](./nebula-path-notes.md). If the tunnel is
       clean there, the cause is the campus path between laptop and NAT, and no client setting will fix
