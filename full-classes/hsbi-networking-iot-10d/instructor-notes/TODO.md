@@ -99,7 +99,7 @@
       it gives them the word; explanation follows the step. Sensors Module 7 is the worked example -
       wire and run the servo sweep before “pulse width”, watch the chatter before “hysteresis”.
       Audited Modules 5–9 on 2026-12-01 and fixed three places: Module 6 now reads a register in a
-      warm-up before the protocol map (and “holding register” lands after the read), Module 7 marks
+      first task before any protocol talk (and “holding register” lands after the read), Module 7 marks
       observed vs desired only after watching a service die with its host, and Module 8 writes the
       demo list before calling each line a “requirement”. Module 8's briefing heading became *What
       could break?* so “resilience” arrives in Task 3. Remaining risk at the next rewrite: task
@@ -243,7 +243,17 @@
 
 - [x] **Replace the ETG animation.** Done 2026-12-05: RealPars EtherCAT video plus the Wireshark
       `ethercat.cap.gz` capture (EtherType 0x88A4, LRW, working counter); KickCAT stays the optional
-      live demo.
+      live demo. **Revised 2026-12-11 ([D34](./00-architecture-decisions.md#d34)):** the ETG's **2D**
+      animation (`z2OagcHG-UU`) is the primary video again, now with two questions and the
+      shift-register analogy; RealPars stays as the narrated alternative, not the task.
+- [ ] **Run the Task 1 jigsaw once and time it.** New on 2026-12-11 ([D34](./00-architecture-decisions.md#d34)):
+      roles A/B, two jobs, cross-attack, debrief into the map as hypotheses. Check that 20-35 minutes
+      is honest, that a pod of three can carry two roles, and that the map still holds `?` cells the
+      later tasks actually close. If the cross-attack stays polite, give each role one explicit cheap
+      shot to open with.
+- [ ] **Check the Spiess #502 runtime against the slot.** It is the longest video in Module 6. If it
+      crowds Task 5, hand out start/stop timestamps rather than dropping its two questions - the
+      second one is the seam Task 5 rebuilds in Python.
 - [x] **Decide the KickCAT demo host for 2026-12-11.** Decided 2026-12-10: the instructor laptop
       runs it locally. `capture.sh` creates a veth pair, the simulator and the master inside
       `unshare -Urn`, captures with `tcpdump`, and needs no sudo on Linux/WSL2. The shared-memory

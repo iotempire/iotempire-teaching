@@ -127,7 +127,7 @@ No `uv`? [Install it first](#python-environment-with-uv-optional). Python 3.14 i
 ## 🎥 Pre-Class Videos by Module
 
 > [!NOTE]
-> **Videos are external and temporary.** YouTube links get renamed, region-locked, or taken down without notice, so an entry that worked when this table was written may already be gone. Each row carries the date it was last verified (see the *Checked* column). The **guiding question**, not the exact video, is the part that matters: if a link is dead, search for the topic yourself and post a working replacement in the class channel. The written pointers and LLM prompts inside the modules are the authoritative path - a video is only ever a second opinion. Rows checked on 2026-12-01 carry two questions on purpose: answer them in `## Study log`, or the video was entertainment.
+> **Videos are external and temporary.** YouTube links get renamed, region-locked, or taken down without notice, so an entry that worked when this table was written may already be gone. Each row carries the date it was last verified (see the *Checked* column). The **guiding question**, not the exact video, is the part that matters: if a link is dead, search for the topic yourself and post a working replacement in the class channel. The written pointers and LLM prompts inside the modules are the authoritative path - a video is only ever a second opinion. Rows checked on or after 2026-12-01 carry two questions on purpose: answer them in `## Study log`, or the video was entertainment.
 
 | Module | Topic | Video | Guiding Question | Checked |
 |---|---|---|---|---|
@@ -140,7 +140,9 @@ No `uv`? [Install it first](#python-environment-with-uv-optional). Python 3.14 i
 | 5 | ESP32 Deep Sleep Modes | [ESP32 Deep Sleep Tutorial for Low Power Projects](https://www.youtube.com/watch?v=y1R2y8dCsIg) | What sleep mode achieves 6-month battery life on your ESP-NOW soil sensor? | 2026-11-02 |
 | 5 | IoT Power Optimization | [Power Management in IoT: Battery Life & Energy Harvesting](https://www.youtube.com/watch?v=a7PTizUNfsI) | Why is frequency scaling often unused in IoT? What’s cheaper instead? | 2026-11-02 |
 | 6 (optional) | OPC-UA for Beginners | [The ABCs of OPC UA (RealPars)](https://www.youtube.com/watch?v=_rQHcKwvRJw) | How is an OPC-UA node different from a Modbus register? | 2026-11-02 |
-| 6 (optional) | Modbus for Beginners | [What is Modbus and How does it Work? (RealPars)](https://www.youtube.com/watch?v=txi2p5_OjKU) | What happens when 100 Modbus devices share a single RS-485 line? | 2026-11-02 |
+| 6 | Modbus, screened in the slot | [What is Modbus and How does it Work? (RealPars)](https://www.youtube.com/watch?v=txi2p5_OjKU) | What travels on the wire that the video never draws? · Who decides the meaning of a bit - the device or the reader? | 2026-12-11 |
+| 6 | RS-485, the maker-to-industrial break | [(502) Soil Moisture Sensors and RS485 Modbus on ESP32 (Andreas Spiess)](https://www.youtube.com/watch?v=tDR09WTAcpA) | Why did the hobbyist sensor setup fail in practice, and which physical property of RS-485 plus Modbus fixed it? · Where is the seam to MQTT/JSON, and which manual step from the datasheet had to happen there? | 2026-12-11 |
+| 6 | EtherCAT functional principle | [EtherCAT Functional Principle (2D) (Beckhoff / ETG)](https://www.youtube.com/watch?v=z2OagcHG-UU) | How does one frame update many slaves without stopping at any of them? · What does the working counter prove, and what does a counter that never changes tell you? | 2026-12-11 |
 | 7 | Raspberry Pi Gateway | [Raspberry Pi IoT Server: InfluxDB, MQTT, Grafana, Node-RED & Docker](https://www.youtube.com/watch?v=_DO2wHI6JWQ) | What job does the gateway perform that neither the sensor nor the cloud can do alone? | 2026-11-02 |
 | 3 | Overlay: how it works (Tailscale) | [How Tailscale Actually Works](https://www.youtube.com/watch?v=b2Im4vGpXn8) | Which part is the control plane, which is the data plane? · When hole punching fails, where does the packet go - and who can read it there? | 2026-12-01 |
 | 3 | Overlay: the basics (NetBird) | [What is an Overlay Network?](https://www.youtube.com/watch?v=PNMnqoiF0ck) | What does the overlay add that the physical network lacks? · Why does it need a coordination service at all? | 2026-12-01 |
@@ -416,6 +418,14 @@ The full list, including the legacy protocols the module handbook names. The lab
 
 Every one of these is a TCP/IP **Application**-layer protocol; the transport column shows what it sits on. "Application layer" says nothing about whether it is encrypted.
 
+### 📌 Fieldbuses in modern robot stacks
+
+Where a fieldbus meets the world this class lives in: a real-time bus on one side, Linux and middleware on the other. Both are open enough to read, and both show the same seam Module 6 draws between the bus and the thing that publishes.
+
+- [ethercat_driver_ros2](https://github.com/ICube-Robotics/ethercat_driver_ros2) - a `ros2_control` hardware interface over the IgH EtherCAT master (CiA 402 drives). The [workshop tutorial](https://icube-robotics.github.io/ecat_ros2_workshop/tutorials/ethercat_tutorial) walks a SCARA from YAML to a running drive. Read it for one thing: which layer owns the cycle time.
+- [ODrive - CAN protocol](https://docs.odriverobotics.com/v/latest/manual/can-protocol.html) - a hobby-to-industrial motor controller that speaks CAN with a fixed 8-byte frame and a node id in the arbitration field. The cheapest way to see why a servo bus is *not* a socket.
+- Both listings verified 2026-12-11.
+
 <a id="mqtt-command-cheat-sheet"></a>
 ### 📌 MQTT Command Cheat Sheet
 | Command                      | Example                                      | Purpose                                  |
@@ -574,6 +584,7 @@ The module stories share a small cast of named (fictional) organizations and peo
 | 4, 8 | **Frachtflow** - logistics startup / warehouse | **Nils Bergmann** (lead developer), **Rosa Klein** (operations) | Gütersloh |
 | 5, 8 | **Klimapark GmbH** - greenhouse / urban-farming startup | **Dr. Elif Kaya** (agronomist), **Tobias Kern** (operations) | Gütersloh |
 | 6 | **Brinkmann Maschinenbau GmbH** - special-purpose machines | **Hendrik Brinkmann** (workshop lead), **Sofia Roth** (automation engineer) | Bielefeld / Gütersloh |
+| 6 | **Röstwerk Gütersloh** - automated coffee-roasting micro-factory (startup) | **Meike Brandt** (hardware and firmware) | Gütersloh |
 | 1 | **Cirrus Cloud Systems** - the vendor pitching a cloud-only stack | n/a | n/a |
 
 > Cross-course consistency: Wittkamp, Frachtflow, and the local-first theme also appear in the Databases and Sensors/Actuators courses. Reuse the names, but keep each course's story self-contained.

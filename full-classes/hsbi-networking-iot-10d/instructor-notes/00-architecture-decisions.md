@@ -90,6 +90,7 @@ records short; link to the artefact instead of pasting it.
 | [D31](#d31) | Module 5 ships the code; students flash and change constants | accepted | Module 5, [`modules/module5-lab/`](../modules/module5-lab/README.md) |
 | [D32](#d32) | Fleet capability is assessed tool-agnostically; IoTempower is demonstrated, not required | accepted | Module 7, syllabus, resource bank |
 | [D33](#d33) | The project kickoff follows Module 7, not Module 6 | accepted | Syllabus, Modules 6–8, 00-index |
+| [D34](#d34) | Module 6 opens with a role jigsaw; every video carries notes and two questions | accepted | Module 6, resource bank |
 
 ## 1. Provenance — how this class came to be
 
@@ -1071,6 +1072,25 @@ re-bundle cycle that comes with it.
 
 **Revisit when** the project build is too short, or when the framework session moves.
 
+<a id="d34"></a>
+### D34 - Module 6 opens with a role jigsaw; every video carries notes and two questions
+
+**Status:** accepted for WS 2026/27, first run 2026-12-11.
+
+**Context.** Module 6 has the widest gap between what the room knows and what the module teaches: fieldbuses are vocabulary-heavy, and a briefing reads to this cohort as the lecture they asked for and did not get ([D28](#d28)). The module also carries three videos (Modbus, RS-485, EtherCAT), and [D30](#d30) already established that a video without a question is entertainment. [D26](#d26) and [D27](#d27) say the goal and the question lead, not the explanation.
+
+**Decision.** Module 6 opens with a **20-35 minute jigsaw**, not a briefing. Task Pods split into **Role A**, an automated coffee-roasting startup (four months of runway, three engineers, BOM cost, ESP32 and Linux tooling, cloud integration) and **Role B**, Brinkmann Maschinenbau (a €1.5M line, 16 servo axes, 20-year parts, EMC in a welding hall, liability). Each role picks one protocol for each of two jobs - telemetry, and a safety/motion job - and then attacks the other role's choice across the table on cost, tooling, hiring, noise, jitter and determinism. The debrief **fills the protocol map as hypotheses**: `?` in every cell the pair cannot verify. The tasks that follow close those cells, and the filled map sits at the end of Appendix A, so the guesses remain guesses until they are tested. Every video in the module carries a note-taking instruction and **two** comprehension questions, and watching together or alone with headphones and auto-subtitles are both allowed. The RS-485 video is the maker-to-industrial break (Andreas Spiess #502). EtherCAT uses the ETG's own 2D animation and is reframed against a shift register (SPI/I2C) on one side and RS-485 polling and TCP sockets on the other.
+
+**Why.** The protocol choice is an economic and organizational decision before it is a technical one, and a role the student did not pick makes that visible: the startup's answer and the incumbent's answer are both defensible and incompatible. Hypotheses beat a pre-filled table because the map then records what the room actually believes at the start, which is the only baseline the rest of the module can move. Reframing EtherCAT as a shift register attaches the one new idea to a bus the class has already wired, and the socket contrast attaches it to the thing they use every day. The role pair also gives the room the entrepreneurial-versus-incumbent tension in a form it can argue, rather than a paragraph it can skim.
+
+**Consequences.** No instructor talk before the first decision; the instructor's job in the first half hour is to seed the roles and keep the attacks concrete. The map is evidence of the reasoning, not an answer key. The jigsaw timings appear as ranges in the module (5-10, 10-15, 5-10 minutes) - the one deliberate exception to the rule against time estimates in modules, because a jigsaw without a clock does not run. EtherCAT drops from a narrated multi-step explanation to one animation plus one capture; the RealPars version stays as an alternative source, not a task.
+
+**Alternatives rejected.** Keep the briefing - the room reads it as the lecture it did not ask for. Pre-fill the table and let students check it - removes the discovery and the honest baseline. Screen the videos without questions - [D30](#d30) already rejected passive screening. Four roles (cloud, firmware, safety, procurement) - more setup than a 20-35 minute move can carry.
+
+**Evidence.** Module 6 (2026-12-11); the videos table and the story canon in the [resource bank](../modules/Z-resources-bank.md); [D26](#d26), [D27](#d27), [D30](#d30). Video links and resource URLs re-verified 2026-12-11.
+
+**Revisit when** the jigsaw overruns the first slot, or a cohort arrives already fluent in fieldbuses.
+
 ## 3. Deliberately rejected or retired
 
 These are not "bad ideas we never had". They are alternatives that looked
@@ -1263,3 +1283,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-11-25 | Vocabulary fixed in Module 4: **`door` keeps its Module 2 meaning** — a deliberate opening in NAT or firewall (Round 7, "One door") — and is no longer used for protocols or for task options. MQTT, CoAP, a webhook and a bot are **interfaces**, a port forward is a **way in**, and a task option is just an option. The CoAP reference lab went from "two doors" to "two interfaces". | Ulno + agent |
 | 2026-12-05 | D32 added: fleet capability is assessed tool-agnostically; Module 7 becomes a fleet demo, ecosystem map, device studio, and one OTA. Syllabus goal 8, must-have 6, and the rubric lose the brand; IoTempower stays the demo and one option. Tasmota v16.0.0 (ESP32-C6 binary, Berry), ESPHome, Home Assistant, openHAB, and FHEM mapped with licenses in the resource bank; the licenses and Tasmota development state were checked on 2026-12-05. | Ulno + agent |
 | 2026-12-11 | D33 added: the project kickoff moves from the end of Module 6 to Dec 14 after Module 7 and Checkpoint 2; Dec 11 is Module 6 both slots; the build starts in the remaining BS time or on Dec 15. Syllabus timetable, Module 6/7/8 course placements, module index, and the assessment checklist updated. | Ulno + agent |
+| 2026-12-11 | D34 added: Module 6 drops the briefing for a startup-versus-machine-builder jigsaw whose debrief fills the protocol map as hypotheses; every video in the module carries a note-taking instruction and two questions; EtherCAT is reframed against shift registers and sockets and uses the ETG's 2D animation. All Module 6 links re-verified, three broken ones fixed (ICSNPP `tests/traces` path, Wireshark EtherCAT page, Modbus spec index), and the story canon gained Röstwerk Gütersloh. | Ulno + agent |
