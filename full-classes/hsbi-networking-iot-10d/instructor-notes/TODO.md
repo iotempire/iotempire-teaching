@@ -252,8 +252,8 @@
       later tasks actually close. If the cross-attack stays polite, give each role one explicit cheap
       shot to open with.
 - [x] **Check the Spiess #502 runtime against the slot.** Settled 2026-12-11: about 19
-      minutes at 1x, 15 at 1.25x - it fits next to Task 4 without cutting either question, which
-      is why the probe stretch below can spend its time on wiring and registers instead of video.
+      minutes at 1x, 15 at 1.25x, so it sits inside the probe stretch as a headphone watch before the
+      supply goes on - no cut, and no minutes taken from the main tasks.
 - [ ] **Pre-flight the 7-in-one soil probe.** One probe is in the box for a single pod. Before the
       slot: confirm the supply voltage printed on the label, write the datasheet's register map
       (slave address, function code, start register, count, baud and frame) onto a card, and check

@@ -21,7 +21,7 @@ Two streets away, **Röstwerk Gütersloh** is automating the same kind of machin
 
 **Done when you can show:** the simulated meter running and three values read · a protocol map that started as guesses, with the `?` cells you could not close named out loud · one register read (or the register map and what you would read) · a register-to-topic translation and what it loses · the simulated bridge running.
 
-**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video and one maker video in the slot, one demo if the adapter is there, one bridge. Two optional stretches: the 7-in-one Modbus soil probe for a pod that finishes early, and EtherCAT with its own video and capture.
+**Constraints.** No PLC changes, no plant data, no hardware dependency for the main tasks. One Modbus video in the slot, one demo if the adapter is there, one bridge. Two optional stretches: the 7-in-one Modbus soil probe (with video) for a pod that finishes early, and EtherCAT with its own video and capture.
 
 ## The Build - **Challenging**
 
@@ -90,9 +90,6 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 - Read the values from Task 2 again, now with the register map or the vendor tool in front of you; note the address, the function code, the scaling. The 16-bit word you are reading is a **holding register** - that is the whole name for it.
 - Publish it as `factory/meter/power` with `mosquitto_pub`.
 - No adapter? Take the register map from the meter datasheet and write down the exact read you would issue.
-- Watch [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025). Same break you are making, in a garden instead of a factory: a cheap sensor that does not survive its environment, moved onto a differential bus with addresses and scaling, and then across to MQTT. Watch it together or alone with headphones and auto-subtitles, take keywords while it runs, then answer:
-  1. Why did the hobbyist sensor setup fail in practice, and which physical property of RS-485 plus Modbus fixed it?
-  2. Where exactly is the seam between Modbus and MQTT/JSON in his build, and which manual step from the datasheet had to happen at that seam?
 
 **Source (verified 2026-12-11):** [pymodbus documentation](https://pymodbus.readthedocs.io/en/latest/) - the client call, the address conventions, and the version changes that break old tutorials (see [Appendix B](#-appendix-b---the-simulated-bridge)).
 
@@ -101,7 +98,7 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 ### ★ Task 5 - Simulate the bridge
 
 - Keep the meter from Task 2 running, then start the bridge: [Appendix B](#-appendix-b---the-simulated-bridge) has both scripts.
-- This is the same seam the video drew, now in your own Python: which three translations happen in `bridge.py`, and which one of them is a product decision rather than a line of code?
+- This is the same seam the RealPars video drew in Task 3, now in your own Python: which three translations happen in `bridge.py`, and which one of them is a product decision rather than a line of code?
 - Watch the values appear on `mosquitto_sub -v -t 'factory/#'`.
 - Break it once: stop the Modbus server, or publish a negative power value. What does the bridge do, and what should it do?
 
@@ -111,10 +108,17 @@ The two jobs will not get the same answer, and that is the lesson: one protocol 
 
 ### ◇ Stretch - The 7-in-one probe on a real bus
 
-This is the sensor from the Task 4 video, in the room: one RS-485 probe that returns moisture, temperature, EC, pH and N, P, K from a block of holding registers. One pod that has finished Task 5 takes it; if two pods want it, share the measurement and split the topics.
+One RS-485 probe, the family of sensor the video below tests: it returns moisture, temperature, EC, pH and N, P, K from a block of holding registers. One pod that has finished Task 5 takes it; if two pods want it, share the measurement and split the topics.
+
+**Watch first, before the supply goes on.** [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025; about 19 minutes, 15 at 1.25x). A cheap sensor that does not survive its environment, moved onto a differential bus with addresses and scaling, then across to MQTT - the same break you are making, in a garden instead of a factory. Watch it alone with headphones and auto-subtitles, since the room does not need it; take keywords while it runs, then answer before you wire anything:
+
+1. Why did the hobbyist sensor setup fail in practice, and which physical property of RS-485 plus Modbus fixed it?
+2. Where exactly is the seam between Modbus and MQTT/JSON in his build, and which manual step from the datasheet had to happen at that seam?
+
+Then, with those two answers in hand:
 
 1. Wire A, B, GND and the supply to the adapter. Read the probe's label before you power it - these probes want 5-24 V, not 3.3 V.
-2. Read the vendor's register table and write down, before you send anything: slave address, function code, start register, count, baud rate and frame. Then read. Which of those six came from the sheet, and which did you have to guess? That gap is the manual step the video pointed at.
+2. Write down, before you send anything: slave address, function code, start register, count, baud rate and frame. Then read. Which of those six came from the datasheet, and which did you have to guess? That gap is the manual step question 2 asked about.
 3. Publish all seven values to `factory/soil/<yourpod>/<quantity>`, one topic per quantity, with the unit in the payload - the same seam as `bridge.py`, seven times.
 4. Test one number against physics: probe in air, then in water, then in wet soil. Which value moves, which one barely does, and which one is not a measurement at all?
 5. Write the honest paragraph: what would you have to add before this probe goes into a greenhouse that pays for its water?
@@ -168,7 +172,7 @@ One verified primary source per task. Every link was re-checked 2026-12-11 excep
 - [pymodbus](https://pymodbus.readthedocs.io/en/latest/) - the Python client and simulator (Tasks 2 and 4).
 - [Eclipse Paho - Python client](https://eclipse.dev/paho/clients/python) - the MQTT client (Task 5).
 - [RealPars - What is Modbus and How does it Work?](https://www.youtube.com/watch?v=txi2p5_OjKU) (2018) - the seam video (Task 3).
-- [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025) - the maker-to-industrial break (Task 4).
+- [Andreas Spiess - (502) New (better) Soil Moisture Sensors and RS485 Modbus on ESP32 Arduino](https://www.youtube.com/watch?v=tDR09WTAcpA) (2025) - the maker-to-industrial break, watched first in the probe stretch.
 - [EtherCAT Functional Principle (2D)](https://www.youtube.com/watch?v=z2OagcHG-UU) - the animation the ETG's own implementation guides cite (stretch).
 - [RealPars - What is EtherCAT?](https://www.youtube.com/watch?v=tYAl2jkaB8Q) (2019) - the narrated version of the same argument (stretch).
 - [EtherCAT Technology Group - Technology](https://www.ethercat.org/en/technology.html) - the frame, the topology, the cycle (stretch).
