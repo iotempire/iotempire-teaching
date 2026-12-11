@@ -157,7 +157,7 @@ If you have admin rights on your laptop, join a second node with its own bundle 
    ```
 
    **Keep every test to 5–10 seconds.** A pod on eduroam is relayed through the class VPS: a minute at line rate spends the VPS traffic budget and measures the relay, not your network. One short run, one number, move on.
-3. Where is it fast (same LAN), where is it slow (a hop through the internet, a relayed path)?
+3. Where is it fast (same LAN), where is it slow (a hop through the internet, a relayed path)? Measure **loss** as well as latency: a 7 ms path that drops 40 % of its packets is slower than a 28 ms clean one. The [Nebula path notes](../instructor-notes/nebula-path-notes.md) carry a measured example and the four commands.
 4. **Optional depth:** what are CGNAT and DS-Lite, and why does a peer behind them need a relay while a peer behind a home router usually does not?
 
 > **Optional graphical aids.** The numbers are the evidence; these only make them easier to see.

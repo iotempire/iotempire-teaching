@@ -14,6 +14,7 @@ Prüfungsausschuss.
 | [From Databases](./from-databases.md) | A gift from the Databases class at the end of its first run: six things to copy first, a TODO backlog, what not to copy, and the questions the two classes should close together |
 | [Assessment & operations](./00-assessment-and-operations.md) | Assessment form, milestone plan, submission hygiene, group accountability and sign-off template, re-examination, privacy, AI assistance |
 | [Nebula session](./nebula-session.md) | Preparing the lighthouse, class CA, bundles, handout, in-session recovery, cleanup |
+| [Nebula path notes](./nebula-path-notes.md) | Measured 2026-12-11: two clients behind the same campus NAT lose 40 % at every packet size while the relay is clean, why that is a hairpin and not MTU, and the four commands to reproduce it |
 | [Chatto session](./chatto-session.md) | The class chat on `oldplex01`: single binary, port 4000 over the overlay, TLS with a self-signed certificate, the one firewall rule, rooms, accounts, and the optional MQTT bridge |
 | [Module 4 CoAP lab](./module4-coap-lab/README.md) | The reference `coap_unit.py` for Task 3: one state, two interfaces (MQTT and CoAP), three tests from the pod LAN to the cluster, and the traps that cost an afternoon |
 | [Module 5 session](./module5-session.md) | The theory block: the ask-the-prof collision, projector vs 15 streams, subtitles at 1.5x, the three arithmetic traps, the order of sacrifice |

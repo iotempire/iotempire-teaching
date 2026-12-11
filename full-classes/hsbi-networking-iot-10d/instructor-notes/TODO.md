@@ -162,6 +162,26 @@
       that a pod whose own laptop is not set up can still help another pod, and so the instructor has
       one rule instead of fifteen. If nobody ever used it, the justification is weaker than the record
       claims - say so in the record rather than keeping a rule for a scenario that did not happen.
+- [ ] **Give the generated client configs a `relay:` block.** `nebula-manager` writes clients without
+      one, so no relay is advertised for that host and a failed direct handshake has nowhere to go
+      (zbook, checked 2026-12-11). Add `relay: {am_relay: false, use_relays: true, relays: [10.100.0.1]}`
+      to the class client configs and `am_relay: true` on `vps.ulno.mesh`, then prove it with
+      `tcpdump -ni any udp port 4545` on the VPS while a blocked-direct pair talks. The generator change
+      belongs in the `iotempire-nebula-manager` project, not in the class repo.
+- [x] **Test Wi-Fi power save.** Done 2026-12-11: `power_save off` on zbook, same stall (0 bytes in
+      both directions, 20 % sparse loss, even `scp -l 1000` did not finish), `rx_dropped` unchanged -
+      so the laptop is not dropping and power save is ruled out.
+- [ ] **Next discriminator: put zbook on a phone hotspot.** New public address, no campus middlebox;
+      repeat the four commands in [`nebula-path-notes.md`](./nebula-path-notes.md). If the tunnel is
+      clean there, the cause is the campus path between laptop and NAT, and no client setting will fix
+      it; the class then treats eduroam laptops as interactive-only for overlay bulk work.
+- [ ] **Re-measure the same-NAT hairpin before the next run.** Measured 2026-12-11: ge75 (wired,
+      campus) to zbook (eduroam) lost 40 % of its UDP at every packet size while the campus underlay
+      was clean and the relay had 0 % loss - see [D35](./00-architecture-decisions.md#d35) and
+      [`nebula-path-notes.md`](./nebula-path-notes.md). Re-run the four commands if either host moves
+      (wired campus, home with a pod router), if the campus NAT changes, or if `punchy`/relay settings
+      are tried. If the hairpin persists, the durable fix is a second public address or a policy that
+      relays clients behind the campus NAT by default - decide it with numbers, not with the theory.
 
 ## Module 4 - before the session
 

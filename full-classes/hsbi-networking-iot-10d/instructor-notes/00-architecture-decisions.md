@@ -91,6 +91,7 @@ records short; link to the artefact instead of pasting it.
 | [D32](#d32) | Fleet capability is assessed tool-agnostically; IoTempower is demonstrated, not required | accepted | Module 7, syllabus, resource bank |
 | [D33](#d33) | The project kickoff follows Module 7, not Module 6 | accepted | Syllabus, Modules 6–8, 00-index |
 | [D34](#d34) | Module 6 opens with a role jigsaw; every video carries notes and two questions | accepted | Module 6, resource bank |
+| [D35](#d35) | Overlay paths are measured, not assumed; no class demo depends on a direct link between two same-NAT clients | accepted | Module 3, [`nebula-path-notes.md`](./nebula-path-notes.md) |
 
 ## 1. Provenance — how this class came to be
 
@@ -1091,6 +1092,25 @@ re-bundle cycle that comes with it.
 
 **Revisit when** the jigsaw overruns the first slot, or a cohort arrives already fluent in fieldbuses.
 
+<a id="d35"></a>
+### D35 - Overlay paths are measured, not assumed; no demo depends on a direct same-NAT link
+
+**Status:** accepted for WS 2026/27, measured 2026-12-11.
+
+**Context.** An SSH session between two class machines on the same campus felt like a modem, and the reflex explanation was CGNAT. Measurement showed something else: both hosts leave through the **same university NAT** (`.168` and `.169`), so Nebula's "direct" path is a hairpin through that NAT, losing about 40 % of the UDP at every packet size while the campus underlay itself delivers full-size 1500-byte probes with 0 % loss. TCP stalled completely (connected, `cwnd` 1.2 KB, zero bytes), and the path to the relay host was clean (0 % loss, 14.3 ms, mdev 0.37) - although no relay was configured for this host at all. A repeat hours later, same config, gave **0 % loss for sparse pings** and a 30 ms minimum RTT, yet a sustained `iperf3` flow still collapsed after two seconds with 359 retransmits and then moved nothing - so the impairment is **rate-dependent and intermittent**, and a ping is not the test. A third run with `relay: [10.100.0.1]` configured (confirmed `(relayed)` in the log) fixed the sparse loss and left the bulk stall unchanged, so the hairpin is not the whole cause; the open candidates are Wi-Fi power save on the laptop (`Power save: on`, and `rx_dropped` in six figures) and UDP policing on the campus, with a plain internet transfer from the same laptop sustaining 33 Mbit/s down and 23 Mbit/s up as the control. Eduroam also refuses inbound TCP to a client, so a direct underlay connection is not available either. The full table is in [`nebula-path-notes.md`](./nebula-path-notes.md).
+
+**Decision.** (1) No class exercise, demo or assessment step depends on a **direct peer link between two clients behind the same NAT**; the pod router, a relay that is actually configured and advertised, or a host with a real address is the supported path, and `ssh -J` through `ulno-framework` is the documented workaround for bulk work. (2) When a link feels slow, the diagnosis order is **loss, then RTT, then MTU, then bandwidth** - measured with a sustained stream and `iperf3 -t 10`, never with a single `ping`. (3) The measurements and reproduction commands are kept in the path note so the next run does not re-litigate it, **including what is already ruled out**: MTU, bandwidth, Wi-Fi power save, and the hairpin as the sole cause.
+
+**Why.** The overlay delivers reachability, not quality. A path that answers the handshake and moves no data costs an afternoon to diagnose if nobody knows that "connected" is not the same as "working". Naming the hairpin as the failure also explains the counter-intuitive part the class keeps asking about: the *longer* relay path is the *faster* one, because 40 % loss makes TCP a dead link while 28 ms with no loss is fine.
+
+**Consequences.** Class demos that need reliable laptop-to-laptop transfer go through the router or the relay; pods that measure "the overlay is slow" are asked for loss before bandwidth. It is not an MTU finding: the tunnel MTU is 1300 on both ends, and the size sweep shows a flat 40 % at 56 and at 1272 bytes, so an MTU theory has to show a cliff before it is accepted. The same probe sequence still belongs in the Module 3 troubleshooting material for other paths (PPPoE 1492, home DS-Lite).
+
+**Alternatives rejected.** Blame CGNAT and stop - it names a class of networks, not the fault. Lower the tunnel MTU to "fix" it - the sweep shows no size dependence, so that is a placebo. Force every peer through the relay by default - it adds a hop to paths that are fine (a wired pod LAN). Buy a second public address - valid in principle, out of scope for a class.
+
+**Evidence.** [`nebula-path-notes.md`](./nebula-path-notes.md) (measured 2026-12-11, ge75 wired ↔ zbook on eduroam, vps as reference); Module 3; [D22](#d22).
+
+**Revisit when** the class gets a second public address, when the pod routers move to a network without a shared NAT, or when zbook and ge75 are ever wired on the same LAN.
+
 ## 3. Deliberately rejected or retired
 
 These are not "bad ideas we never had". They are alternatives that looked
@@ -1284,3 +1304,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-12-05 | D32 added: fleet capability is assessed tool-agnostically; Module 7 becomes a fleet demo, ecosystem map, device studio, and one OTA. Syllabus goal 8, must-have 6, and the rubric lose the brand; IoTempower stays the demo and one option. Tasmota v16.0.0 (ESP32-C6 binary, Berry), ESPHome, Home Assistant, openHAB, and FHEM mapped with licenses in the resource bank; the licenses and Tasmota development state were checked on 2026-12-05. | Ulno + agent |
 | 2026-12-11 | D33 added: the project kickoff moves from the end of Module 6 to Dec 14 after Module 7 and Checkpoint 2; Dec 11 is Module 6 both slots; the build starts in the remaining BS time or on Dec 15. Syllabus timetable, Module 6/7/8 course placements, module index, and the assessment checklist updated. | Ulno + agent |
 | 2026-12-11 | D34 added: Module 6 drops the briefing for a startup-versus-machine-builder jigsaw whose debrief fills the protocol map as hypotheses; every video in the module carries a note-taking instruction and two questions; EtherCAT is reframed against shift registers and sockets and uses the ETG's 2D animation. All Module 6 links re-verified, three broken ones fixed (ICSNPP `tests/traces` path, Wireshark EtherCAT page, Modbus spec index), and the story canon gained Röstwerk Gütersloh. | Ulno + agent |
+| 2026-12-11 | D35 added: measured overlay path between two campus clients behind the same NAT - 40 % loss at every packet size, TCP stalls completely, relay clean; no class demo depends on a direct same-NAT link, and **loss comes before RTT, MTU and bandwidth** in the diagnosis order. Numbers and reproduction commands in [`nebula-path-notes.md`](./nebula-path-notes.md). | Ulno + agent |
