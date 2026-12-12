@@ -162,6 +162,8 @@ Rehearse the 15-minute slot, not a slide deck. The shape:
 
 Use 6 + 3 or 5 + 4 for the middle segments; the slot is 15 minutes including feedback. Rehearse twice with a visible clock, once with a deliberate failure (the database missing, the loader failing) so the team knows how to say “here is what broke, here is what we do instead” and continue.
 
+Record the **last rehearsal on a phone** and watch it once. It is not a deliverable — it is the cheapest way to see the timing, the filler words, and the hand-off between speakers that you cannot notice while presenting.
+
 ---
 
 [← Previous: Module 6b](./06b-polyglot-persistence.md) | [Back to front page](../README.md) | [Quick module index](./00-index.md)
