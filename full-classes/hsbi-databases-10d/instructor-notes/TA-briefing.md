@@ -48,13 +48,12 @@ that help.
 
 “Not yet” is a complete answer. It is not a punishment, and it is not a grade.
 
-## Demo fair — the TA lane
+## The fair — the TA lane
 
-- The room is a fair: **up to five tables per 90-minute block**. Each team has a table, a live demo, a
-  poster or slides, and a short recorded fallback.
-- The TA joins the instructor for the **two training rounds** (both blocks), asks one question per
-  member, and writes feedback. After this run the TA can take a table lane independently while the
-  instructor takes the other.
+- The fair is **two rounds of six pitches**, 15 minutes per team: 1 minute problem, 5–6 minutes
+  product stories, 3–4 minutes tech overview, 5 minutes feedback. Each team brings a live front end.
+- The TA joins the instructor for the **two rounds**, asks one question per member, and writes
+  feedback. After this run the TA can run the clock and the feedback round independently.
 - Write feedback for the instructor: what worked, what was hard to follow, one question the team
   could not answer, and a **suggested point value**. Do **not** record the final score.
 - The instructor records the grade. Your notes are input, not a decision.

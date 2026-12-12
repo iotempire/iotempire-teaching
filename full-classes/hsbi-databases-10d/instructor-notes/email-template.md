@@ -101,7 +101,8 @@ Allowed, as always: draft with it, verify it, and keep docs/ai-log.md — what i
 produced, what was wrong, what you changed. A log with no rejected suggestion is
 not a log.
 
-Checkpoint 2 continues on Thursday 3 December. The fair is Thursday 17 December.
+Checkpoint 2 continues on Thursday 3 December. The fair is Thursday 17 December: 15 minutes per
+team, two rounds of six.
 
 See you Thursday.
 Ulno

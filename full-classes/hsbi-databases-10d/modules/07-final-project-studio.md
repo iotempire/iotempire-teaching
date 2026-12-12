@@ -68,11 +68,18 @@ One path end-to-end, not five half-features:
 <a id="the-fair-demo--project-discussion"></a>
 ### 5. Rehearse and present
 
-Session 11 is a **table fair**: each team presents repeatedly at its table while the rest of the room visits, reflects, praises one thing, and gives one concrete suggestion. The instructor and TA circulate; the discussion is individual. Bring a short recorded fallback. Rehearse the live path, not slides; the segment order is in [Appendix E](#e-demo-preparation).
+Session 11 is the **fair**: twelve teams present in **two rounds of six**. Each team gets a **15-minute slot** with a hard clock:
 
-At the table, every member names the part they built, tested, reviewed, debugged, or presented, and a teammate confirms it. Small parts count fully — the demo script, acting in the live path, the README, an AI suggestion you rejected with evidence.
+| Minutes | Segment | Who |
+|---:|---|---|
+| 1 | **Play the problem.** A mini-story that shows the pain — the person, the moment, what it costs. No product yet. | one member |
+| 5–6 | **Walk the product.** Two or three stories through the live front end: the question, the screen, the answer. If something breaks, say so and move on; the story carries it. | two or three members |
+| 3–4 | **Tech overview.** One slide with the ER diagram, one with the team and roles; the decisions and the evidence (plan, timing). | one or two members |
+| 5 | **Feedback and questions** from peers and instructors. | all |
 
-The demo is a relay: each member takes the part they own for about a minute, in the order of the live path, so the system is shown by the people who built it.
+The middle two segments add to **9 minutes** — use 6 + 3 or 5 + 4. The clock is visible and the next team starts on time. Rehearse the whole 15 minutes at least twice, once with a deliberate failure. The segment order is in [Appendix E](#e-demo-preparation).
+
+In the feedback round, each member answers for the part they own. At the end of the slot, each names that part and a teammate confirms it. Small parts count fully — the demo script, acting in the live path, the README, an AI suggestion you rejected with evidence.
 
 ## ✅ Evidence checklist
 
@@ -88,7 +95,7 @@ The demo is a relay: each member takes the part they own for about a minute, in 
 - [ ] `docs/ai-log.md`: what an AI produced, what was wrong, what changed, and the evidence.
 - [ ] `README.md`: rebuild in three commands; no `.db`, credentials, or personal data in Git.
 - [ ] `docs/report.md`: the Projektbericht with the five headings in Appendix C.
-- [ ] `docs/demo-plan.md`: table setup, fallback video, who answers what.
+- [ ] `docs/demo-plan.md`: the three pitch segments, who speaks, the clock.
 - [ ] `Reflections/ref07.md` (and further project entries as needed).
 
 **Assessment:** the [syllabus](../syllabus.md#assessment-project-work-20-points) is the only source for points and grading. This page is the brief; it is not the rubric.
@@ -144,17 +151,16 @@ The portfolio's *Projektbericht* uses `docs/report.md` with five headings: story
 
 ### E. Demo preparation
 
-At your table, cover the whole story in this order:
+Rehearse the 15-minute slot, not a slide deck. The shape:
 
-| Segment | What visitors see | Who |
-|---|---|---|
-| **The story** | The named person, the problem, where the data comes from | Any member |
-| **Live end-to-end** | Raw data → ingestion → database → headline query → interface. Run it live; slides may support, never replace it | Rotating |
-| **The proof** | One `EXPLAIN QUERY PLAN` before/after, the timings, the injection self-test | Query owner |
-| **Integrity** | Trigger the constraint/trigger live — show it rejecting bad data | Integrity owner |
-| **Discussion** | Individual questions on the design decisions each member owns | All |
+| Minutes | Segment | What the audience sees | Who |
+|---:|---|---|---|
+| 1 | **Play the problem** | A mini-story: the person, the moment of pain, what it costs. No product yet | one member |
+| 5–6 | **Walk the product** | Two or three stories through the live front end: the question, the screen, the answer. If something breaks, say so and move on | two or three members |
+| 3–4 | **Tech overview** | One ER-diagram slide, one team-and-roles slide, the decisions and the evidence (plan, timing) | one or two members |
+| 5 | **Feedback and questions** | Peers and instructors ask; each member answers for their part | all |
 
-Keep the poster or slides short. Bring a short recorded fallback of the live flow. Be ready to explain the part you own. If you are visiting, take notes, name one thing that impressed you, and give one concrete suggestion.
+Use 6 + 3 or 5 + 4 for the middle segments; the slot is 15 minutes including feedback. Rehearse twice with a visible clock, once with a deliberate failure (the database missing, the loader failing) so the team knows how to say “here is what broke, here is what we do instead” and continue.
 
 ---
 
