@@ -2,137 +2,103 @@
 
 [← Back to Module 7](./07-fleet-management-and-iotempower.md) | [Quick module index](./00-index.md) | [Next: Module 9 →](./09-project-presentation-and-portfolio.md)
 
-**Course placement:** the project block - kickoff in the BS slots of Dec 14 after the Module 7 fleet and device session and Checkpoint 2; the first build starts in the remaining BS time on Dec 14 or on Dec 15, then continues Dec 18 and Dec 21. The exact split depends on the timetable and group progress; the block deliberately reserves buffer time so slower labs elsewhere do not eat into the project.
+**Kickoff:** Mon 2026-12-14, in the BS slots right after the Module 7 session and Checkpoint 2.
+**Build:** Dec 15. **Harden:** Dec 18. **Rehearse:** Dec 21. **Present:** [Module 9](./09-project-presentation-and-portfolio.md).
+
+**Infrastructure:** the pod's Node-RED container on the Optiplex cluster, your own laptops for Python services, the pod's OpenWrt routers, and the class ESP32 / M5Stack boards. No dedicated server is needed.
 
 ## 🎯 Learning Goals
 
-This module gives you the opportunity to explore systems integration and resilience engineering and achieve competency in turning a story into an architecture, integrating sensors/actuators/network layers, and fault-injection testing.
+1. **Architect** - turn a stakeholder story into a multi-node system with named roles and interfaces.
+2. **Integrate** - bring networking, messaging and hardware into one running system.
+3. **Break and recover** - inject faults and show what comes back.
+4. **Rehearse** - present and review.
 
-By the end of this module, you can:
-1. Turn a stakeholder story into a concrete networked IoT system architecture with explicit roles and interfaces.
-2. Synthesize all networking, messaging, and hardware layers into an integrated Final Project IoT Architecture.
-3. Perform fault-injection testing and resilience validation: verify how the system behaves under network partition, packet loss, or node failure.
-4. Conduct a structured peer review and rehearsal of your final project demonstration.
-5. Refine your system documentation and the presentation script for the final presentation.
-
-
-**⬇︎ ===== DRAFT BOUNDARY - content below is a provisional draft ===== ⬇︎**
-
-## 📖 Story - The Operations Center at 3 A.M.
+## 📖 The Story - The Operations Center at 3 A.M.
 
 **Stadtwerke Gütersloh** is about to run its first winter with the new monitoring system. **Petra Sommer** is on call. At 3 a.m. an intermediate router loses power, a sensor node reboots, and the MQTT broker restarts after an update. The control room must still show the last known state, flag what is stale, and recover without a technician driving across the city.
 
-Your **Project Team** - two Task Pods merged into 4–6 people - is the engineering team behind that night. You pick a stakeholder story (Stadtwerke, Lumenwerk's remote exhibition, Klimapark's greenhouse, Frachtflow's warehouse, a home lab with Home Assistant, or one of your own), turn it into a multi-node architecture, and then do the thing that separates a demo from a system: break it on purpose and prove it recovers.
+Your Project Team is the engineering team behind that night: you pick the stakeholder, turn the story into a multi-node system, and break it on purpose.
 
-## 🧭 How the project runs
+## 🏗️ Reference Stack
 
-Kickoff (Dec 14, after Module 7) → build and integrate → harden → rehearsal → presentation in [Module 9](./09-project-presentation-and-portfolio.md). Sessions are open-ended by design: teams progress at different speeds. Use spare time for hardening, measurements, or helping a neighboring team (an Excellence Stretcher). If an earlier lab ran over, this is the buffer that absorbs it.
-
-**Infrastructure you may take.** Use the pod's Node-RED container on the Optiplex cluster and your own laptops for the Python services and the fleet tool. No dedicated server is required; a team that keeps its own laptops is not blocked.
-
-## 📖 What could break?
-
-Before you build, answer these four for your own architecture. If a question has no answer yet, that is a design item, not a gap in the briefing:
-- What happens when an intermediate OpenWrt router loses power? Does a mesh or overlay re-route packets?
-- What happens when Wi-Fi disconnects? Do M5Stack nodes buffer data, or does ESP-NOW continue functioning locally?
-- What happens when the MQTT broker restarts? Do subscribers receive the latest system state via retained messages upon reconnection?
-- What happens when an unexpected payload arrives at the Node-RED or Python integration bridge?
+Use only the layers your story needs, and justify each one.
 
 ```text
-======================= FINAL PROJECT ARCHITECTURE STACK =======================
-
-[Edge Layer]         M5Stack Nodes (ESP-NOW micro-mesh / Wi-Fi)
+[Edge Layer]         ESP32 / M5Stack nodes (ESP-NOW micro-mesh / Wi-Fi)
                            |
-[Router Mesh Layer]  OpenWrt Routers (optional: B.A.T.M.A.N. adv Layer-2 mesh)
+[Router Mesh Layer]  OpenWrt routers (optional: B.A.T.M.A.N. adv Layer-2 mesh)
                            |
 [Overlay Layer]      Nebula (encrypted remote access; router as gateway)
                            |
-[Broker Layer]       Mosquitto MQTT Broker (Retained states, LWT, QoS 1)
+[Broker Layer]       Mosquitto MQTT broker (retained state, LWT, QoS 1)
                            |
-[Integration Layer]  Node-RED Dashboards + Python (`paho-mqtt`) Event Bridge
+[Integration Layer]  Node-RED dashboards + Python (`paho-mqtt`) event bridge
                            |
-[Industrial / Cloud] External Services (or optional OPC-UA / Modbus bridge)
-===========================================================================
+[Industrial / Cloud] External services (optional OPC-UA / Modbus bridge)
 ```
 
-You do not have to use every layer. A strong project uses each layer it includes *deliberately* and can explain that choice. If you saw the optional B.A.T.M.A.N. showcase, this is where a mesh would have to earn its place by carrying real traffic across a link you can physically break; it is not required.
+If you saw the B.A.T.M.A.N. showcase, a mesh here has to carry real traffic across a link you can break.
 
-## 🤖 Ask an LLM - then verify
+## The Build
 
-Treat every generated requirement as a hypothesis and test it against the kit, the syllabus must-haves, and a live run.
+### ★ Task 1: Kickoff - team, story, requirements *(one hour)*
 
-- "Here is our stakeholder story: `<paste it>`. Turn it into requirements with measurable acceptance criteria; flag what we cannot build with our routers and nodes."
-- "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
-- "List five fault-injection tests for this architecture and the graceful behavior we should expect from each."
+1. **Form the team.** Merge two Task Pods into a Project Team of 4-6 and write the roles into each portfolio.
+2. **Put your Module 7 gap list on the table.** Each pod brings its three unmet demands and its framework bet from [Module 7, Task 4](./07-fleet-management-and-iotempower.md); together they are the first draft of your requirements and your tool choice.
+3. **Choose the story.** A stakeholder with a name and a problem: Stadtwerke, Lumenwerk, Klimapark, Frachtflow, a home lab, or your own. It must be demoable live in a few minutes.
+4. **Pitch to a neighbouring team.** Five minutes each, then take notes on their questions.
+5. **Write the demo list.** Which nodes, which network layers, which messages, which integration, which one resilience test. Each line becomes a requirement; check them against the [must-haves](../syllabus.md) and mark what is missing or untestable.
 
-## Studio Labs - **Challenging**
+### ★ Task 2: Integrate
 
-*Project Teams of 4–6 students (two merged Task Pods) assemble their full hardware and networking setup. Work through the tasks as milestones, not as a rigid clock.*
+1. **Multi-node:** at least four physical nodes, for example two ESP32 / M5Stack boards, the OpenWrt router, and one laptop or edge server.
+2. **Multi-network:** at least two layers working together - ESP-NOW to a Wi-Fi gateway, the Nebula overlay, or the optional B.A.T.M.A.N. mesh.
+3. **MQTT:** a documented topic hierarchy with QoS, retained state topics and LWT for node health.
+4. **Integration:** a Node-RED flow and/or a Python service doing real logic.
+5. **Declarative management:** one node configured and updated over the air with a documented tool, plus the post-reboot proof.
 
-### ★ Task 1: Project Kickoff - Story, Project Team & Requirements
+### ★ Task 3: Break it
 
-1. Craft a story. Pick one scenario around a real stakeholder (a person with a name and a problem). If you have no idea yet, generate one with AI and refine it by hand - the story must be *yours*.
-   - It must be playable and pitchable: something you can demo live in a few minutes.
-2. Pitch to a neighboring Project Team: present the story, take notes on their questions.
-3. Discuss feasibility: what can you build with the kit, what must be mocked, and what integration is needed?
-4. Merge two Task Pods into a **Project Team of 4–6** and document individual roles and contributions in each personal portfolio.
-5. Write down what the live demo will show - which nodes, which network layers, which messages, which integration, one resilience test. Each line you just wrote is a **requirement**; now check them against the [final-project must-haves](../syllabus.md): which one is still missing, and which is untestable?
+Record the time and what the dashboard shows for each test.
 
-### ★ Task 2: Complete System Integration
+- **Test A - link drop.** Power down an intermediate router or overlay peer. Does traffic reroute, and after how many seconds?
+- **Test B - node loss.** Unplug an ESP32 / M5Stack node. Does its LWT publish `offline`, and does the alert update?
+- **Test C - broker restart.** Restart Mosquitto. Do the nodes and the bridges reconnect and resubscribe?
+- **Test D - bad payload (optional).** Publish a malformed message to the bridge's input topic. Does it get dropped, logged, or does something crash?
 
-Verify that your system meets the Final Project Must-Haves:
-1. Multi-Node: At least 4 independent physical nodes active (e.g. 2 M5Stack nodes, 1 OpenWrt router, 1 laptop/edge server).
-2. Multi-Network: At least two distinct communication/networking layers working together (e.g. ESP-NOW → Wi-Fi gateway; a Nebula overlay; or, optionally, an OpenWrt B.A.T.M.A.N. showcase).
-3. Structured MQTT Topics: Clear, documented hierarchy with QoS, Retain for state topics, and LWT for node health.
-4. Integration Engine: Node-RED flow and/or Python script orchestrating real-time logic.
-5. Declarative Management: At least one node managed and updated over the air with a documented tool (for example IoTempower, ESPHome, Tasmota, or a small OTA script), with the configuration, the update, and the post-reboot proof.
+Read [Principles of Chaos Engineering](https://principlesofchaos.org/) for the method: define steady state, state a hypothesis, inject, compare.
 
-### ★ Task 3: Fault Injection & Resilience Testing
+### ★ Task 4: Rehearse
 
-Before presenting, intentionally break your system and document the recovery:
+Pair with another Project Team and run the dry run twice, once in each direction.
 
-- Test A (Link Drop): Abruptly power down an intermediate router or overlay peer. Does traffic re-route? How many seconds until telemetry resumes?
-- Test B (Node Power Loss): Unplug an M5Stack sensor node. Does the broker publish its Last Will and Testament (`offline`)? Does the dashboard alert update accordingly?
-- Test C (Broker Restart): Restart Mosquitto (`/etc/init.d/mosquitto restart`). Do the M5Stack nodes and Python bridges automatically reconnect and resubscribe?
+**Presenting:** the story (users, problem, value), the architecture walkthrough (physical nodes, links, data flow), and a live demo with a physical interaction on an ESP32 / M5Stack node.
 
-Document these failure scenarios and your mitigation strategies in your portfolio.
+**Reviewing:** clarity (why these protocols), robustness (what happens when the link drops, and was it shown), evidence (configs and packet flows in the repository).
 
-**Source (verified 2026-11-30):** [Principles of Chaos Engineering](https://principlesofchaos.org/) - define a steady state, state a hypothesis, inject a real-world variable, compare.
+## ✅ Portfolio evidence
 
-### ★ Task 4: Peer Review & Dry Run Rehearsal
-
-Pair with another Project Team for a reciprocal dry run:
-
-#### Presenting Project Team:
-1. The System Story: Problem domain, users, and core value proposition.
-2. Architecture Walkthrough: Point out physical nodes, network topologies, routing layers, and data flow.
-3. Live Demo: Trigger a physical interaction on an M5Stack node, show data crossing the network, and show the dashboard/actuator response.
-
-#### Reviewing Project Team (feedback):
-- Clarity: Did they explain *why* specific protocols were chosen?
-- Robustness: What happens if the network drops? Did they demonstrate resilience?
-- Evidence: Are the network configs and packet flows documented in their GitHub repository?
-
-## ✅ Suggested portfolio evidence (proofs of the learning goals)
-
-1. Kickoff Story: Your stakeholder story, target users, team roles, and the requirement-to-must-have mapping.
-2. Final Project Architecture Diagram: Detailed schematic of your integrated system showing physical hardware, network interfaces, IP/overlay addressing, and protocol flows.
-3. Fault-Injection Test Report: Document the results of your three resilience tests (Link Drop, Node Loss, Broker Restart) with log snippets or screenshots.
-4. Peer Feedback Log: Summarize the feedback received from your review team and the concrete adjustments you are making for the final presentation.
-
+1. **Kickoff:** story, users, roles, and the requirement-to-must-have mapping.
+2. **Architecture diagram:** hardware, interfaces, IP and overlay addresses, protocol flows.
+3. **Fault-injection report:** tests A-C (and D if you ran it) with log snippets or screenshots.
+4. **Peer feedback log:** what the other team asked, and what you changed.
 
 > [!IMPORTANT]
 > Never commit secrets, credentials, private keys, captures with personal traffic, or `.venv/`. Where you did not work entirely alone, link your pod mates and sources.
 
+## 🤖 Optional: ask an LLM
+
+Verify each answer against the kit, the must-haves, and a live run.
+
+- "Here is our stakeholder story: `<paste it>`. Turn it into requirements with measurable acceptance criteria; flag what we cannot build with our routers and nodes."
+- "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
+- "List five fault-injection tests for this architecture and the graceful behaviour we expect from each."
+
 ## 📚 Resources
 
-One verified primary source per task, checked 2026-11-30.
-
-- [Principles of Chaos Engineering](https://principlesofchaos.org/) - deliberate failure as a method (Task 3).
-- [Wikipedia: Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling) - the method behind the stories.
-- [Wikipedia: Requirement](https://en.wikipedia.org/wiki/Requirement) and [Acceptance testing](https://en.wikipedia.org/wiki/Acceptance_testing) - turning a story into testable criteria.
-- [Fault injection](https://en.wikipedia.org/wiki/Fault_injection) and [Chaos engineering](https://en.wikipedia.org/wiki/Chaos_engineering) - background on resilience testing.
 - The [story canon](./Z-resources-bank.md#story-canon-the-recurring-cast) - keep your new story consistent with the course universe.
+- [Principles of Chaos Engineering](https://principlesofchaos.org/) - the method behind Task 3.
 
 ---
 
