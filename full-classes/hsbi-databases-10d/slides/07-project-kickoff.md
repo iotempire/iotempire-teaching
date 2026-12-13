@@ -39,10 +39,12 @@
 1. **Merge two pods** → a Project Team of 6–8.
 2. **Pitch two candidate families** (2 minutes per pod). Each member may bring one idea to the pod chat first.
 3. **Choose one** and pass the **story test**.
-4. **Write `docs/charter.md`** — one page: actors, workflows with states, use cases → queries, the slice, where the data lives, the cut list.
+4. **Write the README** — story, team, plan table (must-have, owner, date), cut list, where the data lives.
 5. **Elect a Product Owner and a process keeper**; name the pod leads.
-6. **Split the slice into work packages** (≤ half a day, owner + acceptance line) in `docs/backlog.md`.
+6. **The plan table is the board** — one line per must-have, no separate backlog.
 7. **Start the slice before the break:** schema → ingest → query → interface.
+
+**Four deliverables:** the README, the code and `docs/evidence.md` (draft at the fair, due at portfolio delivery), and a 10-minute pitch + 5 minutes of questions.
 
 **Second block:** Checkpoint 2, first half (all modules), while the rest build.
 **Next:** 3 December checkpoint second half · 17 December fair.

@@ -2,7 +2,10 @@
 
 [← Previous: Module 6b](./06b-polyglot-persistence.md) | [Quick module index](./00-index.md) | [Back to front page](../README.md)
 
-**Course placement:** Sessions 8–11. One project, one Task. Session 8 is the kickoff, Sessions 9–10 are build and rehearsal, Session 11 is the fair. Read this page once; the appendix is optional.
+**Course placement:** Sessions 8–11. One project, four deliverables. Session 8 is the kickoff, Sessions 9–10 are build and rehearsal, Session 11 is the pitch fair.
+
+> [!IMPORTANT]
+> **Simplified.** Four deliverables: `README.md`, the code, `docs/evidence.md`, and a 10-minute pitch plus 5 minutes of questions (the 1–3 in draft at the fair, final at portfolio delivery). You do **not** need a separate document for every question below. If you already have more, keep it — extra evidence is never penalised.
 
 ## 🎬 The Course in One Page
 
@@ -40,75 +43,90 @@ Bring the project tickets from 6b — and the `Module01/story-seed.md` you wrote
 
 If you cannot name the person and the first query, it is a topic, not a project. If nobody in the team can say why it matters, it is an exercise. Use the [project catalogue](./07-project-catalogue.md) if you are stuck, but choose a family, not a topic.
 
-Write `docs/charter.md` before you build: the organisation, 3–4 actors, 2–3 workflows with the states they move through, 5–8 use cases as named queries, the one slice you will build, where each database lives and why, and a **cut list** of what you will not build. Choose a **Product Owner** (what and why) and a **process keeper** (the stand-up, the board, the commit watch). Keep the Task Pods as working units: each pod owns one or two deliveries — the slice, the proof, or the surface — and names a **pod lead**. This is a light three-week process, not full Scrum. Record the roles in `docs/team.md`.
+The person is a **persona**, not a demographic: name, role, goal, and the constraint that makes it hard. That is why every person in the story has a name — see [personas](./Z-resources-bank.md#personas).
 
-### 2. Map the evidence
+### 2. Put the plan in the README
 
-Write a one-page plan in `docs/requirements.md`: one line per must-have, who owns it, and your own dates. The seven must-haves are in the [syllabus: Final Project Requirements (5 points)](../syllabus.md#final-project-requirements-5-points); they are the contract, not a menu of extra features.
+One page in `README.md`, not a separate document. It replaces the charter, the requirements and the backlog:
 
-Turn the plan into `docs/backlog.md`: work packages of at most half a day, each naming the delivery it serves, with one owner and one acceptance line. Commits reference the item (`T-12`).
+- **The story** — the five answers above.
+- **Team and roles** — names; Product Owner; process keeper; pod leads.
+- **The plan** — one line per must-have, with an owner and your date; a **cut list** of what you will not build; where the data lives.
+- **Rebuild** — the three commands that recreate the database.
 
-### 3. Build the vertical slice
+The plan table is the board: update it as you go. If you prefer GitHub Issues, use them; the README still carries the one-page plan. The seven must-haves are in the [syllabus project requirements](../syllabus.md#final-project-requirements-5-points); the skeleton is in the [catalogue §5](./07-project-catalogue.md#5-the-readme).
+
+### 3. Build the slice
 
 One path end-to-end, not five half-features:
 - `schema.sql` with one foreign key and one `CHECK`;
 - `ingest.py` that runs twice without duplicating rows;
 - the headline query in `queries.sql`;
-- the smallest interface that shows the answer — `datasette yourdb.db -o` counts.
+- the smallest interface that shows the answer — `datasette yourdb.db -o` counts; `app.py` only if you build one.
 
-**Where the data lives:** default to one SQLite file. A second database, a report export, or a PostgreSQL peer is fine when the charter says why. Do not turn SQLite into a server — put Node-RED in front of it if you need a network UI. The options are in the [catalogue §3](./07-project-catalogue.md#3-where-your-data-lives).
+**Where the data lives:** default to one SQLite file. A second database, a report export, or a PostgreSQL peer is fine when the README says why. Do not turn SQLite into a server — put Node-RED in front of it if you need a network UI. The options are in the [catalogue §3](./07-project-catalogue.md#3-where-your-data-lives).
 
-### 4. Prove and harden
+**Who does what:** elect a **Product Owner** (what and why, the plan, the cut list) and a **process keeper** (the stand-up, the board, the commit watch). Keep the Task Pods as working units: each pod owns one or two deliveries — the slice, the proof, or the surface — and names a **pod lead**. This is a light three-week process, not full Scrum.
 
-- Add one index and save `EXPLAIN QUERY PLAN` before/after plus a timing.
-- Replace every string-built query with bound parameters and run an injection self-test.
-- Add one constraint and one trigger or generated column; show it rejecting bad data.
-- Keep `docs/ai-log.md`: what an AI produced, what was wrong, what you changed, and the evidence it works. A log with no rejected suggestion is not a log.
+### 4. Prove it in one file
+
+`docs/evidence.md`, five short sections:
+
+| Section | What goes in it |
+|---|---|
+| **Index** | the query, `EXPLAIN QUERY PLAN` before and after, the timing, the row count |
+| **Injection** | the naive query, the bound query, what happened |
+| **Integrity** | the constraint or trigger, and the bad row it rejected |
+| **AI log** | three rows: what an AI produced, what was wrong, what you changed, how you verified it |
+| **Size** | rows and bytes after ingestion |
+
+This replaces a benchmark folder, a separate injection note and a separate AI log.
 
 <a id="the-fair-demo--project-discussion"></a>
-### 5. Rehearse and present
+### 5. Pitch it
 
-Session 11 is the **fair**: twelve teams present in **two rounds of six**. Each team gets a **15-minute slot** with a hard clock:
+Session 11 is the **fair**: twelve teams in **two rounds of six**. Each team gets a **15-minute slot** with a hard clock:
 
 | Minutes | Segment | Who |
 |---:|---|---|
 | 1 | **Play the problem.** A mini-story that shows the pain — the person, the moment, what it costs. No product yet. | one member |
-| 5–6 | **Walk the product.** Two or three stories through the live front end: the question, the screen, the answer. If something breaks, say so and move on; the story carries it. | two or three members |
-| 3–4 | **Tech overview.** One slide with the ER diagram, one with the team and roles; the decisions and the evidence (plan, timing). | one or two members |
+| 5–6 | **Walk the product.** Two or three stories through the live front end: the question, the screen, the answer. If something breaks, say so and move on. | two or three members |
+| 3–4 | **Tech overview.** One slide with the ER diagram, one with the team and roles; the decisions and the evidence. | one or two members |
 | 5 | **Feedback and questions** from peers and instructors. | all |
 
-The middle two segments add to **9 minutes** — use 6 + 3 or 5 + 4. The clock is visible and the next team starts on time. Rehearse the whole 15 minutes at least twice, once with a deliberate failure. The segment order is in [Appendix E](#e-demo-preparation).
+**For Thursday you need the live front end and at least two slides: the ER diagram and the team with roles.** Add more if they help — the live front end stays the spine. The pitch is **10 minutes**, then **5 minutes of questions**. The README, the code and `docs/evidence.md` should be in draft at the fair; they are due at portfolio delivery.
 
-In the feedback round, each member answers for the part they own. At the end of the slot, each names that part and a teammate confirms it. Small parts count fully — the demo script, acting in the live path, the README, an AI suggestion you rejected with evidence.
+The middle two segments add to **9 minutes** — use 6 + 3 or 5 + 4. The first three segments are your **10-minute pitch**; the last 5 minutes are questions. The clock is visible and the next team starts on time. Rehearse the whole 15 minutes at least twice, once with a deliberate failure. Record the last run on a phone and watch it once; it is not a deliverable.
 
-## ✅ Evidence checklist
+In the feedback round, each member answers for the part they own. At the end of the slot, each names that part and a teammate confirms it.
 
-- [ ] `docs/team.md`: roles, pod leads, and who owns what.
-- [ ] `docs/charter.md`: organisation, actors, workflows with states, use cases, the slice, where the data lives, the cut list.
-- [ ] `docs/backlog.md`: work packages with a delivery, an owner, and an acceptance line.
-- [ ] `docs/requirements.md`: one-page plan with your dates.
-- [ ] `schema.sql`: one FK, one `CHECK`, one trigger or generated column.
-- [ ] `ingest.py`: repeatable from raw data or a download script; no duplicates.
-- [ ] `queries.sql` + `app.py`: the first query and an interface.
-- [ ] `docs/benchmarks/`: plan output and timings.
-- [ ] Injection self-test note: malicious input rejected.
-- [ ] `docs/ai-log.md`: what an AI produced, what was wrong, what changed, and the evidence.
-- [ ] `README.md`: rebuild in three commands; no `.db`, credentials, or personal data in Git.
-- [ ] `docs/report.md`: the Projektbericht with the five headings in Appendix C.
-- [ ] `docs/demo-plan.md`: the three pitch segments, who speaks, the clock.
-- [ ] `Reflections/ref07.md` (and further project entries as needed).
+## ✅ The four deliverables
+
+| Deliverable | What is in it | Where | When |
+|---|---|---|---|
+| **README** | story, team, plan, cut list, data location, rebuild | `README.md` | draft at the fair; final at portfolio delivery |
+| **The slice** | schema, ingestion, the headline query, the interface | `schema.sql`, `ingest.py`, `queries.sql`, the interface | draft at the fair; final at portfolio delivery |
+| **Evidence** | index, injection, integrity, AI log, size | `docs/evidence.md` | draft at the fair; final at portfolio delivery |
+| **Pitch** | 10-minute pitch + 5 minutes of questions; live front end + at least two slides | in the room | 17 December |
+
+`Reflections/ref07.md` is your portfolio entry, not a project document.
 
 **Assessment:** the [syllabus](../syllabus.md#assessment-project-work-20-points) is the only source for points and grading. This page is the brief; it is not the rubric.
 
-## 📚 Appendix — optional reading
+## 📅 Dates and roles
+
+- **Checkpoint 2:** 26 November (first half) or 3 December (second half) — by pod email.
+- **Build:** 26 November, 3 December, 10 December.
+- **Pitch:** 17 December, 10-minute pitch + 5 minutes of questions per team, two rounds of six.
+- **Roles:** Product Owner (what and why), process keeper (stand-up, board, commit watch), pod leads.
+
+## 📚 Appendix — optional
 
 ### A. Story coaching
 
 A story is concrete enough when it is **pitchable** in a minute and/or **playable** as a short scene. One named person, one place, one moment of pain, and something at stake are enough. The test that matters: *can you name the first query?* If not, it is still a topic.
 
 The method is *Story Driven Modeling* (Norbisrath, Zündorf & Jubeh, 2013) — start from concrete scenarios, not class diagrams. The [resource bank](./Z-resources-bank.md#story-craft-is-it-concrete-enough) has more.
-
-The person is a **persona**, not a demographic: name, role, goal, and the constraint that makes it hard. That is why every person in the story has a name — see [personas](./Z-resources-bank.md#personas).
 
 ### B. Case studies: systems that broke the classic stack
 
@@ -118,51 +136,15 @@ Two real systems are the existence proof for the local-first bet:
 - **[GoToSocial](https://gotosocial.org)** — an ActivityPub/Fediverse server in Go, API-compatible with Mastodon. Where Mastodon runs PostgreSQL + Redis + Sidekiq + a frontend, GoToSocial ships as a **single binary** and uses **SQLite by default** (Postgres optional).
 - **[Chatto](https://www.hmans.dev/blog/chatto)** — a team-chat platform that is a **single executable serving its own web frontend**: no reverse proxy, no external database. Its embedded store is NATS JetStream — the same bet with a different engine.
 
-For each: what did it remove, what did it trade away, and what did it gain? One sentence per team in `docs/requirements.md` is enough.
+For each: what did it remove, what did it trade away, and what did it gain? One sentence per team in the README is enough.
 
-### C. Repository and report template
-
-A reproducible skeleton:
-
-```text
-myproject/
-├── data/            # raw input or a download script (gitignored if large)
-├── schema.sql       # CREATE TABLE ... with constraints
-├── ingest.py        # idempotent UPSERT loader
-├── queries.sql      # the named queries your app needs
-├── app.py           # parameterized access + interface
-├── docs/
-│   ├── team.md
-│   ├── requirements.md
-│   ├── schema.md
-│   └── benchmarks/
-└── README.md        # rebuild in three commands
-```
-
-The portfolio's *Projektbericht* uses `docs/report.md` with five headings: story and contributions; schema; ingestion; queries/index evidence; security/integrity and evaluation. The repository and README are the primary evidence; the report is a summary, not a separate deliverable.
-
-### D. Pointers
+### C. Pointers
 
 - [Project catalogue](./07-project-catalogue.md) — families, where the data lives, and the self-check.
 - [Kickoff deck](../slides/07-project-kickoff.md) — three slides for the first ten minutes of Session 8.
 - [Story canon](./Z-resources-bank.md#story-canon-the-recurring-cast) — the recurring cast, if you want to borrow it.
 - [Resource bank](./Z-resources-bank.md) — datasets, visualization, tooling.
 - [Syllabus assessment](../syllabus.md#assessment-project-work-20-points) — points, grade scale, Excellence Stretcher.
-
-### E. Demo preparation
-
-Rehearse the 15-minute slot, not a slide deck. The shape:
-
-| Minutes | Segment | What the audience sees | Who |
-|---:|---|---|---|
-| 1 | **Play the problem** | A mini-story: the person, the moment of pain, what it costs. No product yet | one member |
-| 5–6 | **Walk the product** | Two or three stories through the live front end: the question, the screen, the answer. If something breaks, say so and move on | two or three members |
-| 3–4 | **Tech overview** | One ER-diagram slide, one team-and-roles slide, the decisions and the evidence (plan, timing) | one or two members |
-| 5 | **Feedback and questions** | Peers and instructors ask; each member answers for their part | all |
-
-Use 6 + 3 or 5 + 4 for the middle segments; the slot is 15 minutes including feedback. Rehearse twice with a visible clock, once with a deliberate failure (the database missing, the loader failing) so the team knows how to say “here is what broke, here is what we do instead” and continue.
-
-Record the **last rehearsal on a phone** and watch it once. It is not a deliverable — it is the cheapest way to see the timing, the filler words, and the hand-off between speakers that you cannot notice while presenting.
 
 ---
 

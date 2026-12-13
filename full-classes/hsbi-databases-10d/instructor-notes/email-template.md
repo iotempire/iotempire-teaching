@@ -84,11 +84,15 @@ What happens
 - Pitch your two candidates and choose one. The story test is a named person and a
   first query; if a candidate cannot pass it, we pick a family together — that is
   the kickoff working, not a penalty.
-- Write docs/charter.md (one page), elect a Product Owner and a process keeper,
-  and split the slice into work packages on a small board.
+- Write the README: story, team, plan table, cut list. Elect a Product Owner and a process keeper;
+  the plan table is the board.
 - Start the vertical slice before the break: schema → ingest → query → interface.
 - Second block: the checkpoint lanes run while teams build. If your pod has a
   slot, you will have it by email.
+
+**For Thursday:** the live front end and at least two slides (ER diagram; team and roles; more
+if they help), and a 10-minute pitch + 5 minutes of questions. The README, the code and
+`docs/evidence.md` are the portfolio — due at delivery, in draft at the fair.
 
 Where the data lives
 Default is one SQLite file. A second database, a report export, or a PostgreSQL
@@ -97,7 +101,7 @@ need a network UI, put Node-RED in front of the file. The catalogue lists the
 three allowed shapes.
 
 AI
-Allowed, as always: draft with it, verify it, and keep docs/ai-log.md — what it
+Allowed, as always: draft with it, verify it, and keep the AI log in docs/evidence.md — what it
 produced, what was wrong, what you changed. A log with no rejected suggestion is
 not a log.
 

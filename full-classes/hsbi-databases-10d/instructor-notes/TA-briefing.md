@@ -50,8 +50,9 @@ that help.
 
 ## The fair — the TA lane
 
-- The fair is **two rounds of six pitches**, 15 minutes per team: 1 minute problem, 5–6 minutes
-  product stories, 3–4 minutes tech overview, 5 minutes feedback. Each team brings a live front end.
+- The fair is **two rounds of six pitches**, 15 minutes per team: a 10-minute pitch (1 minute
+  problem, 5–6 minutes product stories, 3–4 minutes tech overview) plus 5 minutes of questions.
+  Each team brings a live front end.
 - The TA joins the instructor for the **two rounds**, asks one question per member, and writes
   feedback. After this run the TA can run the clock and the feedback round independently.
 - Write feedback for the instructor: what worked, what was hard to follow, one question the team

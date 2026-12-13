@@ -173,7 +173,7 @@ For each teaching block, write one logbook entry in `Reflections/refNN.md`, usin
 
 ## 11-Session Course Schedule
 
-The 11 sessions deliver Module 1 (introduction), the technical foundations (Modules 2–6b), and the final-project arc (Module 7). Sessions 1–7 are taught studios; Sessions 8–10 are project studios, with **Checkpoint 2 spread across Sessions 8 and 9** while the teams work; Session 11 is the fair — twelve teams in two rounds of six; each team gets **15 minutes**: 1 minute problem, 5–6 minutes product stories, 3–4 minutes tech overview, 5 minutes feedback. Optional **TA-led tutorial sessions** (times announced via the LMS) add catch-up, deeper practice, and project support.
+The 11 sessions deliver Module 1 (introduction), the technical foundations (Modules 2–6b), and the final-project arc (Module 7). Sessions 1–7 are taught studios; Sessions 8–10 are project studios, with **Checkpoint 2 spread across Sessions 8 and 9** while the teams work; Session 11 is the fair — twelve teams in two rounds of six; each team gets **15 minutes**: a 10-minute pitch (1 minute problem, 5–6 minutes product stories, 3–4 minutes tech overview) plus 5 minutes of questions. Optional **TA-led tutorial sessions** (times announced via the LMS) add catch-up, deeper practice, and project support.
 
 The full roadmap — with a one-line summary and learning goals for every studio — is in the [module index](./modules/00-index.md).
 
@@ -191,7 +191,7 @@ The full roadmap — with a one-line summary and learning goals for every studio
 | 8 | [Module 7 — Final Project: kickoff and first slice](./modules/07-final-project-studio.md) **+ Checkpoint 2 (first half)** | Teams merge; story, one-page plan with your own dates, first vertical slice. Feedback rounds run for half the pods while the rest work. |
 | 9 | [Module 7 — Final Project: build and performance clinic](./modules/07-final-project-studio.md) **+ Checkpoint 2 (second half)** | Build the slice out: ingestion, headline query, interface. The other half gets its feedback round. |
 | 10 | [Module 7 — Final Project: harden, review, rehearse](./modules/07-final-project-studio.md) | Constraints, parameterization, index proof, peer review, timed rehearsal. |
-| 11 | [Module 7 — Final Project: fair demo and discussions](./modules/07-final-project-studio.md#the-fair-demo--project-discussion) | Fair: two rounds of six pitches; 15 minutes per team — 1 minute problem, 5–6 minutes product stories, 3–4 minutes tech overview, 5 minutes feedback; retrospective. |
+| 11 | [Module 7 — Final Project: fair demo and discussions](./modules/07-final-project-studio.md#the-fair-demo--project-discussion) | Fair: two rounds of six pitches; 10-minute pitch + 5 minutes questions per team (1 minute problem, 5–6 minutes product stories, 3–4 minutes tech overview); retrospective. |
 
 > [!TIP]
 > **Buffer, pacing, and tutorials:** Sessions 8–10 are project studios, and at least one of them is deliberately loose — it can absorb spill-over from earlier labs, be released as flexible time, or be used for stretcher tasks and peer mentoring. The optional tutorial sessions (times announced via the LMS) are the natural home for catch-up and deeper deep dives. Announce the concrete use of each date in the LMS as the course progresses.
@@ -214,14 +214,14 @@ These seven are the **content criteria behind the architecture point** — they 
 
 ### Contribution is individual
 
-Project work is graded as a team; the discussion is individual. In `docs/team.md` the team records what each member built, tested, reviewed, debugged, or presented, and at the fair each member names their own part and a teammate confirms it. Any real contribution counts — a tested query, the demo script, acting in the live demo, a review that caught a bug, or an AI suggestion you rejected with evidence. Attending without contributing does not. A member who cannot name a part, and whose team does not confirm one, cannot be awarded the individual discussion points; the three work points stay with the team.
+Project work is graded as a team; the discussion is individual. In the team section of your `README.md` the team records what each member built, tested, reviewed, debugged, or presented, and at the fair each member names their own part and a teammate confirms it. Any real contribution counts — a tested query, the demo script, acting in the live demo, a review that caught a bug, or an AI suggestion you rejected with evidence. Attending without contributing does not. A member who cannot name a part, and whose team does not confirm one, cannot be awarded the individual discussion points; the three work points stay with the team.
 
 ### Assessment Criteria (5 points)
 
 - **Story (1 point):** a named person, a real problem, and the data that answers it. The problem must matter to at least one team member, who can explain why when asked — ideally more than one. The fair story is enough to prove it.
 - **Architecture (1 point):** a schema with at least one enforced relationship, reproducible ingestion, the headline query, and an interface a human can use.
 - **Plan (1 point):** a one-page list of what you will deliver with the dates **you** chose — and evidence that you followed or revised it.
-- **Demo and individual project discussion (2 points):** a 15-minute pitch in the Session 11 fair (1 minute problem, 5–6 minutes product stories, 3–4 minutes tech overview), the 5-minute feedback round, and one question per team member about the part they own.
+- **Demo and individual project discussion (2 points):** a 10-minute pitch in the Session 11 fair (1 minute problem, 5–6 minutes product stories, 3–4 minutes tech overview) and the 5-minute questions round, with one question per team member about the part they own.
 
 See the full [final project brief](./modules/07-final-project-studio.md) for the fair demo plan, documentation checklist, and the optional appendix.
 

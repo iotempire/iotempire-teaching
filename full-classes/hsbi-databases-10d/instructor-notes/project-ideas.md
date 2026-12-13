@@ -72,7 +72,7 @@ state, verdict*. The TA can run the screen for a team that arrives late or undec
 | “A dashboard for everything” | No first query; the interface becomes the project. | One query, one number, one decision; the dashboard comes later. |
 | “We will find data later” | The project stalls in week two. | Generate reproducible fake data now, or pick a dataset you can obtain. |
 | “We will write the backlog later” | There is no plan to revise, so the plan point has no evidence. | Board in Session 8, before the first line of code. |
-| “The AI wrote it” | Nothing to defend at the table. | `docs/ai-log.md` with a rejected suggestion and the repair. |
+| “The AI wrote it” | Nothing to defend at the table. | The AI log in `docs/evidence.md` with a rejected suggestion and the repair. |
 | “The committee decided” | Everyone owns it, nobody answers for it. | One Product Owner, one name per work package. |
 | “We will integrate at the end” | Five half-features, no demo. | One vertical slice in Session 8; everything else is a work package after it. |
 

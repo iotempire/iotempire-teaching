@@ -164,21 +164,28 @@ If any answer is vague, you have a topic. Then check the ten qualities:
 If you cannot answer **1–4**, pick a family. If **5–10** fail, start at L1 and fix them as you go:
 the missing qualities become your first work packages.
 
-## 5. The charter
+## 5. The README
 
-Write `docs/charter.md` in Session 8. One page:
+Write the project's `README.md` in Session 8. One page, five sections — it replaces the charter, the requirements and the backlog:
 
 ```md
-docs/charter.md
-1. Organisation and case study — three sentences
-2. Actors (3–4) — who they are and what each needs
-3. Business areas (2–3) — the departments that share the data
-4. Workflows (2–3) — each with the states it moves through
-5. Use cases → named queries (5–8) — each with the decision it supports
-6. The slice — the one workflow you build end-to-end, and where each database lives (local,
-   hybrid, or remote — with the reason)
-7. Cut list — what you will not build this term
-8. Roles — Product Owner, process keeper, pod leads, and the owner of each work package
+# <project>
+
+## The story
+The organisation; 3–4 actors; 2–3 workflows with their states; 5–8 use cases as named queries;
+the first query; why it matters to at least one of you.
+
+## Team and roles
+Names; Product Owner; process keeper; pod leads.
+
+## The plan
+| Must-have | Owner | Your date |
+(one line per must-have)
+Cut list: what you will not build.
+Where the data lives: local, hybrid, or remote — with the reason.
+
+## Rebuild
+The three commands that recreate the database.
 ```
 
 **Two pods of 3–4?** Keep the Task Pods as working units inside the team. Each pod owns one or
