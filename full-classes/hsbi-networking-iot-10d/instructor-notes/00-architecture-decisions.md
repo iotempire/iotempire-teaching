@@ -92,6 +92,7 @@ records short; link to the artefact instead of pasting it.
 | [D33](#d33) | The project kickoff follows Module 7, not Module 6 | accepted | Syllabus, Modules 6–8, 00-index |
 | [D34](#d34) | Module 6 opens with a role jigsaw; every video carries notes and two questions | accepted | Module 6, resource bank |
 | [D35](#d35) | Overlay paths are measured, not assumed; no class demo depends on a direct link between two same-NAT clients | accepted | Module 3, [`nebula-path-notes.md`](./nebula-path-notes.md) |
+| [D36](#d36) | Module 7 is a framework session: demands, quickstart in parallel, matrix, gap list; the device studio moves to a coding session | accepted | Module 7, [`module7-session.md`](./module7-session.md) |
 
 ## 1. Provenance — how this class came to be
 
@@ -1054,6 +1055,8 @@ re-bundle cycle that comes with it.
 
 **Revisit when** a cohort wants framework depth, a follow-up class takes it, or a baseline fails on the class hardware.
 
+**Superseded in part by [D36](#d36) (2026-12-12):** the *assessment* stays tool-agnostic and unchanged; the *session shape* is now demands, a parallel quickstart, a matrix and a gap list, and the device studio moved to a coding session.
+
 <a id="d33"></a>
 ### D33 - The project kickoff follows Module 7, not Module 6
 
@@ -1110,6 +1113,25 @@ re-bundle cycle that comes with it.
 **Evidence.** [`nebula-path-notes.md`](./nebula-path-notes.md) (measured 2026-12-11, ge75 wired ↔ zbook on eduroam, vps as reference); Module 3; [D22](#d22).
 
 **Revisit when** the class gets a second public address, when the pod routers move to a network without a shared NAT, or when zbook and ge75 are ever wired on the same LAN.
+
+<a id="d36"></a>
+### D36 - Module 7 is a framework session; the device studio moves to a coding session
+
+**Status:** accepted for WS 2026/27, first run 2026-12-14.
+
+**Context.** Module 6 ran an hour short and its discussion was judged too short, while the cohort's own questions kept returning to *why a framework at all*. The Tartu version of this session had the right shape: students write down what they want, then meet the frameworks, then check their own list off. The old Module 7 mixed that motivation into a fleet show, an ecosystem map, a device studio and an OTA, so the motivation was never more than a briefing paragraph, and the device studio depended on board support (StickS3, Nano C6) that did not exist yet.
+
+**Decision.** The P slot of Dec 14 is a framework session: **Task 1** demands written alone, merged in the pod, voted into a numbered list of twelve; **Task 2** the IoTempower quickstart on one board per pod, **in parallel** with ESPHome, Tasmota and MicroPython run by the other pod members, each from its own quickstart, with the instructor circulating (OTA on the fleet, internals on request, history at the board); **Task 3** the twelve demands as rows of a matrix with evidence; **Task 4** three unmet demands plus the framework the pod would bet on. Checkpoint 2 keeps the start of BS1 and the project kickoff keeps BS2, which is why the framework work is six school hours rather than eight. **The device studio is not part of this day**: writing firmware for the StickS3 and the Nano C6 moves to a later coding session. The M5StickC Plus is the fallback board, and the S3 support being added for this run is a bonus, never a prerequisite.
+
+**Why.** A framework is an answer to a demand, and a demand is only convincing when the student wrote it. The parallel split is the cheap part of the Tartu design that the old module threw away: one board and one hour can still teach three tools if the pod divides the work, and the report back is where the comparison happens. Separating the coding session also stops the day from depending on board support that was finished the night before.
+
+**Consequences.** The matrix and the gap list are the evidence; the fleet study and the command appendix stay as reading. The kickoff starts from the gap list, so teams arrive with a requirement list instead of a story alone. If the quickstart overruns, the matrix shrinks to the pods' own frameworks - the gap list is never cut. Board strings are announced by the instructor, not guessed; a wrong string is a compile error, not a teaching moment.
+
+**Alternatives rejected.** Keep the old four-task module - the motivation stays a paragraph and the studio depends on unready support. Two separate days - there is no second day in the timetable. Let every pod run the quickstart and read the other frameworks - halves the comparison for the same hour. Pre-install everything - removes the one step students must be able to repeat.
+
+**Evidence.** [Module 7](../modules/07-fleet-management-and-iotempower.md); [`module7-session.md`](./module7-session.md); the Tartu source session (the `101 IoTempower` slides in the class-design workspace, and [`unitartu-IoT-intro-15d`](../../unitartu-IoT-intro-15d/modules/06-iot-systems.md) for the written version); [D32](#d32) for the tool-agnostic assessment.
+
+**Revisit when** the S3 and C6 support is solid enough to fold the coding session back in, or when the cohort arrives with framework experience.
 
 ## 3. Deliberately rejected or retired
 
@@ -1305,3 +1327,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-12-11 | D33 added: the project kickoff moves from the end of Module 6 to Dec 14 after Module 7 and Checkpoint 2; Dec 11 is Module 6 both slots; the build starts in the remaining BS time or on Dec 15. Syllabus timetable, Module 6/7/8 course placements, module index, and the assessment checklist updated. | Ulno + agent |
 | 2026-12-11 | D34 added: Module 6 drops the briefing for a startup-versus-machine-builder jigsaw whose debrief fills the protocol map as hypotheses; every video in the module carries a note-taking instruction and two questions; EtherCAT is reframed against shift registers and sockets and uses the ETG's 2D animation. All Module 6 links re-verified, three broken ones fixed (ICSNPP `tests/traces` path, Wireshark EtherCAT page, Modbus spec index), and the story canon gained Röstwerk Gütersloh. | Ulno + agent |
 | 2026-12-11 | D35 added: measured overlay path between two campus clients behind the same NAT - 40 % loss at every packet size, TCP stalls completely, relay clean; no class demo depends on a direct same-NAT link, and **loss comes before RTT, MTU and bandwidth** in the diagnosis order. Numbers and reproduction commands in [`nebula-path-notes.md`](./nebula-path-notes.md). | Ulno + agent |
+| 2026-12-12 | D36 added: Module 7 becomes a framework session (demands, parallel quickstart, matrix, gap list) and the device studio moves to a later coding session; Checkpoint 2 and the kickoff keep their slots. New [`module7-session.md`](./module7-session.md); module, index, syllabus and README updated. | Ulno + agent |

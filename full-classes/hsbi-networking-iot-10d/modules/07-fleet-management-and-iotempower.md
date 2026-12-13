@@ -1,16 +1,15 @@
-# Module 7 – Fleet Management & Device Practice
+# Module 7 – IoT Frameworks: Demands, Devices, and the Quickstart
 
 [← Back to Module 6](./06-industrial-protocols-and-bridging.md) | [Quick module index](./00-index.md) | [Next: Module 8 →](./08-final-project-studio.md)
 
-**Course placement:** Mon 2026-12-14, the 08:30–11:30 P slot. The pod watches a fleet update happen, compares the tools that do it, builds one sensor node with AI, and takes that node through one over-the-air change. The project host is your own laptop or the pod's Node-RED container; the point is to feel what a laptop does not provide. Checkpoint 2 follows at the start of the first BS slot, then the project kickoff in the BS slots; the build starts as soon as the kickoff finishes, or on Dec 15.
+**Course placement:** Mon 2026-12-14. The 08:30–11:30 P slot is frameworks: write the demands, then run the IoTempower quickstart on your own board while the rest of the pod explores one other framework in parallel. Checkpoint 2 runs at the start of the first BS slot; the rest of BS1 finishes the comparison matrix. The BS2 slots are the project kickoff, and the gap list from Task 4 feeds it. There is no device studio today - getting the S3 and the C6 fully supported and writing your own firmware happens in the later coding session.
 
 ## 🎯 Learning Goals
 
-1. Inventory a pod's system: what runs where, and what is desired versus observed.
-2. Explain what a fleet tool buys - identity, declarative configuration, OTA, rollback, drift - using one demonstrated framework and one alternative.
-3. Build one sensor node with AI assistance, connect it, publish it to MQTT, and show it in Node-RED or Home Assistant.
-4. Take one change through the air with a documented tool and prove it with the first message after the reboot.
-5. Place the ecosystem - firmware frameworks, hubs, and code - and choose one for a home or a project.
+1. Turn a fleet problem into a written list of demands, each with the reason it exists.
+2. Run your own board through a framework quickstart - system, node, first flash, over-the-air change - and say what the framework generated and what you still decided.
+3. Compare one other framework against the same demands, in parallel with your pod, and check off what it meets with evidence.
+4. Choose with evidence for your project and name the demands nothing here meets.
 
 ## 📖 The Challenge - Thirty Nodes and One Ladder
 
@@ -20,73 +19,73 @@ Field engineer **Malik Yilmaz** found the first crack: the inventory has thirty 
 
 **The same problem at home.** A home lab has the same shape at a smaller scale: a few sensors, a broker, a dashboard, and a service that should come back after a reboot. If you run Home Assistant, you already own the hub; Node-RED is the extension when the automation outgrows the UI, and Nebula is how you reach the house from campus without a port forward. The discipline is the same whether the fleet is thirty substations or four rooms.
 
-**Done when you can show:** an inventory with desired and observed state · one node built and publishing · one change deployed over the air with post-reboot proof · an ecosystem choice with a reason · a canary and rollback plan for the project.
+**Done when you can show:** a numbered list of demands you wrote yourself · one board through the quickstart, publishing, and changed once over the air · one other framework judged against the same demands, with evidence · a matrix with the cells you could not verify marked · three demands your project needs that nothing here meets.
 
-**Constraints.** Pod router with the Module 2 broker. One class node per pod for the fleet show; your own StickS3 or Nano C6 for the studio. Everything else in Python or the firmware the LLM drafts. No cloud. **Secrets stay out of Git and out of screenshots.**
+**Constraints.** Pod router with the Module 2 broker. One board per pod: the S3 or the Nano C6 if the board support landed, otherwise the M5StickC Plus. Every pod member takes one role in Task 2 - nobody watches. No cloud. **Secrets stay out of Git and out of screenshots.**
 
 ## 🧭 How it runs
 
-Pod check-in: one artefact from Module 6. Rotate roles: driver, deployment terminal, inventory. Every task: **do** → **one source** → **one discussion**.
+Pod check-in: one artefact from Module 6 - the 7-in-1 bridge demo is welcome. Rotate roles: one driver for the quickstart, one researcher per other framework, one timekeeper who keeps the matrix. Every task: **do** → **one source** → **one discussion**.
 
 | # | Task | You produce | Discuss |
 |---|---|---|---|
-| 1 | **Fleet show** | Predictions and an inventory | "What did the command not prove?" |
-| 2 | **Ecosystem map** | One table and one justified choice | "Which layer are you buying?" |
-| 3 | **Device studio** | A sensor node on MQTT and in your dashboard (Node-RED or Home Assistant) | "What did the LLM get wrong?" |
-| 4 | **One OTA** | OTA log, post-reboot proof, canary plan | "What did OTA require?" |
+| 1 | **Write the demands** | A numbered list of twelve demands | "Which demand would you pay for?" |
+| 2 | **Quickstart, in parallel** | One node through a framework, and two more frameworks run by the same pod | "What did it write for you?" |
+| 3 | **Judge the frameworks** | The matrix against your own numbers | "Which layer are you buying?" |
+| 4 | **Your gap list** | Three unmet demands and your bet | "What will you write yourself?" |
 | ◇ | **Home lab** | HA + Node-RED + Nebula sketch | "Where does the overlay earn its place?" |
 
-The order is a suggestion. If the board string is wrong, stop and ask. If no node is free, pair with a pod that has one - the diagnosis still works. The device studio is the longest block; the fleet show and the map are the briefing that makes it possible.
+The parallel split is the point: with one board and one hour, a pod that runs one process learns one tool; a pod that splits learns three. Nobody watches.
 
 ## The Build
 
-### ★ Task 1 - The fleet show
+### ★ Task 1 - Write the demands
 
-The instructor updates the class fleet with IoTempower while you watch. One node is the **canary** and goes first. One node is offline. One change is rolled back. Do not touch anything - predict.
+Write first, name later.
 
-- Before each step, write down what the deploy will report, what the broker will show, and what the inventory will claim.
-- After each step, compare. Which layer failed, which evidence decided it, and which rule would you adopt?
-- Draw the inventory: the names you expect, and the ones that actually answer. Mark the difference as **drift**.
-- You are not reproducing this on your own node today. You are watching one implementation of the discipline. Task 2 is about the others.
+- **Alone, 15-25 min.** Ten things you want from an IoT framework. Mark each must / should / nice, and write one line of why. Prompts if you are stuck: flashing without a USB cable · one file per node · a fleet view · discovery · OTA and rollback · secrets · works offline · dashboards · testing · cost and license · documentation · security updates.
+- **In the pod, 15-20 min.** Merge to eight: drop duplicates, keep the reason. Your list goes on the board.
+- **Class, 10-15 min.** Vote. The twelve demands with the most votes become the numbered list. **Number them 1-12 and keep the numbers** - they are the rows of every check-off from here, and they are what your project is judged against.
+- **Sort before naming.** Put each demand into one of three piles yourself: what runs on the device, what runs on a server, what is about the organisation. The instructor supplies the vocabulary - device framework, integration framework, operations - after the piles exist. [Appendix A](#-appendix-a---the-fleet-study) has the study, not the answer key.
 
-**Source (verified 2026-12-05):** [IoTempower - deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst) - what the command generates, what it uploads, and what it cannot prove.
+**Source (verified 2026-12-11):** [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - read it after your list, to see which of your words the framework already has and which it does not.
 
-**Discuss:** *"What did the command not prove?"*
+**Discuss:** *"Which demand would you pay for, and which would you rather write yourself?"*
 
-### ★ Task 2 - The ecosystem map
+### ★ Task 2 - Quickstart, in parallel
 
-- Fill one table: tool, layer, license, what it generates, what you still decide, when you would use it. Start from the [ecosystem map](./Z-resources-bank.md#ecosystem-map) in the resource bank, then verify one row against that project's own documentation.
-- Mark the cells you could not verify. That column is worth more than a confident table.
-- Answer three jobs in one line each: a home with Home Assistant, a thirty-node municipal fleet, a custom sensor on a Nano C6.
-- Read the licenses: MIT, GPLv3, Apache-2.0, EPL-2.0. What changes if a company wants to ship the result?
+One board per pod, 60-75 minutes, three roles. The quickstart is the same for the whole room; the other frameworks are not.
 
-**Source (verified 2026-12-05):** [Tasmota documentation](https://tasmota.github.io/docs/) for the flash-and-configure model and Berry; [ESPHome](https://esphome.io/) for the YAML model; [Home Assistant MQTT](https://www.home-assistant.io/integrations/mqtt/) for the hub model.
+- **Role Q - the quickstart (one per pod, on the pod's board).** Install and activate (`curl -L https://now.iotempower.us | bash -`, then `iot`), `create_system_template pod<NN>`, `create_node_template`, fill `system.conf` with the pod Wi-Fi and `IOTEMPOWER_MQTT_HOST="_gateway"`, set `board=` in `node.conf` (the board strings are in [Appendix B](#-appendix-b---the-quickstart-mapped-to-the-class)), declare an LED, a button and the display in `setup.cpp`, `deploy serial` once, then change one thing and `deploy` over the air. Watch the topic on `mosquitto_sub`.
+- **Roles E, T, M - one other framework each.** The same hour with **ESPHome** (YAML, then OTA), **Tasmota** (flash once, then the web UI, MQTT and rules), or **MicroPython** (`mpremote` plus `umqtt.simple`). Same target: the board publishes one value and takes one command.
+- **Pod report, 10 min.** Each role shows what it got running, and gives the others one line: what the framework wrote that they would otherwise have written.
+- **The instructor circulates.** OTA on the class fleet in front of you, internals opened on request, and the history questions answered at the board - ask, do not wait for a slide.
+
+**Source (verified 2026-12-11):** [IoTempower - Quickstart](https://github.com/iotempire/iotempower/blob/master/doc/quickstart.rst) - installation, system, node, serial flash, and the services. The other three frameworks have their own quickstart; use it, not this module.
+
+**Discuss:** *"What did the framework write that you would otherwise have written?"*
+
+### ★ Task 3 - Judge the frameworks
+
+- Take demands 1-12 from Task 1 as the rows. For each framework your pod touched, write met / partly / no and the **evidence**: the command, the file, the message on the broker.
+- Mark what you could not verify with `?`. Same rule as Module 6: an honest matrix beats a confident one.
+- Add the license (MIT, GPLv3, Apache-2.0, EPL-2.0) and one sentence: what changes if a company ships the result.
+- Three minutes per framework in the room; the rest of the class fills the same rows and asks for the evidence.
+
+**Source (verified 2026-12-11):** the [ecosystem map](./Z-resources-bank.md#ecosystem-map) - tool, layer and license with the date each was checked - plus each framework's own documentation for the row you are asked to defend.
 
 **Discuss:** *"Which layer are you buying?"*
 
-### ★ Task 3 - Device studio
+### ★ Task 4 - Your gap list
 
-- Pick one sensor from the kit, or the DS18B20 from Module 5.
-- Choose the board your instructor names: StickS3 or Nano C6. Both are supported; the C6 is not a fallback. Start from the baseline, not from a blank file.
-- Prompt an LLM to add the sensor and publish `<node>/<device>`. Keep the Wi-Fi and MQTT values in the template. [Appendix C](#-appendix-c---the-device-studio-prompt) has a prompt you can adapt.
-- Flash, watch the serial, publish, subscribe, and show the value in Node-RED. If Home Assistant is your hub, show it there instead and say what the hub added.
-- Verify: read the generated code, name the pins, change one topic, and break one thing (wrong pin, wrong topic, sensor unplugged). Note what the board and the broker show.
-- Write one line: what the LLM got wrong, or what you had to change. That line is the learning.
+- Three demands your project needs that no framework here meets, or meets only with work you would have to do yourself.
+- The framework you would bet on, and the one line why.
+- The one thing you will write yourself, and the one thing you will not.
+- This list is the first page of your project requirements. The kickoff follows this session, and it starts from these three lines.
 
-**Source (verified 2026-12-05):** [PlatformIO - Espressif 32](https://docs.platformio.org/en/latest/platforms/espressif32.html) for the board target and the upload; the baseline README for your board.
+**Source (verified 2026-12-11):** [IoTempower - deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst) - what a deploy generates and what it still cannot prove, which is usually where a gap turns up.
 
-**Discuss:** *"What did the LLM get wrong?"*
-
-### ★ Task 4 - One OTA
-
-- With your chosen tool (IoTempower, ESPHome, Tasmota, or a PlatformIO/ArduinoOTA script), change one observable thing on the node you just built.
-- Deploy over the air. Prove it: node name, change, command, time, and the **first message after the reboot**. A returning command is not proof.
-- Write the topic contract next to it: `<node>/<device>` telemetry, `<node>/<device>/set` commands, one command that changes an output.
-- Plan the project: which node is the canary, who deploys, what proves the change reached the fleet, and how you roll back.
-
-**Source (verified 2026-12-05):** the OTA page of the tool you chose. For IoTempower: [deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst).
-
-**Discuss:** *"What did OTA require?"*
+**Discuss:** *"What will you write yourself?"*
 
 ### ◇ Stretch - Home lab
 
@@ -102,7 +101,7 @@ For a home with Home Assistant, draw the smallest path from a sensor to a dashbo
 
 ## 🤖 Ask an LLM - then verify
 
-- "Compare an IoTempower `setup.cpp`, an ESPHome YAML, and a Tasmota template for the same sensor. What is generated, what is declared, what is code?"
+- "Compare an IoTempower `setup.cpp`, an ESPHome YAML, and a Tasmota template for the same board. What is generated, what is declared, what is code?"
 - "Design a topic namespace for a 30-node municipal fleet with telemetry and commands. What breaks when two nodes share a name?"
 - "A node missed a rollout but is still publishing. What are the layers of failure, and in what order would you check them?"
 - "I have Home Assistant at home. Design the smallest path from my M5Stack sensor to an HA dashboard and a Node-RED automation, including how I reach it from campus."
@@ -111,25 +110,27 @@ Wrong or vague answers go into `## Study log`.
 
 ## 🔁 Curiosities
 
-No ritual. Note the odd bits as you go - an MQTT discovery entity that appeared twice, a Tasmota Berry script that outgrew the rules, an OTA that timed out on the wrong Wi-Fi, a license that would block a product - and say them out loud at the break.
+No ritual. Note the odd bits as you go - a board that needs a different string than the documentation says, an OTA that timed out because the node was on the other access point, a framework that generated more than you expected, a license that would block a product - and say them out loud at the break.
 
 ## ✅ Evidence
 
-One paragraph plus artefacts: the inventory with desired/observed · the ecosystem table with one justified choice · the sensor node publishing and visible in your dashboard (Node-RED or Home Assistant) · the OTA log with post-reboot proof and the topic contract · the project's canary/rollback plan · (stretch) the home-lab path.
+One paragraph plus artefacts: the numbered demands list with the reasons · the quickstart log (install, system, node, first serial flash, one OTA) and the one line on what it generated · the matrix for the frameworks your pod touched, with the `?` cells marked · the three gaps and your bet.
 
 ## 📚 Resources
 
-One verified primary source per task, checked 2026-12-05.
+One verified primary source per task, checked 2026-12-11.
 
 **Watch - two questions in your log.** [Teaching the IoTempower Way](https://video.iotempower.us) - a demo of one framework, not the only way. *While watching:* (1) Which parts does the framework generate, and which does the student still decide? (2) What would you have to write yourself in a raw PlatformIO project?
 
-- [IoTempower - deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst) - generation, serial and OTA (Tasks 1 and 4).
-- [Ecosystem map](./Z-resources-bank.md#ecosystem-map) - the tool table with licenses and verified dates (Task 2).
-- [Tasmota documentation](https://tasmota.github.io/docs/) - flash-and-configure, MQTT, rules, and Berry (Task 2).
-- [ESPHome](https://esphome.io/) - declarative YAML firmware (Task 2).
-- [Home Assistant MQTT](https://www.home-assistant.io/integrations/mqtt/) - the hub and MQTT discovery (Task 2 and the stretch).
-- [PlatformIO - Espressif 32](https://docs.platformio.org/en/latest/platforms/espressif32.html) - board target, upload, monitor (Task 3).
-- [Node-RED](https://nodered.org/) - the integration and automation layer (Task 3 and the stretch).
+- [IoTempower - Quickstart](https://github.com/iotempire/iotempower/blob/master/doc/quickstart.rst) - installation, system, node, first flash, services (Task 2).
+- [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - the words for what you asked for (Task 1).
+- [IoTempower - deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst) - generation, serial, OTA, and what it cannot prove (Task 4).
+- [ESPHome](https://esphome.io/) - declarative YAML firmware and its own quickstart (Task 2, role E).
+- [Tasmota documentation](https://tasmota.github.io/docs/) - flash once, configure in the web UI, MQTT, rules, Berry (Task 2, role T).
+- [MicroPython](https://docs.micropython.org/) and [`mpremote`](https://docs.micropython.org/en/latest/reference/mpremote.html) - the board as a Python runtime (Task 2, role M).
+- [Ecosystem map](./Z-resources-bank.md#ecosystem-map) - the tool table with licenses and verified dates (Task 3).
+- [Home Assistant MQTT](https://www.home-assistant.io/integrations/mqtt/) - the hub and MQTT discovery (the stretch).
+- [Node-RED](https://nodered.org/) - the integration and automation layer (the stretch).
 - The [resource bank](./Z-resources-bank.md) - the command cheat sheet, the tool gotchas, and the home-lab note.
 
 ---
@@ -160,9 +161,27 @@ Read when a task makes you want it.
 
 **Reuse.** The same stack installs on [Termux](https://github.com/iotempire/iotempower/blob/master/doc/installation.rst), so an old Android phone can be a node host, and an old laptop or a small server is a lab server. The class's sustainability angle is what you can keep alive, not what you buy.
 
-## 📎 Appendix B - the commands (if you choose IoTempower)
+## 📎 Appendix B - the quickstart mapped to the class
 
-**System and node templates**
+**Board strings.** The node type is the directory name under `lib/node_types/`. Confirm the string with the instructor before you write it - a wrong string fails at compile time, not at run time.
+
+| Board | `board=` | Note |
+|---|---|---|
+| M5StickC Plus (the fallback) | `m5stickc_plus` | `ONBOARDLED` 10, `BUTTON_HOME` 37, `BUZZER` 2; use this if the S3 support is not ready |
+| M5StickC Plus2 | `m5stickc_plus2` | same shape as the Plus |
+| M5StickC S3 | the string the instructor confirms | support is being added for this run - do not guess it |
+| Nano C6 | `esp32_c6_devkitm_1` | pin map from the Nano documentation |
+| any other ESP32 | `esp32dev` | |
+
+**Install and activate**
+
+```bash
+curl -L https://now.iotempower.us | bash -     # new terminal afterwards
+iot                                            # prompt changes to IoT
+iot install --fix-serial                       # once, if deploy cannot open /dev/ttyACM*
+```
+
+**System and node**
 
 ```bash
 cd ~/iot-systems
@@ -180,11 +199,9 @@ IOTEMPOWER_AP_PASSWORD="<pod-wifi-password>"
 IOTEMPOWER_MQTT_HOST="_gateway"
 ```
 
-`node.conf` - the board string the instructor confirms:
+`_gateway` is the pod router - the broker you used in Module 2. If you start the broker on your laptop instead (`iot x mqtt_starter scanif`), put the laptop's IP here.
 
-```text
-board="m5stickc plus2"
-```
+`node.conf` - the board string from the table above.
 
 `setup.cpp` - a declaration, not a driver:
 
@@ -194,56 +211,45 @@ button(home, BUTTON_HOME, "pressed", "released").inverted().debounce(10);
 m5stickc_display(console, 2, 270);
 ```
 
-**Deploy and verify**
+**First flash, then over the air**
 
 ```bash
-deploy serial          # first flash, in the node folder
-deploy                 # OTA, in the node folder
-deploy pod<NN>-node1   # one node, from the system folder
-```
-
-**Topic map and checks**
-
-```text
-pod07-sensor/home       pressed | released
-pod07-sensor/temp       23.4
-pod07-alarm/led         on | off
-pod07-alarm/led/set     on | off
+deploy serial      # once, with the cable in
+deploy             # after the change, no cable
 ```
 
 ```bash
 mosquitto_sub -h 192.168.14.1 -t 'pod<NN>-*/#' -v
-mosquitto_pub -h 192.168.14.1 -t 'pod<NN>-alarm/led/set' -m on
+mosquitto_pub -h 192.168.14.1 -t 'pod<NN>-node1/led/set' -m on
 ```
 
-If you choose ESPHome or Tasmota, their own quickstart replaces this appendix. The evidence does not change: the first message after the reboot.
+**What it generated.** After the first compile, open `build/` and list what you did **not** write: the PlatformIO project, `devices_generated.h`, the MQTT runtime with reconnects and the topic convention. That list is the answer to Task 2's discussion and one column of the matrix.
 
-## 📎 Appendix C - the device studio prompt
+**When it fails, in this order:** the IoT prompt (`iot` first) · `/dev/ttyACM*` permissions (`iot install --fix-serial`, then log out and in) · the board string · the AP name and password · the broker host (`_gateway` works only from the pod LAN) · the first flash must be serial, OTA needs it to have happened.
 
-Adapt the parts in angle brackets. Keep the baseline; ask for a change, not a rewrite.
+If you choose ESPHome, Tasmota or MicroPython for your role, their own quickstart replaces this appendix. The evidence does not change: the first message after the reboot.
+
+## 📎 Appendix C - the optional extend-with-an-agent prompt
+
+Only if your pod got through Task 2 early. Adapt the angle brackets; keep the generated project.
 
 ```text
-You are helping me add a <sensor> to a <board> with PlatformIO (Arduino framework).
+I am extending an IoTempower node at <path>, board <board string>.
+Keep the framework's generated project; do not rewrite it.
 
-Start from this baseline: <path or repository>. Keep Wi-Fi and MQTT values in
-include/secrets.h; do not hard-code them.
+Add <device> and have it publish to <node>/<device>. Declare it in setup.cpp in the
+style of the existing lines. Tell me:
+- the exact pins and the device type name from IoTempower's own device list;
+- what the framework generates for it, and what I still have to declare;
+- how to prove it on the broker after deploy.
 
-The node must:
-- connect to Wi-Fi and the MQTT broker, with a 20 s timeout and a visible status on
-  the serial port;
-- publish <node>/<device> as JSON every <interval> seconds;
-- print [boot], [wifi], [mqtt], [alive] lines and never block the loop;
-- tell me the exact pins, the library versions, and the board target;
-- if the board is an ESP32-C6, use the core version that supports it and say which one.
-
-Before you write code, list the pins and the library you will use. After the code,
-list what I must verify on the board.
+Do not invent a device type. If it does not exist in lib/node_types, say so plainly.
 ```
 
 **Verification checklist.**
 
-- Read the code. Can you name every pin and every library?
+- Read the declaration. Can you name every pin and every device type?
 - Does the topic match the class contract, `<node>/<device>`?
-- Change one constant and rebuild. Does it still work?
-- Break one thing (wrong pin, wrong topic, sensor unplugged). What do the board and the broker show?
+- Change one constant and `deploy`. Does it still work, and did you see the reboot?
+- Break one thing (wrong pin, wrong topic, device unplugged). What do the board and the broker show?
 - Write one line: what did the LLM get wrong?

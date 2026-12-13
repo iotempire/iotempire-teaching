@@ -234,10 +234,11 @@
       Decided 2026-12-05: [D32](./00-architecture-decisions.md#d32). Module 7 is a fleet show, an
       ecosystem map, a device studio, and one OTA; the fleet capability is assessed tool-agnostically
       (IoTempower, ESPHome, Tasmota, or a small OTA script). Syllabus goal 8, must-have 6, and the
-      rubric are updated; IoTempower stays the demo and one option.
+      rubric are updated; IoTempower stays the demo and one option. **Restructured 2026-12-12 by
+      [D36](./00-architecture-decisions.md#d36):** the fleet show, ecosystem map and device studio
+      became demands + parallel quickstart + matrix, and the studio moved to a coding session.
 
-- [ ] **Decide whether the blackboard opener repeats in Module 7.** [D28](./00-architecture-decisions.md#d28) keeps it in Module 5 only for WS 2026/27, because repeating it in every module is the duplication [D26](./00-architecture-decisions.md#d26) forbids. If the session lands, Module 7 is the candidate (fleet day, same experimental character); if not, it stays a one-off. Either way, Modules 6 and 9 do not get it.
-
+- [ ] **Decide whether the blackboard opener repeats in Module 7.** [D28](./00-architecture-decisions.md#d28) keeps it in Module 5 only for WS 2026/27, because repeating it in every module is the duplication [D26](./00-architecture-decisions.md#d26) forbids. Module 7 is now a framework session with the same experimental character and is the candidate; if it does not land there, the opener stays a one-off. Either way, Modules 6 and 9 do not get it.
 - [ ] **Fix the remaining Module 5 color bug; the ESP-NOW button bug is fixed.**
       - `screen-mqtt`: only green worked; the other color names did not fill the screen. Still open
         after PR #5, which changed the ESP-NOW pair, not the color mapping. Check the raw payload in
@@ -252,12 +253,18 @@
 
 ## Module 7 - next run
 
-- [ ] **Baselines for the device studio.** One known-good PlatformIO project per board: M5StickS3
-      (reuse `module5-lab/screen-mqtt`) and M5Stack Nano C6 (ESP32-C6, new). Each publishes one sensor
-      to `<node>/<device>` and carries the `[boot]`/`[wifi]`/`[mqtt]`/`[alive]` trace. The C6 is
-      already proven: two students and Fabian got ESP-NOW running on it with Claude during Module 5,
-      so start from their setup. Verify the C6 toolchain and the MQTT client before the session; the
-      prompt in Module 7 Appendix C assumes the baseline exists.
+- [ ] **Record what the framework session produced.** First run 2026-12-14 ([D36](./00-architecture-decisions.md#d36),
+      run sheet [`module7-session.md`](./module7-session.md)): write down which board strings worked
+      (S3, C6, Plus fallback), the real install and first-compile time per pod, the twelve demands the
+      class voted for, and which framework each pod found easiest and hardest. Compare the gap lists
+      against what the project teams then built.
+
+- [x] **Baselines for the device studio.** Moved out of Module 7 by [D36](./00-architecture-decisions.md#d36);
+      the baselines are still needed for the **coding session** that writes firmware for the S3 and the
+      C6: one known-good PlatformIO project per board - M5StickS3 (reuse `module5-lab/screen-mqtt`) and
+      M5Stack Nano C6 (ESP32-C6, new) - each publishing one sensor to `<node>/<device>` with the
+      `[boot]`/`[wifi]`/`[mqtt]`/`[alive]` trace. The C6 is already proven with ESP-NOW (two students
+      and Fabian, Module 5), so start from their setup.
 - [ ] **Ecosystem map, re-checked.** Tasmota v16.0.0 (2026-10-16) has an ESP32-C6 binary and Berry in
       every `tasmota32` build; ESPHome supports the S3/C6 through ESP-IDF; check the StickS3 display and
       PMIC notes. Licenses verified 2026-12-05: IoTempower MIT, ESPHome GPLv3 runtime + MIT tooling,
@@ -282,10 +289,11 @@
       (`device_ids=` versus `devices=`) in the installed version - the rename list and the examples
       disagreed when this was written (2026-12-11).
 - [ ] **Run the Task 1 jigsaw once and time it.** New on 2026-12-11 ([D34](./00-architecture-decisions.md#d34));
-      run sheet in [`module6-session.md`](./module6-session.md). Check that 20-35 minutes
-      is honest, that a pod of three can carry two roles, and that the map still holds `?` cells the
-      later tasks actually close. If the cross-attack stays polite, give each role one explicit cheap
-      shot to open with.
+      run sheet in [`module6-session.md`](./module6-session.md). **First run 2026-12-11: the whole
+      module finished about an hour early, the discussion was fine but too short, and one pod took the
+      7-in-one probe to a working MQTT bridge.** Next run: push the decision and the cross-attack to the
+      top of their ranges, add a defence move (one pod against two), and fill the spare hour with the
+      open floor rather than ending early.
 - [x] **Check the Spiess #502 runtime against the slot.** Settled 2026-12-11: about 19
       minutes at 1x, 15 at 1.25x, so it sits inside the probe stretch as a headphone watch before the
       supply goes on - no cut, and no minutes taken from the main tasks.

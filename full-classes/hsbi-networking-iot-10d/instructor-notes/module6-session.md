@@ -105,7 +105,14 @@ that is ahead trade protocol time for a device it actually wants.
 - A `?` in *Where it lives* is better evidence than a filled cell that was copied.
 - If the map comes back full and the argument was polite, the roles were not split cleanly.
 
-## After the run
+## After the run (2026-12-11)
 
-Record in the [TODO](./TODO.md): whether 20-35 minutes held, how many `?` cells survived to Task 4,
-whether the pre-flight was enough for the probe, and the three harvest answers that landed best.
+Ran as planned and finished **about an hour early** - no complaints, and the jigsaw discussion itself
+was judged fine but too short. One pod took the hardware half of the probe stretch all the way to a
+working MQTT bridge on the 7-in-one sensor, which is the proof that the stretch is real work and not
+a garnish.
+
+Next run: give the decision and the cross-attack more room (the ranges were 5-10 and 10-15 minutes;
+try the upper end and a third move in which one pod defends against two), and use the spare hour for
+the open floor instead of ending early. Record the `?` cells that survived and the three harvest
+answers in the [TODO](./TODO.md).
