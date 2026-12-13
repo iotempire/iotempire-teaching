@@ -112,13 +112,61 @@ See you Thursday.
 Ulno
 ```
 
+## Session 11 reminder — the fair (Thu 17 Dec)
+
+> Send this in the week of the fair. It separates the **pitch** (Thursday) from the **portfolio
+delivery** (1–3). No points in the mail.
+
+```text
+Subject: Databases — Thu 17 Dec: the fair (what you need)
+
+Hi all,
+
+Thursday 17 December is the fair. In summary: a 10-minute pitch plus 5 minutes of
+questions, with the live front end and at least two slides; the README, the code and
+docs/evidence.md are in draft on the day, final at portfolio delivery.
+
+What you need on Thursday
+- The live front end, running from your own laptop.
+- At least two slides: the ER diagram and the team with roles. More if they help —
+  the live front end stays the spine.
+- The README, the code and docs/evidence.md in draft.
+- A practiced 15-minute slot: 10 minutes of pitch, 5 minutes of questions.
+
+The slot (hard clock)
+- 1 minute: play the problem — a mini-story, no product yet.
+- 5–6 minutes: two or three stories through the live front end.
+- 3–4 minutes: tech overview — ER diagram, team and roles, the evidence.
+- 5 minutes: questions from peers and instructors.
+
+The middle two segments add to 9 minutes: use 6 + 3 or 5 + 4. Rehearse the whole
+15 minutes twice, once with a deliberate failure. Record the last run on a phone
+and watch it once; it is not a deliverable.
+
+The four deliverables (and when)
+We simplified Module 7 from about a dozen documents to four:
+1. README.md — story, team and roles, plan table, cut list, data location, rebuild.
+2. The code — schema.sql, ingest.py, queries.sql, and the interface.
+3. docs/evidence.md — index proof, injection test, integrity demo, AI log, size.
+4. The pitch — Thursday, 10 minutes + 5 minutes of questions.
+
+1–3 are due at portfolio delivery at the end of the course. Bring them in draft to
+the fair. If you already have more documents, keep them — extra evidence is never
+penalised.
+
+Twelve teams, two rounds of six. The next team starts on time.
+
+See you Thursday.
+Ulno
+```
+
 ## Current expectations (WS 2026/27)
 
 - **Module 5 is one session.** Its homework (Rounds 5–7: storage numbers, rows touched, memo) is
   picked up by a **15-minute recap** at the start of Module 6a — no test, and no penalty for "not yet".
 - **Module 6 is two studios:** 6a DuckDB (session 6), 6b polyglot + decision record (session 7).
 - **Checkpoint 2 is spread over sessions 8 and 9**, 8–10 pods each, while the project runs.
-- **Project:** three studios (8–10) + the fair (11) — no extra project week. Session 8 is the kickoff: teams arrive with two candidate families, merge in the room, and leave with a charter, a board, and a running slice.
+- **Project:** three studios (8–10) + the fair (11) — no extra project week. Session 8 is the kickoff: teams arrive with two candidate families, merge in the room, and leave with a README, a plan table, and a running slice.
 - **Homework has two levels:** a small core for everyone, an optional intense track (Module 6a:
   `refresh.py`; sell it, do not require it).
 - **Pods:** 3–4 people; a TA helps.
