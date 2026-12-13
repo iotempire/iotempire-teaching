@@ -14,10 +14,10 @@ The module gives ranges; the numbers in brackets are one suggestion.
 
 | Slot | Block | Range (suggested) |
 |---|---|---|
-| P | Opening demo, then Task 1 demands: alone, pod, class | 15 (15) + 20-35 (25) + 15-20 (15) + 10-15 (10) |
-| P | Naming and layers, then the quickstart in parallel | 15-20 (15) + 60-75 (70) |
-| BS1 | **Checkpoint 2** lane | 30-40 (35) |
-| BS1 | Task 3 matrix, pod by pod | 45-60 (50) |
+| P | Opening demo, then Task 1 demands: mark the challenge, alone, pod, SciEbo curation | 15 (15) + 10-15 (10) + 15-25 (20) + 15-20 (15) + 10-15 (10) |
+| P | Naming and layers, then the quickstart first 45-minute slot | 15-20 (15) + 45 (45) |
+| BS1 | **Checkpoint 2** lane, then the second quickstart slot | 30-40 (35) + 45 (45) |
+| BS1 | Task 3 matrix, pod by pod (started during Task 2) | 45-60 (50) |
 | BS2 | Task 4 gap list, then the project kickoff | 40-50 (45) + 75-90 (75) |
 
 If the quickstart eats the slot, cut the matrix to the pods' own frameworks and let the rest be
@@ -40,6 +40,10 @@ framework wrote that you would otherwise have written. The matrix grows out of t
   `curl -L https://now.iotempower.us | bash -`, `iot`, `create_system_template`, one node,
   `deploy serial`, one OTA. If the installer is down, say so at the start instead of debugging it
   twelve times.
+- **The SciEbo document.** Create it the night before, open it on the projector at the start of Task 1,
+  and put the link in the LMS and the room chat. Sections: one per pod, then "twelve demands", then
+  "matrix". Test multi-user editing from two accounts in the morning - if it fails, announce the
+  fallback (one owner, everyone sends three lines) before the room starts editing, not after.
 - **Network.** The installer and the first PlatformIO pull need the internet. If the room's Wi-Fi is
   the bottleneck, have one pod download and let the others copy, or bring the install on a USB stick.
 - **Broker.** `_gateway` resolves to the pod router - the same Mosquitto from Module 2. Check that the
@@ -66,6 +70,8 @@ session; today's artefact is a node that runs through the framework, not a senso
 - A pod that says "Tasmota has no OTA" has not looked; a pod that says "Tasmota has OTA but you flash
   it once by cable and then it is a web UI" has.
 - The best matrix cells cite a command or a broker message, not a feature table from a vendor page.
+- If a pod says "an agent could do all of this", ask which of the twelve demands needs a contract
+  across nodes rather than a sketch - that is the whole point of the day.
 - If a pod finishes the quickstart in twenty minutes, it is time for the agent prompt in Appendix C,
   not for the next task.
 

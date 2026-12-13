@@ -13,40 +13,66 @@
 
 ## 📖 The Challenge - Thirty Nodes and One Ladder
 
-**Stadtwerke Gütersloh** has a successful pilot: one M5Stack node in one substation, publishing temperature and pressure to a local broker. Network operations lead **Petra Sommer** now wants thirty nodes across the city. The pilot firmware has the Wi-Fi password, the broker IP and the topic string hard-coded; every change means a ladder, a USB cable and a technician in a basement.
+**Stadtwerke Gütersloh** has a successful pilot: one M5Stack node in one substation, publishing temperature and pressure to a local broker. Network operations lead **Petra Sommer** now wants thirty nodes across four districts before the heating season, plus a monthly report for the city council that nobody wants to assemble by hand.
 
-Field engineer **Malik Yilmaz** found the first crack: the inventory has thirty rows, but only twenty-eight names answer on the broker. Two nodes were cloned from the same image and publish under the same name; one still reports the old threshold. Petra's question is operational: *"How do I change a threshold on thirty devices without visiting thirty basements - and how do I know which one did not get it?"*
+The pilot firmware has the Wi-Fi password, the broker IP and the topic string hard-coded; every change means a ladder, a USB cable and a technician in a basement. The technician is booked for forty minutes per visit, the basement doors need a key from a different department, and one of the four districts is a protected building where nothing may be drilled.
 
-**The same problem at home.** A home lab has the same shape at a smaller scale: a few sensors, a broker, a dashboard, and a service that should come back after a reboot. If you run Home Assistant, you already own the hub; Node-RED is the extension when the automation outgrows the UI, and Nebula is how you reach the house from campus without a port forward. The discipline is the same whether the fleet is thirty substations or four rooms.
+Field engineer **Malik Yilmaz** found the first crack: the inventory has thirty rows, but only twenty-eight names answer on the broker. Two nodes were cloned from the same image and publish under the same name; one still reports the old threshold. Then the second crack: a node that had been offline for a week came back with the old threshold, and nobody noticed, because the broker had a message and the dashboard had a number.
 
-**Done when you can show:** a numbered list of demands you wrote yourself · one board through the quickstart, publishing, and changed once over the air · one other framework judged against the same demands, with evidence · a matrix with the cells you could not verify marked · three demands your project needs that nothing here meets.
+Petra's question is operational: *"How do I change a threshold on thirty devices without visiting thirty basements - and how do I know which one did not get it?"*
+
+**The same problem at home.** A home lab has the same shape at a smaller scale: a few sensors, a broker, a dashboard, and a service that should come back after a reboot. If you run Home Assistant, you already own the hub; Node-RED is the extension when the automation outgrows the UI, and Nebula is how you reach the house from campus without a port forward.
+
+**Done when you can show:** a numbered list of demands you wrote yourself, each with an example · one board through the quickstart, publishing, and changed once over the air · one other framework judged against the same demands, with evidence · a matrix with the cells you could not verify marked · three demands your project needs that nothing here meets.
 
 **Constraints.** Pod router with the Module 2 broker. One board per pod: the S3 or the Nano C6 if the board support landed, otherwise the M5StickC Plus. Every pod member takes one role in Task 2 - nobody watches. No cloud. **Secrets stay out of Git and out of screenshots.**
 
+## The question that runs through the whole day
+
+**"Why not just prompt each node's firmware with an AI agent and be done?"** It is a serious question, and it comes back in every task. An agent can write one node's sketch faster than any framework can be learned. What it does not do by itself is keep a *contract* across thirty nodes - the same topic shape, the same identity, the same update path, the same proof after a reboot - and it cannot tell you which of the thirty missed the change.
+
+Keep one line per task: where did the agent help, and where did the framework? By the end you should be able to say exactly which of your twelve demands an agent answers on its own, and which ones it only makes faster.
+
 ## 🧭 How it runs
 
-Pod check-in: one artefact from Module 6 - the 7-in-1 bridge demo is welcome. Rotate roles: one driver for the quickstart, one researcher per other framework, one timekeeper who keeps the matrix. Every task: **do** → **one source** → **one discussion**.
+Rotate roles: one driver for the quickstart, one researcher per other framework, one timekeeper who keeps the matrix. Every task: **do** → **one source** → **one discussion**. The challenge and the question above are read at the start of Task 1, not skimmed.
 
 | # | Task | You produce | Discuss |
 |---|---|---|---|
 | 1 | **Write the demands** | A numbered list of twelve demands | "Which demand would you pay for?" |
-| 2 | **Quickstart, in parallel** | One node through a framework, and two more frameworks run by the same pod | "What did it write for you?" |
+| 2 | **Quickstart, in parallel** | One node through a framework, and two more frameworks run by the same pod - 90 minutes, two slots | "What did it write for you?" |
 | 3 | **Judge the frameworks** | The matrix against your own numbers | "Which layer are you buying?" |
 | 4 | **Your gap list** | Three unmet demands and your bet | "What will you write yourself?" |
 | ◇ | **Home lab** | HA + Node-RED + Nebula sketch | "Where does the overlay earn its place?" |
 
-The parallel split is the point: with one board and one hour, a pod that runs one process learns one tool; a pod that splits learns three. Nobody watches.
+The parallel split is the point: with one board and two slots, a pod that runs one process learns one tool; a pod that splits learns three. Nobody watches. Task 3 opens while Task 2 runs, because the matrix is a log, not an exam.
 
 ## The Build
 
 ### ★ Task 1 - Write the demands
 
-Write first, name later.
+Read first, then write, then curate.
 
-- **Alone, 15-25 min.** Ten things you want from an IoT framework. Mark each must / should / nice, and write one line of why. Prompts if you are stuck: flashing without a USB cable · one file per node · a fleet view · discovery · OTA and rollback · secrets · works offline · dashboards · testing · cost and license · documentation · security updates.
-- **In the pod, 15-20 min.** Merge to eight: drop duplicates, keep the reason. Your list goes on the board.
-- **Class, 10-15 min.** Vote. The twelve demands with the most votes become the numbered list. **Number them 1-12 and keep the numbers** - they are the rows of every check-off from here, and they are what your project is judged against.
-- **Sort before naming.** Put each demand into one of three piles yourself: what runs on the device, what runs on a server, what is about the organisation. The instructor supplies the vocabulary - device framework, integration framework, operations - after the piles exist. [Appendix A](#-appendix-a---the-fleet-study) has the study, not the answer key.
+- **Mark what is hard, 10-15 min.** Read the challenge above again (and skim [Appendix A](#-appendix-a---the-fleet-study) if you want the vocabulary later). Underline every sentence you would not want to implement, especially at scale, and write the reason next to it: money, time, people, or a thing you do not yet know how to do. Those marks are your raw material, not a summary.
+- **Alone, 15-25 min.** Turn the marks into ten things you want from an IoT framework. Mark each must / should / nice, and give each one **a small reference or example** - a command, a tool, a document, or a protocol you have already used - so the demand is not an opinion. The starter table below is a model, not a checklist.
+- **In the pod, 15-20 min.** Merge to eight: drop duplicates, keep the reason and the example. Agree on one line per demand.
+- **Class, 10-15 min.** Curate, do not vote. Everyone adds their demands to the **shared SciEbo document** for this session: one section per pod, duplicates merged, the example kept. The document ends with twelve numbered demands - **number them 1-12 and keep the numbers**; they are the rows of every check-off from here. If multi-user editing fails, one pod owns the document, everyone else sends three lines into the room chat, and the instructor is told immediately.
+- **Sort before naming.** Put each demand into one of three piles yourself: what runs on the device, what runs on a server, what is about the organisation. The instructor supplies the vocabulary - device framework, integration framework, operations - after the piles exist.
+
+| Starter demand | Example or reference |
+|---|---|
+| flash many boards without a cable | `deploy` over the air; ESPHome OTA; Tasmota's web update |
+| one file per node, not one image per node | `setup.cpp` and `node.conf`; an ESPHome YAML |
+| a stable, unique identity per node | the node name on the broker; ESP-NOW MAC; Modbus slave id |
+| know what is running where | an inventory; `$SYS/broker/clients`; a discovery topic |
+| change one value on thirty nodes | a threshold in `node.conf`, one deploy |
+| roll back a bad change | the last known-good definition, redeployed |
+| keep secrets out of Git | `system.conf` outside the repo; a git-ignored `secrets.h` |
+| work without internet | the local broker from Module 2; local DNS |
+| see it without writing a UI | a Node-RED dashboard; Home Assistant |
+| test before the fleet | a canary node, the idea you met in Module 6 |
+| cost and license | MIT against GPLv3; a €6 board against a €600 controller |
+| an agent per node - why not? | one prompt per device against one contract for thirty |
 
 **Source (verified 2026-12-11):** [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - read it after your list, to see which of your words the framework already has and which it does not.
 
@@ -54,11 +80,13 @@ Write first, name later.
 
 ### ★ Task 2 - Quickstart, in parallel
 
-One board per pod, 60-75 minutes, three roles. The quickstart is the same for the whole room; the other frameworks are not.
+One board per pod, **about 90 minutes - two 45-minute slots** - and three roles. The quickstart is the same for the whole room; the other frameworks are not.
 
 - **Role Q - the quickstart (one per pod, on the pod's board).** Install and activate (`curl -L https://now.iotempower.us | bash -`, then `iot`), `create_system_template pod<NN>`, `create_node_template`, fill `system.conf` with the pod Wi-Fi and `IOTEMPOWER_MQTT_HOST="_gateway"`, set `board=` in `node.conf` (the board strings are in [Appendix B](#-appendix-b---the-quickstart-mapped-to-the-class)), declare an LED, a button and the display in `setup.cpp`, `deploy serial` once, then change one thing and `deploy` over the air. Watch the topic on `mosquitto_sub`.
 - **Roles E, T, M - one other framework each.** The same hour with **ESPHome** (YAML, then OTA), **Tasmota** (flash once, then the web UI, MQTT and rules), or **MicroPython** (`mpremote` plus `umqtt.simple`). Same target: the board publishes one value and takes one command.
 - **Pod report, 10 min.** Each role shows what it got running, and gives the others one line: what the framework wrote that they would otherwise have written.
+- **Task 3 runs alongside - start it now.** Do not wait for the report. Open the matrix as soon as your first value is on the broker and fill your rows while you work: the matrix is the **log of what you did**, not a test at the end. The second 45-minute slot is a good place to finish it.
+- **The day's question, in this task:** you could have prompted an agent for this node and skipped the install. Write one line on what the quickstart gave you that the prompt would not have - and one on what you would still prompt.
 - **The instructor circulates.** OTA on the class fleet in front of you, internals opened on request, and the history questions answered at the board - ask, do not wait for a slide.
 
 **Source (verified 2026-12-11):** [IoTempower - Quickstart](https://github.com/iotempire/iotempower/blob/master/doc/quickstart.rst) - installation, system, node, serial flash, and the services. The other three frameworks have their own quickstart; use it, not this module.
@@ -67,7 +95,8 @@ One board per pod, 60-75 minutes, three roles. The quickstart is the same for th
 
 ### ★ Task 3 - Judge the frameworks
 
-- Take demands 1-12 from Task 1 as the rows. For each framework your pod touched, write met / partly / no and the **evidence**: the command, the file, the message on the broker.
+- Take demands 1-12 from Task 1 as the rows. For each framework your pod touched, write met / partly / no and the **evidence**: the command, the file, the message on the broker. Add your rows to the same SciEbo document, in its matrix section.
+- If you want, add one extra column: **could an agent do this per node?** met / partly / no. It is the honest version of the question the day started with.
 - Mark what you could not verify with `?`. Same rule as Module 6: an honest matrix beats a confident one.
 - Add the license (MIT, GPLv3, Apache-2.0, EPL-2.0) and one sentence: what changes if a company ships the result.
 - Three minutes per framework in the room; the rest of the class fills the same rows and asks for the evidence.
@@ -81,7 +110,7 @@ One board per pod, 60-75 minutes, three roles. The quickstart is the same for th
 - Three demands your project needs that no framework here meets, or meets only with work you would have to do yourself.
 - The framework you would bet on, and the one line why.
 - The one thing you will write yourself, and the one thing you will not.
-- This list is the first page of your project requirements. The kickoff follows this session, and it starts from these three lines.
+- This list is the first page of your project requirements. **The kickoff follows this task**: take the three lines into [Module 8](./08-final-project-studio.md), where the story, the team and the requirement list are built - your gap list is what makes the requirements concrete instead of aspirational.
 
 **Source (verified 2026-12-11):** [IoTempower - deployment process](https://github.com/iotempire/iotempower/blob/master/doc/deployment-process.rst) - what a deploy generates and what it still cannot prove, which is usually where a gap turns up.
 
@@ -89,13 +118,15 @@ One board per pod, 60-75 minutes, three roles. The quickstart is the same for th
 
 ### ◇ Stretch - Home lab
 
-For a home with Home Assistant, draw the smallest path from a sensor to a dashboard and one automation:
+Small and concrete: your node, a hub, and one automation.
 
-- sensor → pod broker → Home Assistant (MQTT discovery) → dashboard. Node-RED handles the automation that the HA UI makes awkward. Nebula lets the campus browser reach the house without a port forward.
-- Name one service you would integrate (calendar, presence, energy) and one failure you would test (broker restart, HA restart, the home uplink drops).
-- State what Home Assistant does not do: it is a hub, not firmware; it does not replace the node or the broker.
+- **Home Assistant.** Add the MQTT integration, point it at the pod broker, and get your node's value in as an entity - discovery if it appears, manual YAML if it does not. Screenshot the entity, not the login page.
+- **Node-RED.** One flow on that value: a threshold, a notification, or a command back to the node. Say what the flow does that the HA UI made awkward.
+- **Read, do not install: FHEM and openHAB.** One paragraph each - what they are, who runs them, and one reason you would choose either over Home Assistant, or not.
+- **The overlay.** Draw how you would reach this home from campus: Nebula on the home host or on the pod router, the one firewall rule that has to exist, and what you cannot reach without it.
+- **One failure.** Restart the broker or Home Assistant, or pull the uplink. What comes back by itself, what needs a hand, and what does the dashboard show while it is down?
 
-**Source (verified 2026-12-05):** [Home Assistant MQTT integration](https://www.home-assistant.io/integrations/mqtt/) and [Node-RED](https://nodered.org/) - the hub and the extension. The resource bank's ecosystem map has the licensing and the Tasmota/ESPHome contrast.
+**Source (verified 2026-12-11):** [Home Assistant MQTT integration](https://www.home-assistant.io/integrations/mqtt/), [Node-RED](https://nodered.org/), [FHEM](https://fhem.de/), [openHAB](https://www.openhab.org/). Home Assistant is a hub, not firmware: it does not replace the node or the broker.
 
 **Discuss:** *"Where does the overlay earn its place?"*
 
@@ -114,7 +145,7 @@ No ritual. Note the odd bits as you go - a board that needs a different string t
 
 ## ✅ Evidence
 
-One paragraph plus artefacts: the numbered demands list with the reasons · the quickstart log (install, system, node, first serial flash, one OTA) and the one line on what it generated · the matrix for the frameworks your pod touched, with the `?` cells marked · the three gaps and your bet.
+One paragraph plus artefacts: the numbered demands list with the reasons and **one example per demand**, as it stands in the SciEbo document · the quickstart log (install, system, node, first serial flash, one OTA) and the one line on what it generated · the matrix for the frameworks your pod touched, with the `?` cells marked · the three gaps and your bet.
 
 ## 📚 Resources
 
