@@ -125,6 +125,7 @@ Proposals, not decisions. Prototype them as outlines before touching the module 
 - [ ] **Keep the module text free of assessment rules** — no points, grades, checkpoint rules, or time estimates (D4).
 - [ ] **Update the index, syllabus, and README** whenever Module 3/4 changes; do not leave the old Module 4 filename in the student path (D8, D14).
 - [ ] **Keep the repository [`AGENTS.md`](../../../AGENTS.md) current.** It holds the cross-class agent rules (git, edit tools, privacy, language, vocabulary, validation); the three HSBI ADRs point to it instead of repeating them. When an ADR adds a cross-class rule, add one line there and link the record. Do not copy ADR prose into it (D21, D22).
+- [ ] **Remove the obsolete running-node-test link.** The mega `setup.cpp` catalog moved to `examples/obsolete/running-node-test/` in IoTempower; the command reference (`doc/node_help/commands.rst`) now documents every device it listed. Replace any link to `https://github.com/iotempire/iotempower/blob/master/examples/running-node-test/setup.cpp` (the live copies are in the `class-design` workbook) with the command reference.
 
 ## Infrastructure and hardware
 

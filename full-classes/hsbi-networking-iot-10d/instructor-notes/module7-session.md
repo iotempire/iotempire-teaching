@@ -25,8 +25,10 @@ filled during the kickoff wait. Never cut the gap list: the kickoff starts from 
 
 ## Split the roles, do not let a pod watch
 
-One board per pod. With two students, role Q and one of E/T/M; with three, Q plus two. Role Q is the
-quickstart in Appendix B; E/T/M are ESPHome, Tasmota and MicroPython, each from its own quickstart.
+There are enough boards for everyone: generic ESP32s, M5StickC Plus/Plus2, S3 and Nano C6 (node types
+`esp32dev`, `m5stickc_plus`, `m5stickc_plus2`, `m5sticks3`, `m5nanoc6`). With two students, role Q and
+one of E/T/M; with three, Q plus two. Role Q is the quickstart in Appendix B; E/T/M are ESPHome,
+Tasmota and MicroPython, each from its own quickstart.
 
 Say the report rule at the start: **each role gets one minute and one line** - what ran, and what the
 framework wrote that you would otherwise have written. The matrix grows out of those lines.
@@ -62,6 +64,25 @@ framework wrote that you would otherwise have written. The matrix grows out of t
 
 The device studio is **not** today. Writing firmware for the S3 and the C6 moves to the coding
 session; today's artefact is a node that runs through the framework, not a sensor of your own.
+
+## The demands a class usually produces
+
+The module gives two model rows and asks the class to derive the rest. If a pod stalls, these are the
+demands previous groups landed on and the references they accepted - offer a reference, not a finished list.
+
+| Demand | Reference |
+|---|---|
+| flash many boards without a cable | `deploy` over the air; ESPHome OTA; Tasmota web update |
+| one file per node, not one image per node | `setup.cpp` and `node.conf`; an ESPHome YAML |
+| a stable, unique identity per node | the node name on the broker; ESP-NOW MAC; Modbus slave id |
+| know what is running where | an inventory; `$SYS/broker/clients`; a discovery topic |
+| change one value on thirty nodes | a threshold in `node.conf`, one deploy |
+| roll back a bad change | the last known-good definition, redeployed |
+| keep secrets out of git | `system.conf` outside the repo; a git-ignored `secrets.h` |
+| work without internet | the local broker from Module 2; local DNS |
+| see it without writing a UI | a Node-RED dashboard; Home Assistant |
+| test before the fleet | a canary node |
+| cost and license | MIT against GPLv3; a €6 board against a €600 controller |
 
 ## What to listen for
 
