@@ -21,9 +21,7 @@ Field engineer **Malik Yilmaz** found the first crack: twenty-eight of thirty na
 
 *"How do I change a threshold on thirty devices without visiting thirty basements - and how do I know which one did not get it?"*
 
-One baseline runs through Task 3: **an AI agent alone, prompted per node.** The question is what a framework adds on top of the prompt. TODO move to Task 3
-
-## Overview
+## 🧭 How it runs
 
 | # | Task | You produce | Discuss |
 |---|---|---|---|
@@ -72,7 +70,7 @@ The instructor circulates: OTA on the class fleet, internals opened on request, 
 
 ### ★ Task 3 - Judge the frameworks
 
-Rows: demands 1–12. Columns: each framework your pod touched, plus a required column **AI agent alone (prompt per node)**.
+Rows: demands 1–12. Columns: each framework your pod touched, plus a required column **AI agent alone (prompt per node)**. That column is the comparison this session is built around: one prompt per node against a framework, judged on the same twelve demands. It answers what a framework adds on top of the prompt.
 
 1. Mark met / partly / no, and write the evidence: the command, the file, or the message on the broker. For the agent column, the evidence is what you would have to prompt and what you would have to check.
 2. Mark what you could not verify with `?`. An honest `?` beats a guess.
