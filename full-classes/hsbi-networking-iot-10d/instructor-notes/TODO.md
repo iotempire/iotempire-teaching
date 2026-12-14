@@ -101,9 +101,10 @@
       Audited Modules 5–9 on 2026-12-01 and fixed three places: Module 6 now reads a register in a
       first task before any protocol talk (and “holding register” lands after the read), Module 7 marks
       observed vs desired only after watching a service die with its host, and Module 8 writes the
-      demo list before calling each line a “requirement”. Module 8's briefing heading became *What
-      could break?* so “resilience” arrives in Task 3. Remaining risk at the next rewrite: task
-      titles (“The pod as a system”, “Fleet drill”) and the briefing sections of Modules 6 and 8.
+      demo list before calling each line a “requirement”. The old *What could break?* section in
+      Module 8 was deleted on 2026-12-12 - it duplicated the 3 A.M. story and Task 3, so “resilience”
+      now arrives in Task 3 directly. Remaining risk at the next rewrite:
+      task titles and the occasional narrative paragraph that explains before the step.
       Rule: [AGENTS.md](../../../AGENTS.md#writing-the-action-before-the-name).
 
 ## Module 2 - after the first run
@@ -256,7 +257,7 @@
 - [ ] **Record what the framework session produced.** First run 2026-12-14 ([D36](./00-architecture-decisions.md#d36),
       run sheet [`module7-session.md`](./module7-session.md)): write down which board strings worked
       (S3, C6, Plus fallback), the real install and first-compile time per pod, the twelve demands the
-      class voted for, and which framework each pod found easiest and hardest. Compare the gap lists
+      class curated, and which framework each pod found easiest and hardest. Compare the gap lists
       against what the project teams then built.
 
 - [x] **Baselines for the device studio.** Moved out of Module 7 by [D36](./00-architecture-decisions.md#d36);
@@ -337,9 +338,10 @@
       point (the router is both); add a systemd unit for Node-RED so it survives a reboot instead
       of living in the tmux service session.
       **Not a dependency of Modules 5–7:** every simulator there is Python and runs from `uv` on a
-      laptop, and Module 7's one-node deployment needs no Pi. The Pis are **handed out in Module 8**
-      as project hosts. D11 is unchanged - the cluster stays the course default for Node-RED; the Pi
-      is a project option.
+      laptop, and Module 7's quickstart needs no Pi. **The Pis are not handed out this run:** the
+      project uses the pod's Node-RED container and the team's own laptops, and the Pi plan waits for
+      the review listed under "Raspberry Pi lab" above. D11 stands - the cluster stays the course
+      default for Node-RED.
 - [ ] **One Pi per pod as the pod server (next run).** Wired to the router's LAN, not eduroam
       (client isolation makes a wireless Pi useless): Node-RED, the Python bridges, the CoAP mock and
       the IoTempower host on the pod's own machine. This would remove the shared Optiplex cluster
@@ -360,9 +362,11 @@
 ## Before the next semester (reset)
 
 - [ ] **Check the syllabus wording after the Module 7 restructure.** Goal 8 says "manage,
-      configure, and update **multiple** M5Stack nodes over-the-air"; Module 7 now deploys one node
-      per pod and the fleet deployment lives in the project must-have. If that is too thin, the fix
-      is in the syllabus (assessment home), not in the module.
+      configure, and update **multiple** M5Stack nodes over-the-air". Module 7 now has every pod member
+      flash a board and take one OTA, and the fleet deployment lives in the project must-have. Check
+      whether goal 8 should say "ESP32 / M5Stack" and whether "multiple" is now met by the pod rather
+      than by one student. If the wording is too thin, the fix is in the syllabus (assessment home),
+      not in the module.
 
 - [x] **Sweep Modules 6–9 against D26 and D27.** Done 2026-11-30: Module 6 (310 → 190 lines)
       now has four rounds with one dated source each, the two protocol tables merged into one, and

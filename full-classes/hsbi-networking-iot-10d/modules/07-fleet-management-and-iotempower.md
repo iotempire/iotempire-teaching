@@ -21,13 +21,13 @@ Field engineer **Malik Yilmaz** found the first crack: twenty-eight of thirty na
 
 *"How do I change a threshold on thirty devices without visiting thirty basements - and how do I know which one did not get it?"*
 
-One baseline runs through Task 3: **an AI agent alone, prompted per node.** The question is what a framework adds on top of the prompt.
+One baseline runs through Task 3: **an AI agent alone, prompted per node.** The question is what a framework adds on top of the prompt. TODO move to Task 3
 
-## 🧭 How it runs
+## Overview
 
 | # | Task | You produce | Discuss |
 |---|---|---|---|
-| 1 | Write the demands | Twelve numbered demands, each with an example | Which demand would you pay for? |
+| 1 | Write the demands | Twelve numbered demands, each with an example | What does it give you, what would it take, and what if it is missing? |
 | 2 | Quickstart, in parallel | One node on IoTempower, and ESPHome/Tasmota/MicroPython on the pod's other boards - 90 minutes | What did it write for you? |
 | 3 | Judge the frameworks | The matrix, with the agent column | Which layer are you buying? |
 | 4 | Your gap list | Three demands nothing here meets | What will you write yourself? |
@@ -53,7 +53,7 @@ Every pod member flashes a board. Task 3 opens while Task 2 runs.
 
 **Read next:** [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - which of your words the framework already has.
 
-**Discuss:** *"Which demand would you pay for, and which would you rather write yourself?"*
+**Discuss:** *"Take your three strongest demands. For each: what does it give you, what would it take to build or buy - hours, money, skills you do not have yet - and what goes wrong if you leave it out?"*
 
 ### ★ Task 2 - Quickstart, in parallel
 

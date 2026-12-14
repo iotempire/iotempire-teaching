@@ -69,6 +69,12 @@ Record the time and what the dashboard shows for each test.
 
 Read [Principles of Chaos Engineering](https://principlesofchaos.org/) for the method: define steady state, state a hypothesis, inject, compare.
 
+**Optional prompts** if you want a second opinion while the tests are running - verify each answer against the kit, the must-haves and a live run:
+
+- "Here is our architecture and stakeholder story: `<paste>`. List five fault-injection tests and the graceful behaviour we should expect from each."
+- "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
+- "Here is our stakeholder story: `<paste>`. Turn it into requirements with measurable acceptance criteria; flag what we cannot build with our routers and nodes."
+
 ### ★ Task 4: Rehearse
 
 Pair with another Project Team and run the dry run twice, once in each direction.
@@ -86,14 +92,6 @@ Pair with another Project Team and run the dry run twice, once in each direction
 
 > [!IMPORTANT]
 > Never commit secrets, credentials, private keys, captures with personal traffic, or `.venv/`. Where you did not work entirely alone, link your pod mates and sources.
-
-## 🤖 Optional: ask an LLM
-
-Verify each answer against the kit, the must-haves, and a live run.
-
-- "Here is our stakeholder story: `<paste it>`. Turn it into requirements with measurable acceptance criteria; flag what we cannot build with our routers and nodes."
-- "What is the smallest multi-node architecture that meets these requirements? Name every failure point."
-- "List five fault-injection tests for this architecture and the graceful behaviour we expect from each."
 
 ## 📚 Resources
 
