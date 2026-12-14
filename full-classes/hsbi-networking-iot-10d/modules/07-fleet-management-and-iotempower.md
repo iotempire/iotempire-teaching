@@ -13,15 +13,17 @@
 
 ## 📖 The Challenge - Thirty Nodes and One Ladder
 
-**Stadtwerke Gütersloh** runs one M5Stack node in one substation, publishing temperature and pressure. Network operations lead **Petra Sommer** wants thirty nodes across four districts before the heating season, plus a monthly report for the city council.
+**Stadtwerke Gütersloh** runs one M5Stack node in one substation, publishing temperature and pressure. Network operations lead **Petra Sommer** wants thirty nodes across four districts before the heating season, plus a monthly report for the city council. The council approved the hardware and refused a subscription.
 
-The pilot firmware has the Wi-Fi password, the broker IP and the topic hard-coded. Every change means a ladder, a USB cable and a technician; the technician is booked for forty minutes, the basement keys come from another department, and one district is a protected building where nothing may be drilled.
+The pilot firmware has the Wi-Fi password, the broker IP and the topic hard-coded. Every change means a ladder, a USB cable and a technician who is booked for forty minutes; the basement keys come from another department, and one district is a protected building where nothing may be drilled. One district still reads its energy data from a 1998 Modbus meter, another from a vendor gateway, and city IT forbids cloud endpoints in the substations while the vendor's dashboard is cloud-only.
 
-Field engineer **Malik Yilmaz** found the first crack: twenty-eight of thirty names answer on the broker. Two nodes were cloned from the same image and publish under the same name. Then a node that had been offline for a week came back with the old threshold, and nobody noticed, because the broker had a message and the dashboard had a number.
+Field engineer **Malik Yilmaz** found the first crack: twenty-eight of thirty names answer. Two nodes were cloned from the same image and publish under the same name, and when a spare replaced a dead node it kept the dead node's name. Then a node that had been offline for a week came back with the old threshold, and nobody noticed - the broker had a message and the dashboard had a number. The contractor who installed the pilot still knows the Wi-Fi password. The technician who would fix all of this retires in spring, and the council wants to know which firmware produced October's report.
 
-*"How do I change a threshold on thirty devices without visiting thirty basements - and how do I know which one did not get it?"*
+*"How do I change a threshold on thirty devices without visiting thirty basements - how do I know which one did not get it - and how do I prove all of it in April?"*
 
-## 🧭 How it runs
+**To be continued.** The night shift wants an alarm on the phone, the council a live map in the foyer, the auditor five years of history - wishes nobody has costed yet. And this is one case of several: your pod may take a seed from an earlier module - the greenhouse from Module 5, the warehouse on the overlay from Modules 3 and 4, the meter that speaks 1979 from Module 6, Lumenwerk's exhibition - or invent its own stakeholder. Task 1 starts with that choice.
+
+## Overview
 
 | # | Task | You produce | Discuss |
 |---|---|---|---|
@@ -37,19 +39,19 @@ Every pod member flashes a board. Task 3 opens while Task 2 runs.
 
 ### ★ Task 1 - Write the demands
 
-1. **Read and highlight, 10-15 min.** Mark every sentence you would not want to implement at scale. Write the reason next to it: money, time, people, or something you do not know how to do.
-2. **Alone, 15-25 min.** Turn the highlights into ten demands. Mark must / should / nice, and give each one a reference: a command, a tool, a protocol or a document you have used. Two models:
+1. **Read, refine, mark, 20-30 min.** Read the default case, or take a seed from an earlier module, or invent a stakeholder. Keep one named person and one deadline, and add one wish nobody has costed. Then mark every sentence that would be hard to implement at scale and write the reason next to it: money, time, people, or something you do not know how to do.
+2. **Alone, 15-25 min.** Turn the highlights into ten demands. Mark must / should / nice - the nice ones are usually the wishes. Give each one a reference: a command, a tool, a protocol or a document you have used. Two models:
 
    | Demand | Reference |
    |---|---|
    | flash many boards without a cable | `deploy` over the air; ESPHome OTA |
    | keep secrets out of git | `system.conf` outside the repository |
 
-3. **Pod, 15-20 min.** Merge to eight. Keep the reason and the reference.
-4. **Class, 10-15 min.** Curate into the shared SciEbo document: one section per pod, then a section "twelve demands" with the duplicates merged. Number them 1–12 and keep the numbers; they are the rows of the matrix. If multi-user editing fails, tell the instructor and switch to one owner plus chat lines.
+3. **Pod, 15-20 min.** Merge to eight (pick the 8 strongest). Keep the reason and the reference.
+4. **Class, 10-15 min.** Curate into the shared SciEbo document (or other mode that works in class): one section per pod, then a section "twelve demands" with the duplicates merged. Number them 1–12 and keep the numbers; they are the rows of the matrix. 
 5. **Sort, then name.** Put each demand into one pile: runs on the device, runs on a server, organisational. The instructor names the piles afterwards.
 
-**Read next:** [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - which of your words the framework already has.
+**Read next:** [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - which of your words the framework already has. Your instructor might be willing to talk a bit about IoTempower here.
 
 **Discuss:** *"Take your three strongest demands. For each: what does it give you, what would it take to build or buy - hours, money, skills you do not have yet - and what goes wrong if you leave it out?"*
 

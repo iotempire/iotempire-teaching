@@ -14,7 +14,7 @@ The module gives ranges; the numbers in brackets are one suggestion.
 
 | Slot | Block | Range (suggested) |
 |---|---|---|
-| P | Opening demo, then Task 1 demands: mark the challenge, alone, pod, SciEbo curation | 15 (15) + 10-15 (10) + 15-25 (20) + 15-20 (15) + 10-15 (10) |
+| P | Opening demo, then Task 1 demands: read + refine + mark, alone, pod, SciEbo curation | 15 (15) + 20-30 (25) + 15-25 (20) + 15-20 (15) + 10-15 (10) |
 | P | Naming and layers, then the quickstart first 45-minute slot | 15-20 (15) + 45 (45) |
 | BS1 | **Checkpoint 2** lane, then the second quickstart slot | 30-40 (35) + 45 (45) |
 | BS1 | Task 3 matrix, pod by pod (started during Task 2) | 45-60 (50) |
@@ -82,6 +82,10 @@ demands previous groups landed on and the references they accepted - offer a ref
 | work without internet | the local broker from Module 2; local DNS |
 | see it without writing a UI | a Node-RED dashboard; Home Assistant |
 | test before the fleet | a canary node |
+| notice a node that went quiet | LWT on a status topic; `$SYS/broker/clients`; a stale-flag in the dashboard |
+| integrate a device you did not build | the 1998 Modbus meter from Module 6; a vendor gateway |
+| survive a handover | a README that gets node thirty-one running; a changelog |
+| answer "which version was that?" | a firmware version in the telemetry; a release tag |
 | cost and license | MIT against GPLv3; a €6 board against a €600 controller |
 
 ## What to listen for
