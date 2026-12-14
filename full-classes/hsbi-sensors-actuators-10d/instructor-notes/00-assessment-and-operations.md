@@ -14,13 +14,17 @@
 - **Part 1 — written portfolio documentation (75% / 15 points):** 11 points core
   technologies and lab challenges + 4 points reflection and engineering decision log.
 - **Part 2 — project documentation and presentation materials (25% / 5 points):**
-  3 points code and system documentation + 2 points video, slide deck, and demo artifacts.
+  3 points code and system documentation + 2 points video (waived after a strong live
+  pitch), slide deck, and demo artifacts.
 - **Pass mark:** 14/20. **No other point categories** — mastery recovery runs through
   the syllabus's **Excellence Stretcher** clause.
 - **The presentation is artifact-based.** Part 2 is assessed from what was submitted:
   documentation, code/system artifacts, video, slide deck, and demo artifacts. The final session
   is a **feedback rehearsal, not an oral examination**; the video is recorded and edited after it and
   submitted as the assessed artifact by the last day of the examination period (*Prüfungszeitraum*).
+  The instructor may waive the video after a strong live pitch; decide and record the waiver at the
+  end of the pitch, with the same criterion for every team, and record it in the LMS. Teams film
+  their rehearsal or pitch as a fallback - another team can hold the phone.
 - The full statement — including the grade scale — lives **only** in the
   [syllabus](../syllabus.md).
 
@@ -36,8 +40,8 @@ weeks before the cut-off. The LMS submission record is the receipt.
 | M3 — Part 1 core | Modules 4–7 evidence + reflections 4–7 | Start of day 8 | Written reminder; the evidence must exist before the final cut-off |
 | M4 — Part 1 final | Complete written portfolio documentation (Modules 0–8 + nine reflections, Days 1–9; the Day 9 entry may be written on the evening of Day 9 or the next morning) | Last day of the examination period | See §5 — this is an examination-law question, not a judgement call |
 | M5 — Part 2 code/system docs | Project repository, code, wiring/architecture, system boundary, characterization, measurement evidence | Frozen and working end to end at the end of day 8; final by the last day of the examination period | See §5 |
-| M6 — Part 2 slide deck/demo artifacts | Slide deck and demo artifacts for the walkthrough | Before day 9 (working version); final deck with the video submission | See §5 |
-| M7 — Part 2 video | 5–10 minute video, edited with the feedback | Last day of the examination period (*Prüfungszeitraum*; announced in the LMS) | See §5 — this is an examination-law question, not a judgement call |
+| M6 — Part 2 slide deck/demo artifacts | Slide deck and demo artifacts for the pitch | Before day 9 (working version); final deck with the video submission | See §5 |
+| M7 — Part 2 video | 5–10 minute video, edited with the feedback (waived after a strong live pitch) | Last day of the examination period (*Prüfungszeitraum*; announced in the LMS) | See §5 — this is an examination-law question, not a judgement call |
 
 > **Do not invent informal extensions.** Documented illness and force majeure follow
 > the RPO/SPO procedure; anything else is a decision for the Prüfungsausschuss.
@@ -103,7 +107,7 @@ never a placeholder that hides it.
 
 - [ ] Dates entered in the LMS and repeated two weeks before each cut-off.
 - [ ] Part 1 and Part 2 cut-off rules stated in writing, with the RPO/SPO as reference.
-- [ ] Artifact rule stated in writing: assessed from the submitted video, slides, and documentation; the live session is feedback.
+- [ ] Artifact rule stated in writing: assessed from the submitted video, slides, and documentation; the live session is feedback; the video may be waived after a strong live pitch.
 - [ ] Retake-scope rule confirmed with the Prüfungsamt.
 - [ ] Contributor sign-off collected before the feedback walkthrough.
 - [ ] Late and missing cases documented and escalated via the LMS.

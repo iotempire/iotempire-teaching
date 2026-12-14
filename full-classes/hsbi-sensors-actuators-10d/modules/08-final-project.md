@@ -103,9 +103,9 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 *The pitch (15 minutes, hard clock).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected.
 
-*The questions (5 minutes).* One thing that impressed, then the question that matters. The other teams ask first; the instructor closes. This is a rehearsal, not the assessed artifact - nothing here is graded.
+*The questions (5 minutes).* One thing that impressed, then the question that matters. The other teams ask first; the instructor closes. This is a rehearsal, not an examination - nothing here is graded; if the pitch runs very well, the instructor may waive the video instead.
 
-*The video (5–10 minutes), recorded after class.* [Appendix E](#appendix-e) offers a set of beats; the order follows your story, and the story from move 2 should still be running when the video ends. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period.
+*The video (5–10 minutes), recorded after class.* [Appendix E](#appendix-e) offers a set of beats; the order follows your story, and the story from move 2 should still be running when the video ends. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period. Film your rehearsal or the pitch anyway - ask another team to hold the phone; a recording is the cheapest fallback. If the pitch ran very well and the deck, artifacts, and documentation are complete, ask the instructor after the questions - the video may be waived.
 
 ## ✅ Suggested evidence for the submission
 
@@ -119,7 +119,7 @@ Guidance, not a checklist. Collect what makes the project legible to someone who
 6. Evaluation report: actuator performance and at least one system metric.
 7. Fault-injection log - break it on purpose, show the recovery: three tests on Track A, four on Track B.
 8. Peer feedback log and the changes you made because of it.
-9. The submitted 5–10 minute video, the slide deck, and the final documentation.
+9. The submitted 5–10 minute video (waived after a very good live pitch), the slide deck, and the final documentation.
 10. Deeper question: if the network is optional, what still makes this a *system* rather than a lab circuit?
 
 > [!IMPORTANT]

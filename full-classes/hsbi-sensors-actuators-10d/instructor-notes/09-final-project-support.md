@@ -33,7 +33,7 @@
 |---|---|
 | 08:30–11:30 (Praktikum) | Finish and beautify: cable routing, a cardboard or diffuser mount, a power connection that survives a bump, and a README another team can rebuild from. **No new features.** Characterization and fault injection should already be done - if they are not, this is the morning for them, and the polish does not happen. One timed rehearsal done by 11:15. |
 | 11:30–12:30 | Break. Teams may keep practising; nothing new is introduced and no new hardware is handed out. |
-| 12:30–14:00 (supervised self-study) | Demo preparation and a second full rehearsal: the 15-minute pitch, the 2-minute fallback clip, and who answers which question. |
+| 12:30–14:00 (supervised self-study) | Demo preparation and a second full rehearsal: the 15-minute pitch, the 2-minute fallback clip, and who answers which question. Film the rehearsal - another team holds the phone - so a good run is kept. |
 | 14:15–15:45 (supervised self-study) | The pitch fair: four teams, 20 minutes each - a 15-minute pitch and 5 minutes of questions and feedback from the instructor and the other teams. Five minutes of framing open the block and five close it. |
 
 ## The 20-minute slot
@@ -42,13 +42,14 @@ Four teams, one continuous run, hard clock: 5 minutes of framing, 4 × 20 minute
 
 - **15 minutes (pitch):** story, architecture, one live measurement, one actuator response, one fault test, and the plan for the video.
 - **5 minutes (questions and feedback):** one thing that impressed, then the question that matters. The other teams ask first; the instructor closes.
-- **Not assessed live.** Say it out loud at the start of the block: the graded artifacts are the documentation, the video, and the deck. This is a feedback rehearsal, so a crashed demo costs nothing.
+- **At the end of each pitch:** decide and record the waiver out loud, with the same criterion for all four teams, so the team stops planning for a video. Teams film each other's pitches anyway - a phone on a table is the fallback.
+- **Not assessed live.** Say it out loud at the start of the block: the graded artifacts are the documentation, the deck, and the video - and a team whose pitch runs very well may have the video waived, so the pitch itself can carry that evidence. This is a feedback rehearsal, so a crashed demo costs nothing.
 
 Two rounds are not scheduled. Teams that want a second attempt record it after class as the submitted video - that is the second round, and it is better than a live retry.
 
 ## After class
 
-- Teams record and edit the 5–10 minute video and submit it with the deck and documentation by the **last day of the examination period**, announced in the LMS.
+- Teams record and edit the 5–10 minute video and submit it with the deck and documentation by the **last day of the examination period**, announced in the LMS - unless the instructor waives it after a strong pitch; record the waiver in the LMS.
 - The Part 1 portfolio is due the same day. The Day 9 reflection may be written that evening or the next morning; it only has to be in the portfolio by the deadline.
 - Nothing is collected on paper. If a team's only copy is on one laptop, make them push before they leave.
 
