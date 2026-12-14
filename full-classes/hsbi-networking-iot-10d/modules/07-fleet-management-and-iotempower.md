@@ -38,15 +38,16 @@ Every pod member flashes a board. Task 3 opens while Task 2 runs.
 ### ★ Task 1 - Write the demands
 
 1. **Read, refine, mark, 20-30 min.** Read the default case, or take a seed from an earlier module, or invent a stakeholder. Keep one named person and one deadline, and add one wish nobody has costed. Then mark every sentence that would be hard to implement at scale and write the reason next to it: money, time, people, or something you do not know how to do.
-2. **Alone, 15-25 min.** Turn the highlights into ten demands. Mark must / should / nice - the nice ones are usually the wishes. Give each one a reference: a command, a tool, a protocol or a document you have used. Two models:
+
+   Turn the highlights into ten demands. Mark must / should / nice - the nice ones are usually the wishes. Give each one a reference: a command, a tool, a protocol or a document you have used. Two models:
 
    | Demand | Reference |
    |---|---|
    | flash many boards without a cable | `deploy` over the air; ESPHome OTA |
    | keep secrets out of git | `system.conf` outside the repository |
 
-3. **Pod, 15-20 min.** Merge to eight (pick the 8 strongest). Keep the reason and the reference.
-4. **Class, 10-15 min.** Curate into the shared SciEbo document (or other mode that works in class): one section per pod, then a section "twelve demands" with the duplicates merged. Number them 1–12 and keep the numbers; they are the rows of the matrix. 
+2. **Pod, 10-15 min.** Merge to eight (pick the 8 strongest). Keep the reason and the reference.
+4. **Class, 15-20 min.** Curate into the shared SciEbo document (or other mode that works in class): one section per pod, then a section "twelve demands" with the duplicates merged. Number them 1–12 and keep the numbers; they are the rows of the matrix. 
 5. **Sort, then name.** Put each demand into one pile: runs on the device, runs on a server, organisational. The instructor names the piles afterwards.
 
 **Read next:** [IoTempower - architecture](https://github.com/iotempire/iotempower/blob/master/doc/architecture.rst) - which of your words the framework already has. Your instructor might be willing to talk a bit about IoTempower here.
