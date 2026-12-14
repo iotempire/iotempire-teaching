@@ -4,7 +4,7 @@
 
 > One system, built by four to six people, measured, broken on purpose, and explained in five minutes of video.
 
-**Course placement:** Days 7–9. The last block of Day 7 starts it - team, story, one prototype. Day 8 builds. Day 9 polishes and runs the three walkthroughs. Submit the artifacts by the last day of the examination period.
+**Course placement:** Days 7–9. The last block of Day 7 starts it - team, story, one prototype. Day 8 builds. Day 9 polishes and runs the pitch fair. Submit the artifacts by the last day of the examination period.
 
 ## 🎯 Learning Goals
 
@@ -99,11 +99,11 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 **Day 9.** Finish and beautify first - cable routing, a mount, a README another team can rebuild from - then rehearse and present. No new features.
 
-*Peer dry run.* Pair with another Project Team and take turns. Presenting: story, architecture, one live measurement, one actuator response, the video plan. Reviewing: is the characterization credible with units and uncertainty; what survives the fault tests; does the boundary document match what the system actually does? Then write down the three changes you will make before recording, and make them.
+*Peer dry run.* Rehearse the 15-minute pitch with another Project Team. Presenting: story, architecture, one live measurement, one actuator response, the video plan. Reviewing: is the characterization credible with units and uncertainty; what survives the fault tests; does the boundary document match what the system actually does? Then write down the three changes you will make before recording, and make them.
 
-*The walkthrough (15–20 minutes).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected.
+*The pitch (15 minutes, hard clock).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected.
 
-*The feedback (10–15 minutes).* One thing that impressed, then the question that matters. This is a rehearsal, not the assessed artifact - nothing here is graded.
+*The questions (5 minutes).* One thing that impressed, then the question that matters. The other teams ask first; the instructor closes. This is a rehearsal, not the assessed artifact - nothing here is graded.
 
 *The video (5–10 minutes), recorded after class.* [Appendix E](#appendix-e) offers a set of beats; the order follows your story, and the story from move 2 should still be running when the video ends. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period.
 

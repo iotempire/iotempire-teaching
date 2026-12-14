@@ -1,6 +1,6 @@
 # Module 9 has moved
 
-The former Module 9 — the final project studio — merged with the old Module 8 and Module 10 into **[Module 8 — Final Project](./08-final-project.md)**. The studio tasks (kickoff, build, characterize, fault injection) are Tasks 1–5 there, the peer review and rehearsal is Task 6, and the walkthrough is Task 7.
+The former Module 9 — the final project studio — merged with the old Module 8 and Module 10 into **[Module 8 — Final Project](./08-final-project.md)**. The studio work is moves 1–4 there (team and story, requirements, boundary and first path, characterization and fault injection), and the rehearsal, pitch, and video are move 5.
 
 The class now runs Modules 0–8, and this page stays only so old links keep working.
 
