@@ -35,8 +35,6 @@ Field engineer **Malik Yilmaz** found the first crack: twenty-eight of thirty na
 
 Every pod member flashes a board. Task 3 opens while Task 2 runs.
 
-## The Build
-
 ### ★ Task 1 - Write the demands
 
 1. **Read, refine, mark, 20-30 min.** Read the default case, or take a seed from an earlier module, or invent a stakeholder. Keep one named person and one deadline, and add one wish nobody has costed. Then mark every sentence that would be hard to implement at scale and write the reason next to it: money, time, people, or something you do not know how to do.
