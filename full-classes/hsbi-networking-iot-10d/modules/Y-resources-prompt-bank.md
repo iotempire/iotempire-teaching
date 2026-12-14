@@ -86,15 +86,11 @@ Use these to end a pod-study block with **agreed learning** and one shared artef
 4. Process: *Deployment Ergonomics:* How did OTA flashing improve your iteration speed compared to plugging and unplugging USB-C cables?
 
 ## 📌 Module 8 – Final Project Studio
-*Focus: Multi-node architecture, fault injection, stress testing, peer review rehearsal.*
+*Focus: Multi-node architecture, fault injection, stress testing, peer review rehearsal, presentation and submission.*
 
 1. Technical: *Failure Mode Analysis:* Document your three fault-injection tests (Link Drop, Node Power Loss, Broker Restart). Did the system fail gracefully, and what did you refactor?
 2. Project Context: *Architecture Explanation:* Explain your end-to-end continuum: Why is each node, router, mesh link, and overlay tunnel positioned where it is?
 3. Process: *Peer Review Value:* What blind spot in your project did your peer review team identify during the dry run, and how did you address it before the final presentation?
-
-## 📌 Module 9 – Project Presentation & Technical Report Submission
-*Focus: Presentation of the final technical-report section, technical explanation, report hand-in, retrospective.*
-
-1. Technical: *The Live Demo:* Summarize how your system performed during the live demonstration and fault-injection challenge before the class.
-2. Personal Retrospective: *The Biggest "Aha!" Moment:* Across the entire 10-day journey from OSI critique to overlay mesh and IoTempower fleet management, what was your single most valuable technical realization?
-3. Looking Ahead: How will you apply the networking and integration principles learned here in future projects or in the elective *Sensorik und Aktorik*?
+4. Technical: *The Live Demo:* Summarize how your system performed during the live demonstration and fault-injection challenge before the class.
+5. Personal Retrospective: *The Biggest "Aha!" Moment:* Across the entire journey from OSI critique to overlay mesh and IoTempower fleet management, what was your single most valuable technical realization?
+6. Looking Ahead: How will you apply the networking and integration principles learned here in future projects or in the elective *Sensorik und Aktorik*?

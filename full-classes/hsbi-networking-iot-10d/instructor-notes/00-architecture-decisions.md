@@ -1250,7 +1250,7 @@ practiced; **delegated** = belongs to a sibling class.
 | IoT communication standards (OPC-UA, MQTT, CoAP) | Module 4 (MQTT, CoAP); Module 6 (OPC-UA) | covered | CoAP is a comparison, not a lab. |
 | Evaluate bus technologies and use cases | Module 6 comparison table + discussion; optional lab | partial | No hands-on bus comparison unless hardware is present. |
 | Principles of wireless communication and standards | Module 5 | covered | Spectrum, ISM, path loss, CSMA/CA; spread spectrum is not explicit. |
-| Transfer to resource-efficient IoT solutions | Module 1 Task 8; Module 5; Modules 8–9 | covered | Overhead/power arithmetic, ESP-NOW, project. |
+| Transfer to resource-efficient IoT solutions | Module 1 Task 8; Module 5; Module 8 | covered | Overhead/power arithmetic, ESP-NOW, project. |
 
 ### A.2 Handbook content
 
@@ -1328,3 +1328,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-12-11 | D34 added: Module 6 drops the briefing for a startup-versus-machine-builder jigsaw whose debrief fills the protocol map as hypotheses; every video in the module carries a note-taking instruction and two questions; EtherCAT is reframed against shift registers and sockets and uses the ETG's 2D animation. All Module 6 links re-verified, three broken ones fixed (ICSNPP `tests/traces` path, Wireshark EtherCAT page, Modbus spec index), and the story canon gained Röstwerk Gütersloh. | Ulno + agent |
 | 2026-12-11 | D35 added: measured overlay path between two campus clients behind the same NAT - 40 % loss at every packet size, TCP stalls completely, relay clean; no class demo depends on a direct same-NAT link, and **loss comes before RTT, MTU and bandwidth** in the diagnosis order. Numbers and reproduction commands in [`nebula-path-notes.md`](./nebula-path-notes.md). | Ulno + agent |
 | 2026-12-12 | D36 added: Module 7 becomes a framework session (demands, parallel quickstart, matrix, gap list) and the device studio moves to a later coding session; Checkpoint 2 and the kickoff keep their slots. New [`module7-session.md`](./module7-session.md); module, index, syllabus and README updated. | Ulno + agent |
+| 2026-12-13 | Module 9 merged into Module 8 as the final-project studio: one module covers kickoff, build, harden, rehearse, pitch, submission and wrap-up, with a fifth learning goal for the report hand-in. Module 9 kept as a redirect stub; syllabus timetable and project spec link, module index, prompt bank, README, and Module 1 pointer updated. | Ulno + agent |

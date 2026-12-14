@@ -297,7 +297,7 @@ The room votes for the pitch that would survive Petra's first question. Post the
 
 Nothing here is graded, and **you are not explaining anything**. You are **collecting curiosities**: a route that looked wrong, an ARP entry that surprised you, a capture with an unexpected retransmission, a topic hierarchy that felt off, a `-127` from a loose jumper, a dashboard that kept showing yesterday's number. Scan the material as you work — including the pre-study — and **mark** it: a `?` in the margin, a line under `## Story seeds`, a screenshot. Marking takes seconds, and it is what makes the swap interesting.
 
-**Keep a second list next to it: story seeds.** The odd bits are where the next story comes from — *the sensor that was right*, *the dashboard that lied*, *the pod that went for coffee*. One line each is enough; you will need them in Modules 8 and 9.
+**Keep a second list next to it: story seeds.** The odd bits are where the next story comes from — *the sensor that was right*, *the dashboard that lied*, *the pod that went for coffee*. One line each is enough; you will need them in Module 8.
 
 **If you try it, swap twice:** at the break, and again at the end. Five minutes each.
 
