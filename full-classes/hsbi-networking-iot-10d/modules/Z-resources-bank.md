@@ -601,6 +601,7 @@ The module stories share a small cast of named (fictional) organizations and peo
 - **Wireless:** [ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html) · [LoRa Alliance](https://lora-alliance.org/) · [Bluetooth LE](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy)
 - **Industrial:** [Modbus](https://modbus.org/) · [OPC-UA](https://opcfoundation.org/about/opc-technologies/opc-ua/) · [TSN](https://en.wikipedia.org/wiki/Time-Sensitive_Networking)
 - **Fleet and method:** [IoTempower](https://github.com/iotempire/iotempower) · [Story-driven modeling](https://en.wikipedia.org/wiki/Story-driven_modeling) · [Challenge-based learning](https://en.wikipedia.org/wiki/Challenge-based_learning)
+- **Quick-and-dirty prototyping with cardboard:** [This is Service Design Doing - Cardboard prototyping](https://www.thisisservicedesigndoing.com/methods/cardboard-prototyping) - cheap, fast 3D mock-ups to test a device and its story before building it; verified 2026-12-14.
 
 ## 📌 Next Steps
 - Add your tricks to this page via Pull Request into your class folder.
