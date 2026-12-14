@@ -41,9 +41,6 @@ Use only the layers your story needs, and justify each one.
 [Industrial / Cloud] External services (optional OPC-UA / Modbus bridge)
 ```
 
-If you saw the B.A.T.M.A.N. showcase, a mesh here has to carry real traffic across a link you can break.
-
-## The Build
 
 The tasks below are not binding. They are the checklist that worked for previous teams - use what your story needs, skip or reorder the rest, and keep the kickoff hour on the first day.
 
@@ -58,7 +55,7 @@ The tasks below are not binding. They are the checklist that worked for previous
 ### ★ Task 2: Integrate
 
 1. **Multi-node:** at least four physical nodes, for example two ESP32 / M5Stack boards, the OpenWrt router, and one laptop or edge server.
-2. **Multi-network:** at least two layers working together - ESP-NOW to a Wi-Fi gateway, the Nebula overlay, or the optional B.A.T.M.A.N. mesh.
+2. **Multi-network:** at least two layers working together - ESP-NOW to a Wi-Fi gateway, the Nebula overlay, or a B.A.T.M.A.N. mesh.
 3. **MQTT:** a documented topic hierarchy with QoS, retained state topics and LWT for node health.
 4. **Integration:** a Node-RED flow and/or a Python service doing real logic.
 5. **Declarative management:** one node configured and updated over the air with a documented tool, plus the post-reboot proof.
