@@ -22,6 +22,7 @@ Prüfungsausschuss.
 | [Final project](./09-final-project-support.md) | Module 8 run sheet (Days 8–9): Day 8 Checkpoint 2 lane, kickoff, boundary clinic and first build (freeze rule); Day 9 polish and two rehearsals, the four 20-minute pitches; routers, hardware and cardboard support, what goes wrong |
 | [Module 4 student email](./04-module-4-student-email.md) | Ready-to-send email draft: what to bring, sensor menu, 80% guidance, portfolio polish, and first-checkpoint timing |
 | [Module 5 student email](./06-module-5-student-email.md) | Ready-to-send prep draft: `pio` via `uv`, an AI assistant in the editor (GitHub Education optional; Claude/DeepSeek welcome), `opencode` option, and a stuck-student table |
+| [Day 9 student email](./10-module-8-day-9-student-email.md) | Ready-to-send draft two days before Day 9: the three blocks, the four-team pitch fair (15-minute pitch plus questions), the video waiver, and the submission deadline |
 | [Module 5 backup sketches](./07-module-5-backup-sketches.md) | The RGB and WS2812B reference sketches plus the manual build route — instructor answer key, only needed if AI or the editor tooling is unavailable |
 | [Alternative Module 4](./alternatives/04-distance-motion-and-environment-sensors.md) | The earlier distance/motion/environment version, kept for instructors who prefer that route |
 

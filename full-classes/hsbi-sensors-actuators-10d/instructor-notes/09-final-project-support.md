@@ -21,7 +21,7 @@
 
 **Running the checkpoint lane.** 08:30–08:40 is the kickoff framing for everyone. Teams arrive with a story sketch from Day 7, so this is about requirements and scope, not brainstorming. Then two lanes of three pods, 10–12 minutes each - one before the break, one after - while the rest map requirements and start on the boundary. Six pods is 60–72 minutes in total. The instructor records; nobody sits waiting.
 
-**The freeze rule, said at the start of the day:** by the end of Day 8 the system works end to end and at least one sensor is measured. Everything after that is polish. New features after the freeze are how demos die.
+**The freeze rule, said at the start of the day:** by the end of Day 8 the system works end to end and at least one sensor is measured. Commit and tag it - that is the demo that cannot fail. On Day 9 morning one more feature is allowed on top of it; a failed try is a good pitch item, as long as the working tag survives.
 
 **What to do while they build.** You are the runner: a spare jumper, a spare driver, another USB cable, a knife, and a router for a team that asked in time. Sit with the team that is behind, not the one that is ahead. Ask two questions of every team before they leave: *what is measured,* and *what breaks.*
 
@@ -31,7 +31,7 @@
 
 | Session | What happens |
 |---|---|
-| 08:30–11:30 (Praktikum) | Finish and beautify: cable routing, a cardboard or diffuser mount, a power connection that survives a bump, and a README another team can rebuild from. **No new features.** Characterization and fault injection should already be done - if they are not, this is the morning for them, and the polish does not happen. One timed rehearsal done by 11:15. |
+| 08:30–11:30 (Praktikum) | Finish and beautify: cable routing, a cardboard or diffuser mount, a power connection that survives a bump, and a README another team can rebuild from. **One more feature is allowed** if the Day 8 tag stays intact - a failed attempt is fine to present. Characterization and fault injection should already be done - if they are not, this is the morning for them, and the polish does not happen. One timed rehearsal done by 11:15. |
 | 11:30–12:30 | Break. Teams may keep practising; nothing new is introduced and no new hardware is handed out. |
 | 12:30–14:00 (supervised self-study) | Demo preparation and a second full rehearsal: the 15-minute pitch, the 2-minute fallback clip, and who answers which question. Film the rehearsal - another team holds the phone - so a good run is kept. |
 | 14:15–15:45 (supervised self-study) | The pitch fair: four teams, 20 minutes each - a 15-minute pitch and 5 minutes of questions and feedback from the instructor and the other teams. Five minutes of framing open the block and five close it. |
@@ -42,6 +42,7 @@ Four teams, one continuous run, hard clock: 5 minutes of framing, 4 × 20 minute
 
 - **15 minutes (pitch):** story, architecture, one live measurement, one actuator response, one fault test, and the plan for the video.
 - **5 minutes (questions and feedback):** one thing that impressed, then the question that matters. The other teams ask first; the instructor closes.
+- **Where:** at the team's own table, around the running system - the informal default - or at the projector at the front if the team prefers it. The session is linear, so the class moves with them.
 - **At the end of each pitch:** decide and record the waiver out loud, with the same criterion for all four teams, so the team stops planning for a video. Teams film each other's pitches anyway - a phone on a table is the fallback.
 - **Not assessed live.** Say it out loud at the start of the block: the graded artifacts are the documentation, the deck, and the video - and a team whose pitch runs very well may have the video waived, so the pitch itself can carry that evidence. This is a feedback rehearsal, so a crashed demo costs nothing.
 
@@ -55,7 +56,7 @@ Two rounds are not scheduled. Teams that want a second attempt record it after c
 
 ## What goes wrong
 
-- **A new feature starts on Day 9.** The freeze rule; repeat it, do not negotiate.
+- **A new feature breaks the only working version.** One more feature is allowed in the morning; it is not allowed to replace the Day 8 tag. Keep the working build for the pitch, and present the failed attempt as a result.
 - **The demo depends on the room Wi-Fi.** Track B needs a local fallback or a recorded clip, and a router borrowed on Day 8. A hotspot is a fallback, not an architecture.
 - **A team skipped characterization.** It is the one thing that cannot be improvised on Day 9; if it is missing on Day 8, say so then.
 - **Twenty minutes of slides, no live path.** Rehearse the live path; cut slides.

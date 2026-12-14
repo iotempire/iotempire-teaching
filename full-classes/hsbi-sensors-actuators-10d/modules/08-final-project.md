@@ -76,7 +76,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 - a local display or serial UI (Track A) or a dashboard/CLI (Track B) that shows the data and controls the actuator;
 - a defined safe state and at least one limit - maximum duty, timeout, or a limit switch.
 
-**The freeze rule.** By the end of Day 8 the system works end to end and at least one sensor is measured. Everything after that is polish. New features after the freeze are how demos die.
+**The freeze rule.** By the end of Day 8 the system works end to end and at least one sensor is measured. Commit and tag that version - it is the demo that cannot fail. On Day 9 morning you may try **one** more feature on top of it; a failed attempt is still worth presenting, so say what you tried and why it did not work. Keep the tagged build for the pitch.
 
 **Log it.** The boundary, the filter and rule, the safe state, and the track choice.
 
@@ -97,11 +97,11 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 ### 5. Rehearse and present
 
-**Day 9.** Finish and beautify first - cable routing, a mount, a README another team can rebuild from - then rehearse and present. No new features.
+**Day 9.** Finish and beautify first - cable routing, a mount, a README another team can rebuild from - then rehearse and present. In the morning you may try one more feature as long as the working version from Day 8 stays intact; a feature that fails is a result worth showing.
 
 *Peer dry run.* Rehearse the 15-minute pitch with another Project Team. Presenting: story, architecture, one live measurement, one actuator response, the video plan. Reviewing: is the characterization credible with units and uncertainty; what survives the fault tests; does the boundary document match what the system actually does? Then write down the three changes you will make before recording, and make them.
 
-*The pitch (15 minutes, hard clock).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected.
+*The pitch (15 minutes, hard clock).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected. Present at your own table, around the running system - that is the informal default; the front of the room with the projector is fine too if your team prefers it, because the session runs linearly and the class can move with you.
 
 *The questions (5 minutes).* One thing that impressed, then the question that matters. The other teams ask first; the instructor closes. This is a rehearsal, not an examination - nothing here is graded; if the pitch runs very well, the instructor may waive the video instead.
 
