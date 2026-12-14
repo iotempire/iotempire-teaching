@@ -25,7 +25,11 @@ stays intact - a failed attempt is fine to present.
 The pitch is five short slides - story and user; architecture; one
 measurement with uncertainty; one failure; one improvement - plus a live
 demo, with retries allowed. Present at your table with the running system,
-or at the projector if you prefer. Nothing at the fair is graded.
+or at the projector if you prefer. English, German, or a mix is fine.
+
+While you watch the other teams, note for each one what you liked, one
+thing they could improve, and your questions - that goes into your Day 9
+reflection.
 
 Submit the slide deck, documentation, and the 5-10 minute video by the last
 day of the examination period. The video is waived if your pitch runs very

@@ -43,6 +43,8 @@ Four teams, one continuous run, hard clock: 5 minutes of framing, 4 × 20 minute
 - **15 minutes (pitch):** story, architecture, one live measurement, one actuator response, one fault test, and the plan for the video.
 - **5 minutes (questions and feedback):** one thing that impressed, then the question that matters. The other teams ask first; the instructor closes.
 - **Where:** at the team's own table, around the running system - the informal default - or at the projector at the front if the team prefers it. The session is linear, so the class moves with them.
+- **Language:** English, German, or a mix, the same as the written artifacts.
+- **Audience:** watch every pitch and write for each of the other three teams one thing you liked, one thing they could improve, and your questions. The notes go into the Day 9 reflection.
 - **At the end of each pitch:** decide and record the waiver out loud, with the same criterion for all four teams, so the team stops planning for a video. Teams film each other's pitches anyway - a phone on a table is the fallback.
 - **Not assessed live.** Say it out loud at the start of the block: the graded artifacts are the documentation, the deck, and the video - and a team whose pitch runs very well may have the video waived, so the pitch itself can carry that evidence. This is a feedback rehearsal, so a crashed demo costs nothing.
 

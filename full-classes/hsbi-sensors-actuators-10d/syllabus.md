@@ -195,7 +195,7 @@ Tasks are marked **★ Core** or **◇ Stretcher**. A **★ Core** task is one w
 
 ### Reflection format
 
-After each teaching day, write one logbook entry in `Reflections/refNN.md` — `ref01.md` to `ref09.md` for the nine days — using the [reflection template](https://github.com/iotempire/iot-portfolio-template/blob/main/Reflections/TEMPLATE.md). The template includes the **AI-verification** question. The log is an **engineering decision log**: what you tried, what broke, how your mental model shifted, how you verified AI suggestions, and a short self-assessment against the module learning goals.
+After each teaching day, write one logbook entry in `Reflections/refNN.md` — `ref01.md` to `ref09.md` for the nine days — using the [reflection template](https://github.com/iotempire/iot-portfolio-template/blob/main/Reflections/TEMPLATE.md). The template includes the **AI-verification** question. The log is an **engineering decision log**: what you tried, what broke, how your mental model shifted, how you verified AI suggestions, and a short self-assessment against the module learning goals. For Day 9, the reflection also records, for each other team at the pitch fair, one thing you liked, one improvement, and your questions.
 
 ### Grade Scale
 

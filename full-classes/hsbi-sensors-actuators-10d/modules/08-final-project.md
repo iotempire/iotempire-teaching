@@ -101,9 +101,11 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 *Peer dry run.* Rehearse the 15-minute pitch with another Project Team. Presenting: story, architecture, one live measurement, one actuator response, the video plan. Reviewing: is the characterization credible with units and uncertainty; what survives the fault tests; does the boundary document match what the system actually does? Then write down the three changes you will make before recording, and make them.
 
-*The pitch (15 minutes, hard clock).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected. Present at your own table, around the running system - that is the informal default; the front of the room with the projector is fine too if your team prefers it, because the session runs linearly and the class can move with you.
+*The pitch (15 minutes, hard clock).* Five slides - story and user; architecture; one measurement with uncertainty; one failure; one improvement. Then demonstrate live, and repeat the demo if the first try fails. Several attempts are expected. Present at your own table, around the running system - that is the informal default; the front of the room with the projector is fine too if your team prefers it, because the session runs linearly and the class can move with you. The pitch can be in English, German, or a mix, like the written artifacts in the class ([syllabus](../syllabus.md#language-communication--course-material)).
 
 *The questions (5 minutes).* One thing that impressed, then the question that matters. The other teams ask first; the instructor closes. This is a rehearsal, not an examination - nothing here is graded; if the pitch runs very well, the instructor may waive the video instead.
+
+**Watch every pitch.** For each of the other teams, write down one thing you liked, one thing they could improve, and your questions. Those notes are the raw material for your Day 9 reflection - no separate document.
 
 *The video (5–10 minutes), recorded after class.* [Appendix E](#appendix-e) offers a set of beats; the order follows your story, and the story from move 2 should still be running when the video ends. A phone camera and a screen recording are enough. Submit it with the slide deck and the documentation by the last day of the examination period. Film your rehearsal or the pitch anyway - ask another team to hold the phone; a recording is the cheapest fallback. If the pitch ran very well and the deck, artifacts, and documentation are complete, ask the instructor after the questions - the video may be waived.
 
@@ -118,7 +120,7 @@ Guidance, not a checklist. Collect what makes the project legible to someone who
 5. Characterization report: transfer function or calibration, resolution, uncertainty.
 6. Evaluation report: actuator performance and at least one system metric.
 7. Fault-injection log - break it on purpose, show the recovery: three tests on Track A, four on Track B.
-8. Peer feedback log and the changes you made because of it.
+8. Peer feedback log: for every other team, one thing you liked, one improvement, and your questions - and the changes you made because of it.
 9. The submitted 5–10 minute video (waived after a very good live pitch), the slide deck, and the final documentation.
 10. Deeper question: if the network is optional, what still makes this a *system* rather than a lab circuit?
 
