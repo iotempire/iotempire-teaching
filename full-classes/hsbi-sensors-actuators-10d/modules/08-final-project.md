@@ -70,7 +70,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 **Build the first end-to-end path.** The must-haves, in the smallest version that works:
 
-- two sensors, at least one on I²C, both named with their addresses in your documentation;
+- two sensors, at least one on I²C, both named with their addresses in your documentation - a scan or the library's device number is enough;
 - one actuator that physically acts - motor, servo, stepper, or an addressable installation - with its own driver and supply;
 - one filter in firmware and one rule that closes the loop;
 - a local display or serial UI (Track A) or a dashboard/CLI (Track B) that shows the data and controls the actuator;
