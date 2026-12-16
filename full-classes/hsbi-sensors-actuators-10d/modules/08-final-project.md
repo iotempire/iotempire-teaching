@@ -31,8 +31,8 @@ Your **Project Team** - two Task Pods merged into 4–6 people - picks one story
 
 Two ways to build the same system:
 
-- **Track A - self-contained (default).** The node senses, filters, controls an actuator locally, and shows or logs the data. A second node, if you need one, links over **ESP-NOW** (preferred) or a UART. You write a **System Boundary Document** (1–2 pages): the interface it would expose - topics/payloads or serial/BLE/Wi-Fi, broker, security, failure behavior.
-- **Track B - networked (optional).** Add MQTT publish/subscribe and a dashboard or CLI, and test a broker restart. This is where Module 7's connectivity block pays off.
+- **Track A - self-contained (default).** The node senses, filters, controls an actuator locally, and shows or logs the data. A second node, if you need one, links over **ESP-NOW** (preferred) or a UART. You write a **System Boundary Document** (1–2 pages, template in [Appendix A](#appendix-a)): the interface it would expose.
+- **Track B - networked (optional).** Add MQTT publish/subscribe and a dashboard or CLI. This is where Module 7's connectivity block pays off.
 
 > [!NOTE]
 > **Need a real local network?** Ask early - the instructor can lend one of a few **OpenWrt travel routers (Cudy TR1200, OpenWrt + Mosquitto pre-installed)**, for the project only. The campus network is not usable; the reason is in [Module 7](./07-motors-and-motion-actuators.md).
@@ -68,13 +68,7 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 **Close the loop.** Read the sensor, apply one filter (average, median, or cutoff), apply a rule with hysteresis, drive the actuator, and decide the **safe state** - what the system does when it boots and when the sensor dies (valve closed, fan off, panel dark). Then unplug the sensor and block the actuator once, now: does the node stay alive, report the fault, and enter the safe state? One line per test.
 
-**Build the first end-to-end path.** The must-haves, in the smallest version that works:
-
-- two sensors, at least one on I²C, both named with their addresses in your documentation - a scan or the library's device number is enough;
-- one actuator that physically acts - motor, servo, stepper, or an addressable installation - with its own driver and supply;
-- one filter in firmware and one rule that closes the loop;
-- a local display or serial UI (Track A) or a dashboard/CLI (Track B) that shows the data and controls the actuator;
-- a defined safe state and at least one limit - maximum duty, timeout, or a limit switch.
+**Build the first end-to-end path.** The criteria are the [syllabus must-haves](../syllabus.md#final-project-requirements-5-points). Build the smallest version that satisfies them end to end.
 
 **The freeze rule.** By the end of Day 8 the system works end to end and at least one sensor is measured. Commit and tag that version - it is the demo that cannot fail. On Day 9 morning you may try **one** more feature on top of it; a failed attempt is still worth presenting, so say what you tried and why it did not work. Keep the tagged build for the pitch.
 
@@ -86,12 +80,12 @@ One project, five moves, two days and the week between them. The moves are a sch
 
 *Characterize.* A transfer function or a calibration table for at least one sensor, from your own reference measurements; report resolution and a simple uncertainty. Measure the actuator too - speed, torque or force proxy, current, and what happens at stall. Then pick one system metric: sampling rate, end-to-end latency, current consumption, or robustness to noise. Present it as a small table or plot with the conditions stated.
 
-*Break it on purpose and show the recovery.* The literature calls this **fault injection**. Four tests, one line each:
+*Break it on purpose and show the recovery.* The literature calls this **fault injection**. Pick what fits your setup - you do not need all of these - and record one line each:
 
 - **Sensor disconnect:** does the node stay alive, report a fault, and enter the safe state?
 - **Noise:** run a motor, lengthen a wire, add a light source. Does the filter or hysteresis cope?
 - **Actuator limit:** block the motor or servo. Does current or timing reveal it, and does the interlock react?
-- **Track B only:** restart Mosquitto. Do node and dashboard reconnect and resubscribe?
+- **Broker restart (Track B, if you use one):** restart Mosquitto. Do node and dashboard reconnect and resubscribe?
 
 “It did not recover” is a finding, not a failure - write it down.
 
@@ -119,7 +113,7 @@ Guidance, not a checklist. Collect what makes the project legible to someone who
 4. Local-loop code and wiring: sensor, filter, rule, safe state.
 5. Characterization report: transfer function or calibration, resolution, uncertainty.
 6. Evaluation report: actuator performance and at least one system metric.
-7. Fault-injection log - break it on purpose, show the recovery: three tests on Track A, four on Track B.
+7. Fault-injection log - break it on purpose, show the recovery: the tests you ran from the list in move 4.
 8. Peer feedback log: for every other team, one thing you liked, one improvement, and your questions - and the changes you made because of it.
 9. The submitted 5–10 minute video (waived after a very good live pitch), the slide deck, and the final documentation.
 10. Deeper question: if the network is optional, what still makes this a *system* rather than a lab circuit?

@@ -292,7 +292,7 @@ The final project is a sensor/actuator system built by **Project Teams of 4–6 
 4. **Integration layer:** Either (A) a local control loop with a local UI/logging and a **System Boundary Document** specifying the network interface it would expose (topics/payloads or serial/BLE/Wi-Fi, broker, security, failure behavior), or (B) the implemented MQTT path with documented topics and at least one filter. Deploying via IoTempower is welcome as an optional alternative but is not required.
 5. **System layer:** A local display/serial UI (Track A) or a Node-RED dashboard / MQTT subscriber / Python service (Track B) that displays the measured data and can control at least one actuator, including one closed-loop or rule-based behavior (e.g. threshold control, on/off control, animation tied to a sensor).
 6. **Evaluation:** Documented measurement and performance evidence — e.g. resolution, latency, sampling rate, current consumption, or robustness to noise/interference.
-7. **Reliability:** The system recovers gracefully from a sensor disconnect, an I²C device that fails to answer, and an actuator stall (Track A); Track B also tests a broker restart.
+7. **Reliability:** The system recovers gracefully from a sensor disconnect. For example: show recovery when an I²C device stops answering (it got disconnected), how noise on the line or at the sensor is handled, or how an actuator stall is handled. Pick the cases that fit your setup - you do not need all of them. If you run a broker (Track B), restarting it is another good test.
 
 ### Assessment Criteria:
 
