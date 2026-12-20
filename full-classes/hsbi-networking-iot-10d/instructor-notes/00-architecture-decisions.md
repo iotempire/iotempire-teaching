@@ -93,6 +93,7 @@ records short; link to the artefact instead of pasting it.
 | [D34](#d34) | Module 6 opens with a role jigsaw; every video carries notes and two questions | accepted | Module 6, resource bank |
 | [D35](#d35) | Overlay paths are measured, not assumed; no class demo depends on a direct link between two same-NAT clients | accepted | Module 3, [`nebula-path-notes.md`](./nebula-path-notes.md) |
 | [D36](#d36) | Module 7 is a framework session: demands, quickstart in parallel, matrix, gap list; the device studio moves to a coding session | accepted | Module 7, [`module7-session.md`](./module7-session.md) |
+| [D37](#d37) | The final-day pitch is a three-part story-driven linear run; the fair format (opening fair + linear or double fair) stays open until the day; a full video is allowed, with a small group artefact after a good live pitch | accepted | Module 8, syllabus, resource bank |
 
 ## 1. Provenance — how this class came to be
 
@@ -1133,6 +1134,25 @@ re-bundle cycle that comes with it.
 
 **Revisit when** the S3 and C6 support is solid enough to fold the coding session back in, or when the cohort arrives with framework experience.
 
+<a id="d37"></a>
+### D37 - The final-day pitch is a three-part story-driven linear run
+
+**Status:** accepted for WS 2026/27, first applied 2026-12-22.
+
+**Context.** The final-day delivery had duplicated the pitch structure in Task 4 and the pitch section, and the old 8 + 7 minute split did not name problems or individual team tasks. Eight teams in the 180-minute P slot leave no separate fair slot: eight teams at 15 minutes plus 4-5 minutes of questions consume 152-160 minutes, while the remaining 20-28 minutes cover welcome, transitions, hand-in and wrap-up.
+
+**Decision.** The final session is a linear run of all Project Teams, four teams per 90-minute block. Each 15-minute pitch has three short parts: play the problem (about 2 minutes), play 2-3 story-based success cases showing the built product in action including the injected fault (about 6 minutes), and architecture and internal tech diagram plus problems and what would change plus team member tasks (about 7 minutes), followed by 4-5 minutes of questions. Each presentation round stays 15 minutes plus questions, independent of the fair format. Teams set up early and stand at a short open fair while the room fills. Whether the day runs the opening fair plus linear pitches or a double fair (opening and closing) stays open and is decided on the day from timing and practice performance. The final-project rubric exposes two categories: 3 points for system functionality, resilience and documentation, and 2 points for presentation and discussion, with no half-point categories. A full presentation video is allowed; after a good live presentation, a short group artefact - for example a small clip cut from the final-day recording showing the hardware implementation - is enough.
+
+**Why.** The story leads and the architecture supports it; combining architecture, internal tech, and problems into one section saves time while keeping the reflection, and the team-task part makes individual contribution visible. Cutting the duplicated Task 4 script saves review time and leaves one script to rehearse. An opening fair preserves the visitors' chance to inspect hardware without stealing pitch time, and the video rule keeps evidence of the hardware implementation without forcing every team to produce a polished recording.
+
+**Consequences.** The syllabus assessment wording, timetable row, Module 8 pitch script and portfolio evidence follow this script. If eight teams run with no slack, teams must set up before the slot; the closing fair remains an option only if the linear run stays on time.
+
+**Alternatives rejected.** A fixed double fair - too tight with eight teams; kept as an on-the-day option. Keeping the 8 + 7 split - omits problems and team member tasks. Requiring a full recording for every team - extra work when the live pitch already showed the implementation.
+
+**Evidence.** [Module 8](../modules/08-final-project-studio.md); [syllabus](../syllabus.md); [resource bank](../modules/Z-resources-bank.md#instructor-hints).
+
+**Revisit when** the final session gets more time, the cohort has fewer teams, or the assessment form changes to Projektarbeit.
+
 ## 3. Deliberately rejected or retired
 
 These are not "bad ideas we never had". They are alternatives that looked
@@ -1329,3 +1349,4 @@ For a re-creator with access to the instructor's workspace:
 | 2026-12-11 | D35 added: measured overlay path between two campus clients behind the same NAT - 40 % loss at every packet size, TCP stalls completely, relay clean; no class demo depends on a direct same-NAT link, and **loss comes before RTT, MTU and bandwidth** in the diagnosis order. Numbers and reproduction commands in [`nebula-path-notes.md`](./nebula-path-notes.md). | Ulno + agent |
 | 2026-12-12 | D36 added: Module 7 becomes a framework session (demands, parallel quickstart, matrix, gap list) and the device studio moves to a later coding session; Checkpoint 2 and the kickoff keep their slots. New [`module7-session.md`](./module7-session.md); module, index, syllabus and README updated. | Ulno + agent |
 | 2026-12-13 | Module 9 merged into Module 8 as the final-project studio: one module covers kickoff, build, harden, rehearse, pitch, submission and wrap-up, with a fifth learning goal for the report hand-in. Module 9 kept as a redirect stub; syllabus timetable and project spec link, module index, prompt bank, README, and Module 1 pointer updated. | Ulno + agent |
+| 2026-12-20 | D37 added: the final-day pitch is a concise three-part story-driven linear run (problem, 2-3 success cases, architecture/internal tech/problems/team member tasks), with no separate team-task slot; each round stays 15 minutes plus 4-5 minutes of questions whatever the fair format (opening fair + linear or double fair), which stays open until the day; the rubric merges system, resilience and documentation into 3 points and presentation into 2; a full presentation video is allowed, and after a good live pitch a small group artefact clipped from the final-day recording is enough. Module 8, syllabus, slide, and instructor hints updated. | Ulno + agent |

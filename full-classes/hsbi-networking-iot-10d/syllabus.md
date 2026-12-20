@@ -261,7 +261,7 @@ The table uses the real dates. A normal date is two 90-minute slots = **4 school
 | Tue 2026-12-15 | P | 4 | [Module 8 — Final Project Studio](./modules/08-final-project-studio.md): build and integrate. |
 | Fri 2026-12-18 | BS + BS | 4 | Project: harden, document, peer review. |
 | Mon 2026-12-21 | P | 4 | Project: fault injection, rehearsal. |
-| Tue 2026-12-22 | P | 4 | [Module 8 — Final Project Studio: Present and Submit](./modules/08-final-project-studio.md): fair-style presentations (four teams per 90-minute session, 15 minutes plus 5-6 minutes of questions), report hand-in, wrap-up. |
+| Tue 2026-12-22 | P | 4 | [Module 8 — Final Project Studio: Present and Submit](./modules/08-final-project-studio.md): linear project pitches (four teams per 90-minute block, 15 minutes plus 4-5 minutes of questions); teams set up early for an open fair while the room fills (opening fair + linear or double fair decided on the day); report hand-in, wrap-up. |
 | **Total** | **20 slots** | **48** | **≈ 36 clock hours** |
 
 > [!TIP]
@@ -286,19 +286,17 @@ The final project is an end-to-end networked system built by **Project Teams of 
 
 ### Assessment Criteria:
 
-- **System functionality & resilience (2 points):** Meets specifications, handles disconnections cleanly, and shows valid packet flows.
-- **Architecture, documentation & metrics (1.5 points):** Clear network topology diagram, routing explanation, packet-capture/throughput/latency measurements, a concise project section in the technical engineering report, and clean Git history.
-- **Project presentation & discussion (1.5 points):** A **15-minute** Project Team pitch plus **5-6 minutes of questions**: the problem and two or three story-based walkthroughs of the product (about 8 minutes), then the technical core - architecture graph, protocol choices, roles of the members (about 7 minutes). Four teams per 90-minute session.
+- **System functionality, resilience & documentation (3 points):** Meets the must-haves, handles disconnections cleanly, shows valid packet flows, and documents the result with a clear network topology diagram, routing explanation, packet-capture/throughput/latency measurements, a concise project section in the technical engineering report, and clean Git history.
+- **Project presentation & discussion (2 points):** A **15-minute** Project Team pitch per round plus **4-5 minutes of questions**, in three short parts: play the problem with one named user and a moment where something does not work (you will solve now) (about 2 minutes), play 2-3 story-based success cases showing the built product in action including the injected fault (about 6 minutes), and architecture and internal tech in one diagram plus problems and what you would change plus team member tasks (about 7 minutes). Linear run of all teams; four teams per 90-minute block.
 
-> **A recorded video is optional.** If the presentation went well, none is needed; one can be submitted to improve it or if a live demo failed. When part of the system lives outside the room, show photos or mock the missing sensor. The main artefact is the technical engineering report (Hausarbeit); the portfolio can be submitted alongside it.
+> **A recorded video is optional.** A full presentation video is allowed. If the live presentation went well, a short group artefact is enough - for example a small clip cut from the final-day recording showing the hardware implementation in action. Submit the full recording if a live demo failed or you want to improve the presentation. When part of the system lives outside the room, show photos or mock the missing sensor. The main artefact is the technical engineering report (Hausarbeit); the portfolio can be submitted alongside it.
 
 #### Detailed rubric
 
 | Criterion | Points | Excellent (full) | Sufficient (partial) | Weak / missing |
 |---|---:|---|---|---|
-| **System functionality & resilience** | 2.0 | Fulfills all must-haves: 4+ nodes, 2+ network layers, MQTT pub/sub, integration engine (Node-RED/Python), and a documented OTA path. Graceful recovery under fault injection. | Meets most must-haves; one gap (e.g. weak resilience evidence). | Server/hand-built topology without a reproducible setup, no measured resilience, or missing integration. |
-| **Architecture, documentation & metrics** | 1.5 | Clear network diagram, IP/topic documentation, packet captures, latency/overhead/recovery measurements, concise report, and clean Git history. | Documentation present and mostly complete; evidence thin in one section. | Missing diagram, report over/under length, or no measurements. |
-| **Project presentation & discussion** | 1.5 | End-to-end live demo runs; each member explains their architecture and protocol trade-offs fluently; handles an injected fault. | Demo runs but is partly slide-based, or the discussion is uneven across members. | Demo fails without explanation, or members cannot explain their parts. |
+| **System functionality, resilience & documentation** | 3.0 | Fulfills all must-haves: 4+ nodes, 2+ network layers, MQTT pub/sub, integration engine (Node-RED/Python), and a documented OTA path; graceful recovery under fault injection; clear network diagram, IP/topic documentation, packet captures, latency/overhead/recovery measurements, concise report, and clean Git history. | Meets most must-haves or documentation present and mostly complete; one or two gaps (e.g. weak resilience evidence, thin measurements). | Server/hand-built topology without a reproducible setup, no measured resilience, missing integration or documentation, missing diagram, report over/under length, or no measurements. |
+| **Project presentation & discussion** | 2.0 | End-to-end live demo runs; each member explains their architecture and protocol trade-offs fluently; handles an injected fault. | Demo runs but is partly slide-based, or the discussion is uneven across members. | Demo fails without explanation, or members cannot explain their parts. |
 
 See the full [project presentation and portfolio specification](./modules/08-final-project-studio.md#pitch) for the presentation script and portfolio evidence checklist.
 

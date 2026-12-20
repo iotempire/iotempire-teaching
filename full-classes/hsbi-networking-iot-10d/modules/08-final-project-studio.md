@@ -79,28 +79,24 @@ Read [Principles of Chaos Engineering](https://principlesofchaos.org/) for the m
 
 ### ★ Task 4: Rehearse
 
-The final session has the same shape as this dry run.
-
-- **About 8 minutes - the problem and the stories.** Who the user is and what breaks without your system, then two or three story-based walkthroughs of the built product. Play it; do not describe it.
-- **About 7 minutes - the technical core.** The architecture graph, the protocol choices you own, and the role of each team member.
-- **5-6 minutes of questions** from the reviewing team and the instructor.
-
-Pair with another Project Team and run the dry run twice, one team presenting and the other keeping time and asking questions, then swap. Give feedback on clarity (why these protocols), robustness (what happens when the link drops, and was it shown), and evidence (configs and packet flows in the repository).
+Pair with another Project Team and run the dry run twice, one team presenting and the other keeping time and asking questions, then swap. Use the three-part script in [The Pitch](#pitch) and give feedback on clarity (why these protocols), robustness (what happens when the link drops, and was it shown), and evidence (configs and packet flows in the repository).
 
 <a id="pitch"></a>
 ## 🛠️ The Pitch - 15 minutes plus questions
 
 *Timing and rubric live in the [syllabus](../syllabus.md#final-project-requirements-5-points); this page is the working script.*
 
-The final session runs as a fair with **four teams per 90-minute session**. Each team has **15 minutes of pitch** and then **5-6 minutes of questions** - the structure Task 4 rehearses:
+The final session is a linear run of all Project Teams, **four teams per 90-minute block**. Each team gets **15 minutes of pitch** and **4-5 minutes of questions**. The pitch has three short parts:
 
-- **About 8 minutes - the problem and the stories.** Who the user is and what breaks without the system. Then two or three story-based walkthroughs of the built product: play it, do not describe it. Include the fault you inject.
-- **About 7 minutes - the technical core.** Architecture graph, the protocol choices you own, the role of each team member.
-- **5-6 minutes of questions** from the reviewing team and the instructor.
+1. **Play the problem (about 2 minutes).** One named user and a moment where something does not work (you will solve now). Use the story.
+2. **Play the solution through 2-3 success cases (about 6 minutes).** Show the built product in action, including the fault you inject. Play it; do not describe it.
+3. **Architecture, internal tech, problems, and team member tasks (about 7 minutes).** One diagram: nodes, layers, addresses, topic flows, and the protocols you chose and why; what broke, what you tried, and what you would change or fix next; who owned which component and which part of the build.
+
+**Setup and fair.** Set up your demo before the session starts. While the room fills, teams stand at their setups for a short open fair so visitors can look at the hardware and try the product; the linear pitches start at the scheduled time. Whether the day runs an opening fair plus the linear pitches or a double fair (opening and closing) is decided on the day from timing and practice performance. Each presentation round stays **15 minutes plus questions**, independent of the fair format.
 
 If part of the system lives outside the room (a home, a greenhouse), show photos from the build, or bring what you can and mock the sensor that is missing - a pH probe can be a labelled glass of water.
 
-**The video is optional.** If the presentation went well, nothing else is needed. If you want to improve it, or a demo failed on the day, a short recording can be submitted. The main artefact is the technical engineering report (Hausarbeit); the portfolio can be submitted alongside it.
+**Video and group artefact.** A full presentation video is allowed. If the live presentation went well, a short group artefact is enough - for example a small clip cut from the final-day recording showing the hardware implementation in action. Submit the full recording if a demo failed on the day or you want to improve the presentation. The main artefact is the technical engineering report (Hausarbeit); the portfolio can be submitted alongside it.
 
 ## ✅ Portfolio evidence
 
